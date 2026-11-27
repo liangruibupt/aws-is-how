@@ -674,6 +674,7 @@
     - [Super Agent on AgentCore](https://github.com/vorale/super-agent)
     - [AgentX]
     - [The Agent–User Interaction (AG-UI) Protocol](https://docs.ag-ui.com/introduction)
+      - AG-UI 本身不是 UI 框架，它是一个协议。在"Agent 后端 ↔ 用户前端"这一层，用事件流的方式统一规定 Agent 怎样把消息、工具调用、状态更新和 UI 推送到前端
   - [Amazon Bedrock Agents]
     - [基于MCP构建端到端的AI-Agent应用工作坊 - Bendrock Agents, Strands Agents, AgentCore](https://catalog.us-east-1.prod.workshops.aws/workshops/d674f40f-d636-4654-9322-04dafc7cc63e/zh-CN/0-introduction)
       - [Amazon Bedrock Agent Samples](https://github.com/awslabs/amazon-bedrock-agent-samples)
