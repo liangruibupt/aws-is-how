@@ -1381,7 +1381,8 @@
     - It explores, it doesn't chat. Goal decomposition, intent dispatch, worker execution and write-back form a closed loop that keeps advancing until the goal is proven.
     - Findings with evidence. A recording MITM proxy and a browser extension capture real traffic; findings, evidence quotes and retests are tied to the exact request/response.
     - Autonomy with brakes. Human-in-the-loop approvals, argv-prefix rules, scope/deny gates, token and turn budgets, a target noise governor, and prompt-injection framing on tool output.
-  - [CyberStrikeAI](https://github.com/aipentest/cyberstrikeai)
+  - [CyberStrikeAI - Closed](https://github.com/aipentest/cyberstrikeai)
+    - [cyberstrike](https://cyberstrike.io/zh/)
   - [Security Radar](https://github.com/aws-samples/sample-security-radar)
     - The trigger for AWS Security Agent and AWS Continuum: a security headline from the outside world → the exact line in your code → a validated patch delivered as a pull / merge request — and, until that patch ships, a virtual patch at the edge with AWS WAF and Route 53 Resolver DNS Firewall.
 ### Encryption - KMS
