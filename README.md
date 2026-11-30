@@ -776,7 +776,7 @@
         - [bedrock-agentcore-samples](https://github.com/awslabs/amazon-bedrock-agentcore-samples/)
       - [Deep Dive](ai-ml/chatgpt/agent/bedrock_agentcore/deepdive/amazon-bedrock-agentcore-deepdive.md)
         - Above Deep Dive based on [Diving Deep into Bedrock AgentCore](https://catalog.workshops.aws/agentcore-deep-dive/zh-CN)
-        - [Global Deep Dive workshop](https://catalog.workshops.aws/agentcore-deep-dive/en-US/10-feature-deep-dive/11-harness)
+        - [Global Deep Dive workshop including Runtime V2](https://catalog.workshops.aws/agentcore-deep-dive/en-US/10-feature-deep-dive/11-harness)
     - [Migrate to AgentCore]
       - [将 Dify 工作流 运行至 Amazon Bedrock AgentCore 的实践与验证](https://aws.amazon.com/cn/blogs/china/amazon-bedrock-agentcore-practice-validation/)
       - [Migrate agentic workloads to Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/migrate-agentic-workloads-to-amazon-bedrock-agentcore/)
@@ -784,7 +784,14 @@
     - [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
       - [Architecture patterns for fast session startup on Amazon Bedrock AgentCore runtime](https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/)
     - [Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-identity-securing-agentic-ai-at-scale/)
-      - [AgentCore Identity 新增 On-Behalf-Of (OBO) Token Exchange — 多 Agent 链路中代表用户访问下游服务，无需对每个资源单独做 consent flow](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-behalf-of-token-exchange.html)
+      - 2-legged vs 3-legged OAuth:
+        - 2-legged OAuth (2LO) — no end user involved. Two parties: the client (your agent) and the authorization server, authenticating as itself — typically client_credentials grant. This is M2M (machine-to-machine) auth: the agent proves its own identity, not a human's.
+        - 3-legged OAuth (3LO) — three parties: the end user, your agent (client), and the authorization server. The agent gets a token scoped to and delegated by that specific user, and acts on their behalf. This is the authorization_code grant. The Google Calendar and GitHub outbound-auth exercises are 3-legged — the human has to click "Allow" once.
+      - On-Behalf-Of (OBO)
+        - Cross App Access (XAA): AI agent securely calls another application's API on behalf of a signed-in user, brokered by Okta using Cross App Access (XAA) — the Identity Assertion JWT Authorization Grant.
+        - [AgentCore Identity 新增 On-Behalf-Of (OBO) Token Exchange — 多 Agent 链路中代表用户访问下游服务，无需对每个资源单独做 consent flow](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-behalf-of-token-exchange.html)
+      - Backend For Frontend (BFF) — a thin server-side web app that sits between the human's browser and everything else (your agent's Runtime, Gateway, APIs). It's not an OAuth term per se, but a web-architecture pattern.
+        - a FastAPI BFF that runs the consent-portal UI, handles the Entra ID/Okta sign-in (OIDC + PKCE), and holds the resulting tokens server-side (never exposing them to the browser) before calling the agent on Runtime → Gateway → GitHub MCP server.
     - [Introducing Amazon Bedrock AgentCore Gateway: Transforming enterprise AI agent tool development](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-gateway-transforming-enterprise-ai-agent-tool-development/)
       - [AgentCore Gateway × Responses API 服务端工具执行](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-bedrock-server-side-tool-execution-agentcore-gateway/)
       - [Introducing Web Search on Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/introducing-web-search-on-amazon-bedrock-agentcore/)
