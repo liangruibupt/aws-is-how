@@ -310,6 +310,8 @@
   - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
     - [PaddleOCR on SageMaker](https://aws.amazon.com/cn/blogs/machine-learning/onboard-paddleocr-with-amazon-sagemaker-projects-for-mlops-to-perform-optical-character-recognition-on-identity-documents/)
     - [PaddleOCR的轻量级车牌识别](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.7/applications/%E8%BD%BB%E9%87%8F%E7%BA%A7%E8%BD%A6%E7%89%8C%E8%AF%86%E5%88%AB.md)
+  - [财务发票信息提取](https://github.com/ensean/invoice-ocr-demo)
+    - 大模型读图 + PP-OCRv5 并行核对、画框: GPT-6.2 Sol、Claude Sonnet 5.5 直读图片均 99.0%；PaddleOCR-VL + 大模型 92.5%；PP-OCRv5 适合做坐标定位和核对
 - [新希望-构建云上智慧牧场](https://aws.amazon.com/cn/blogs/china/smart-ranch-with-aws/)
 
 ### In-Database ML
