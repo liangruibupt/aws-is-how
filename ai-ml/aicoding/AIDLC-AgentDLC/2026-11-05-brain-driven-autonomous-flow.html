@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Knowledge (Brain) Driven Autonomous Flow</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#e9ecf3}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111827;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#app{position:absolute;left:0;top:0;width:1600px;height:1284px;transform-origin:0 0;background:#f6f7fb;overflow:hidden}
+
+header{position:absolute;left:0;top:0;width:1600px;height:60px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 18px;gap:18px}
+.brand{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
+.brand b{font-size:20px;font-weight:800;letter-spacing:.2px}
+.brand span{font-size:13.5px;color:#4b5563}
+.legend{margin-left:auto;display:flex;gap:20px;font-size:13px;color:#4b5563;white-space:nowrap;align-items:center}
+.legend i{display:inline-block;vertical-align:middle;margin-right:7px}
+.lg-exec{width:26px;height:0;border-top:2px solid #334155}
+.lg-know{width:26px;height:0;border-top:2.5px solid #0f766e}
+.lg-cond{width:26px;height:0;border-top:2px dashed #c2410c}
+.lg-dia{width:10px;height:10px;background:#c2410c;transform:rotate(45deg)}
+
+.pane{position:absolute;background:#fff;border:1px solid #e5e7eb;border-radius:14px}
+.pt{position:absolute;left:14px;top:11px;right:14px;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.pt b{font-size:16px;font-weight:800}
+.pt small{font-size:12.5px;color:#6b7280}
+.pt .r{margin-left:auto}
+.no{display:inline-block;width:20px;height:20px;border-radius:50%;background:#111827;color:#fff;font:700 12px/20px Menlo,monospace;text-align:center;transform:translateY(-2px)}
+
+/* Intent entry */
+#int{left:284px;top:72px;width:172px;height:152px;border:1.5px solid #111827}
+.int-main{position:absolute;left:14px;right:12px;top:40px;font-size:13.5px;font-weight:700;line-height:1.4}
+.int-src{position:absolute;left:14px;right:8px;top:66px;font-size:11.5px;color:#4b5563;line-height:1.5}
+.int-src div{white-space:nowrap}
+.int-src b{display:inline-block;width:46px}
+.int-src b{color:#111827;font-weight:600}
+
+/* ① Project Agent */
+#pa{left:284px;top:236px;width:172px;height:500px}
+.pa-sub{position:absolute;left:14px;right:12px;top:38px;font-size:12.5px;color:#6b7280}
+.pa-list{position:absolute;left:14px;right:12px;top:60px}
+.pa-row{padding:6px 0;border-top:1px solid #f0f1f4}
+.pa-row b{display:block;font-size:13.5px}
+.pa-row span{display:block;font-size:12px;color:#4b5563;line-height:1.45;margin-top:2px}
+.pa-note{position:absolute;left:14px;right:12px;bottom:14px;font-size:12px;color:#374151;line-height:1.5}
+
+/* ② funnel */
+#fun{left:16px;top:72px;width:256px;height:876px}
+.frow{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.4}
+.frow .tier{font:600 10.5px/1.2 Menlo,monospace;letter-spacing:1px;color:#6b7280}
+.frow b{font-size:14.5px;margin:3px 0 4px}
+.frow span{font-size:12px;color:#374151}
+.fnote{position:absolute;left:16px;right:14px;top:644px;font-size:12.5px;line-height:1.55;color:#4b5563}
+.fnote b{color:#111827;font-size:13.5px;display:block;margin-bottom:6px;line-height:1.5}
+
+/* ② human band */
+#hum{left:480px;top:72px;width:760px;height:152px;border:2px solid #f59e0b;background:#fffaf5}
+.who{position:absolute;left:10px;width:92px;height:52px;border-radius:9px;background:#c2410c;color:#fff;display:flex;align-items:center;gap:6px;padding:0 8px}
+.who div{line-height:1.25}
+.who.b2{background:#9a3412}
+.lanesep{position:absolute;left:10px;right:10px;top:90px;border-top:1px dashed #fdba74}
+.solo{display:inline-flex;align-items:center;gap:5px;background:#c2410c;color:#fff !important;border-radius:11px;padding:1px 9px 1px 6px;font-size:12.5px !important;font-weight:700}
+.who svg{flex:0 0 auto}
+.who b{display:block;font-size:13.5px}
+.who span{display:block;font-size:10.5px;opacity:.92;line-height:1.25}
+.hp{position:absolute;width:92px;padding:0 3px;text-align:center;line-height:1.3}
+.hp b{display:block;font-size:13.5px;color:#9a3412;white-space:nowrap}
+.hp b:before{content:"";display:inline-block;width:9px;height:9px;background:#c2410c;transform:rotate(45deg);margin-right:6px;vertical-align:1px}
+.hp.soft b:before{background:#fff;border:1.5px solid #c2410c}
+.hp em{display:none}
+.hp span{display:block;font-size:11px;color:#4b5563;margin-top:2px}
+.hspan{position:absolute;height:50px;border:1.5px dashed #f59e0b;border-radius:10px;background:#fff}
+
+/* ④ execution */
+#exe{left:480px;top:236px;width:760px;height:500px}
+.colbg{position:absolute;top:40px;height:356px;border-left:1px dashed #e5e7eb}
+.colbg.free{background:repeating-linear-gradient(135deg,#f8fafc 0 6px,#f1f5f9 6px 12px);border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0}
+.colbg.refl{background:#effaf7;border-left:1px solid #ccebe4}
+.sh{position:absolute;top:44px;width:92px;padding:0 5px;text-align:center;line-height:1.3}
+.sh b{display:block;font-size:14px;white-space:nowrap}
+.sh b i{font-style:normal;display:inline-block;width:17px;height:17px;border-radius:50%;background:#f3f4f6;color:#374151;font:700 10.5px/17px Menlo,monospace;margin-right:4px;vertical-align:1px}
+.sh em{display:block;font-style:normal;font-size:11px;color:#9ca3af}
+.sh span{display:block;font-size:11.5px;color:#4b5563;margin-top:2px}
+.sh.refl b{color:#0f766e}.sh.refl b i{background:#0f766e;color:#fff}
+.colbg.hum{background:#fff4e8;border-left:1px solid #fed7aa;border-right:1px solid #fed7aa}
+.sh.hum b{color:#9a3412}.sh.hum b i{background:#c2410c;color:#fff}
+.sh.agent b{font-size:13px;letter-spacing:-.2px}
+.grp{position:absolute;left:12px;font-size:12.5px;white-space:nowrap;color:#111827}
+.grp b{font-size:13px;margin-right:8px}
+.grp span{color:#6b7280;font-size:12px}
+.lane{position:absolute;left:0;width:760px;height:34px}
+.ll{position:absolute;left:12px;top:1px;width:88px;line-height:1.25;white-space:nowrap}
+.ll b{display:block;font-size:13px}
+.ll span{display:block;font-size:11px;color:#6b7280}
+.track{position:absolute;top:16px;height:0;border-top:2px solid #e5e7eb}
+.track.done{border-top:2.5px solid #334155}
+.track.skip{border-top:2px dashed #d1d5db}
+.dot{position:absolute;top:11px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.dot.d{background:#334155}
+.dot.t{background:#fff;border:1.5px solid #cbd5e1;width:10px;height:10px;top:12px;margin-left:-5px}
+.dot.c{background:#fff;border:3.5px solid #334155;width:16px;height:16px;top:9px;margin-left:-8px}
+.dot.p{background:#c2410c;width:16px;height:16px;top:9px;margin-left:-8px;box-shadow:0 0 0 4px #fde7d6}
+.cap{position:absolute;top:8px;font-size:11.5px;white-space:nowrap;color:#4b5563;background:#fff;padding:0 4px}
+.cap.p{color:#c2410c;font-weight:600}
+.mini{position:absolute;height:6px}
+.mini .mt{position:absolute;top:2px;height:2px;background:#eef0f3}
+.mini .mf{position:absolute;top:1.5px;height:3px;background:#94a3b8;border-radius:2px}
+.mini .md{position:absolute;top:0;width:6px;height:6px;border-radius:50%;background:#334155;margin-left:-3px}
+.mini .md.p{background:#c2410c}
+.more{position:absolute;left:12px;font-size:12px;line-height:1.35;color:#334155}
+.more b{display:block;font-size:13px}
+.more span{color:#6b7280;font-size:11px}
+.tip{position:absolute;left:250px;top:9px;height:26px;display:flex;align-items:center;gap:7px;padding:0 11px 0 5px;border-radius:13px;background:#fff4e8;border:1px solid #fdba74;font-size:12.5px;color:#374151;white-space:nowrap}
+.tip b{font:700 10.5px/18px Menlo,monospace;letter-spacing:.5px;background:#c2410c;color:#fff;border-radius:9px;padding:0 6px}
+.tip em{font-style:normal;font-weight:700;color:#9a3412}
+.nohum{position:absolute;left:12px;top:48px;width:90px;font-size:11.5px;line-height:1.45;color:#6b7280}
+.nohum b{display:block;font-size:12.5px;color:#111827;margin-bottom:2px}
+.ends{position:absolute;top:402px;height:30px}
+.ends:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border:2px solid #334155;border-bottom:none;border-radius:4px 4px 0 0}
+.ends.free:before{border:1.5px dashed #94a3b8;border-bottom:none}
+.ends span{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12.5px;font-weight:700;color:#111827;white-space:nowrap}
+.ends span em{font-style:normal;font-weight:400;color:#4b5563;margin-left:6px}
+.ends.free span{color:#64748b}
+.ends span i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#64748b;margin-top:1px}
+.ends-l{position:absolute;left:12px;top:404px;width:88px;font-size:12px;font-weight:700;line-height:1.35;color:#111827}
+.ends-l span{display:block;font-weight:400;color:#6b7280;font-size:11px}
+.modes{position:absolute;left:12px;right:14px;top:450px;font-size:12px;line-height:1.5;color:#374151}
+.modes div{display:flex;gap:10px;margin-bottom:6px}
+.modes b{flex:0 0 150px;font-size:12.5px;color:#111827}
+
+/* ② reflect */
+#ref{left:480px;top:824px;width:760px;height:124px;border-color:#99d8cb;background:#f4fbf9}
+#ref .pt b{color:#0f766e}
+.ritems{position:absolute;left:14px;right:14px;top:44px;display:flex;gap:22px}
+.ri{flex:1}
+.ri b{display:block;font-size:13.5px;color:#0f3d3a}
+.ri em{display:block;font-style:normal;font-size:11px;color:#6b9a92;margin:1px 0 3px}
+.ri em code{font:600 10.5px Menlo,monospace;color:#0f766e;background:#dbf1ec;border-radius:3px;padding:0 3px;margin-left:4px}
+.ri span{display:block;font-size:12px;color:#374151;line-height:1.45}
+
+/* Run Trace */
+#trace{left:480px;top:752px;width:760px;height:48px;border:1.5px solid #334155;border-left:6px solid #334155;background:#f8fafc;display:flex;align-items:center;gap:16px;padding:0 14px}
+.tr-t{white-space:nowrap;line-height:1.25}
+.tr-t b{display:block;font-size:15px;font-weight:800}
+.tr-t span{display:block;font-size:11px;color:#6b7280}
+.tr-items{display:flex;gap:6px;flex-wrap:nowrap}
+.tr-items span{font-size:12px;color:#1f2937;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.tr-items span.h{color:#9a3412;border-color:#fed7aa;background:#fffaf5}
+#app.pulse-trace .tr-items span{animation:trP 1.2s ease-in-out infinite}
+#app.pulse-trace .tr-items span:nth-child(2){animation-delay:.15s}
+#app.pulse-trace .tr-items span:nth-child(3){animation-delay:.3s}
+#app.pulse-trace .tr-items span:nth-child(4){animation-delay:.45s}
+#app.pulse-trace .tr-items span:nth-child(5){animation-delay:.6s}
+#app.pulse-trace .tr-items span:nth-child(6){animation-delay:.75s}
+@keyframes trP{50%{transform:translateY(-3px);box-shadow:0 3px 8px rgba(15,23,42,.12)}}
+
+/* ③ eval */
+#eva{left:1264px;top:72px;width:320px;height:876px}
+.eq{position:absolute;left:16px;right:16px;top:44px;font-size:15px;font-weight:700;line-height:1.5;color:#111827}
+.ein{position:absolute;left:16px;right:16px;top:100px;font-size:12px;color:#6b7280}
+.eg{position:absolute;left:16px;right:16px;border-top:1px solid #f0f1f4;padding-top:10px}
+.eg b{font-size:14.5px}
+.eg em{font-style:normal;font-size:11.5px;color:#9ca3af;margin-left:6px}
+.eg div{font-size:12.5px;color:#374151;line-height:1.5;margin-top:3px}
+.eg div:before{content:"·";color:#9ca3af;margin-right:6px}
+.eout{position:absolute;left:16px;right:16px;top:796px;font-size:12.5px;line-height:1.6}
+.eout div{white-space:nowrap}
+.eout .h{color:#c2410c}.eout .k{color:#0f766e}
+
+/* Brain */
+#brain{position:absolute;left:16px;top:972px;width:1568px;height:252px;background:#0b3b37;border-radius:16px;color:#d5ece7}
+.bt{position:absolute;left:22px;top:18px;width:232px}
+.bt b{display:block;font-size:28px;font-weight:800;color:#fff;letter-spacing:.3px}
+.bt em{display:block;font-style:normal;font-size:15px;color:#7ee0cf;margin:2px 0 10px}
+.bt span{display:block;font-size:13px;line-height:1.65}
+.zh{font-size:12px;letter-spacing:1px;color:#7ee0cf;font-weight:700}
+.bfiles{position:absolute;left:276px;top:20px;width:820px}
+.frowx{display:flex;gap:10px;margin-top:8px}
+.doc{flex:1;position:relative;background:#124a45;border-radius:8px 14px 8px 8px;padding:9px 10px 10px;min-height:102px}
+.doc:after{content:"";position:absolute;right:0;top:0;width:14px;height:14px;background:linear-gradient(225deg,#0b3b37 50%,#2a6e66 50%);border-radius:0 0 0 4px}
+.doc b{display:block;font:700 13.5px Menlo,monospace;color:#fff;white-space:nowrap}
+.doc em{display:block;font-style:normal;font-size:11.5px;color:#7ee0cf;margin:2px 0 5px}
+.own{display:inline-block;font-style:normal;font-size:10.5px;line-height:15px;padding:0 5px;border-radius:3px;margin-left:6px;background:#fdba74;color:#431407;font-weight:700}
+.own.both{background:#3b6f69;color:#e6f4f1}
+.doc span{display:block;font-size:12px;line-height:1.5;color:#cfe6e1}
+.bmeta{margin-top:10px;font-size:12px;color:#a7d0c9;white-space:nowrap}
+.bmeta b{color:#fff;font-weight:600;margin-right:6px}
+.onto{position:absolute;left:1116px;top:20px;right:18px;padding-left:18px;border-left:1px solid #1f5b55}
+.ot{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.ot b{font-size:13px;color:#fff;flex:0 0 58px}
+.ot span{font-size:12px;color:#cfe6e1;line-height:1.5}
+.ot code{font:600 11.5px Menlo,monospace;color:#0b3b37;background:#7ee0cf;border-radius:3px;padding:0 4px;margin-right:3px;white-space:nowrap}
+.ot code.r{background:#1f5b55;color:#d5ece7}
+.bflow{position:absolute;left:276px;right:18px;top:204px;height:36px;border-top:1px solid #1f5b55;display:flex;align-items:center;gap:26px;font-size:13.5px;white-space:nowrap}
+.bflow b{color:#fff;font-size:14px}
+.bflow span{color:#a7d8cf}
+.bflow i{font-style:normal;color:#7ee0cf;font-weight:700;margin-right:6px}
+
+svg#wires{position:absolute;left:0;top:0;width:1600px;height:1236px;pointer-events:none}
+.wl{font-size:12px;fill:#0f766e;font-weight:600}
+.wl2{font-size:11.5px;fill:#4b5563}
+
+/* ---------- demo ---------- */
+#content{position:absolute;left:0;top:48px;width:1600px;height:1236px}
+#ctrl{position:absolute;left:0;top:60px;width:1600px;height:48px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;padding:0 16px;z-index:5}
+#chips{display:flex;gap:4px}
+.chip{height:30px;padding:0 10px 0 4px;border-radius:15px;border:1px solid #e5e7eb;background:#fff;font-size:13px;color:#4b5563;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;width:21px;height:21px;border-radius:50%;background:#f3f4f6;color:#4b5563;font:700 11px/21px Menlo,monospace;text-align:center}
+.chip:hover{border-color:#0f766e}
+.chip.done i{background:#334155;color:#fff}
+.chip.cur{border-color:#0f766e;color:#0f3d3a;background:#effaf7;box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.chip.cur i{background:#0f766e;color:#fff}
+#cap{flex:1;min-width:0;font-size:14px;color:#111827;line-height:1.4;padding:0 10px;font-weight:500}
+#cap b{color:#0f766e;margin-right:6px}
+.cbtns{display:flex;gap:6px}
+.cb{height:32px;padding:0 12px;border-radius:9px;border:1px solid #d1d5db;background:#fff;font:600 13.5px "PingFang SC",sans-serif;color:#374151;cursor:pointer;white-space:nowrap}
+.cb:hover{border-color:#0f766e;color:#0f766e}
+.cb.pri{background:#0f766e;border-color:#0f766e;color:#fff}
+.cb.on{background:#effaf7;border-color:#0f766e;color:#0f766e}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:#0f766e;width:0}
+
+.blk{transition:opacity .45s,filter .45s,box-shadow .45s}
+#app.demo .blk:not(.on){opacity:.14;filter:saturate(.2)}
+#app.demo .blk.on{box-shadow:0 0 0 3px rgba(15,118,110,.28),0 10px 28px rgba(15,23,42,.10)}
+#app.demo #hum.on{box-shadow:0 0 0 4px rgba(194,65,12,.25),0 10px 28px rgba(15,23,42,.10)}
+#wires .w{transition:opacity .45s}
+#app.demo #wires .w:not(.on){opacity:.06}
+#app.demo #wires .w.on path.solid{stroke-dasharray:8 5;animation:march .7s linear infinite}
+#app.demo #wires .w.on path.dash{animation:march .7s linear infinite}
+@keyframes march{to{stroke-dashoffset:-13}}
+
+.dot,.track{transition:all .5s}
+.mini .mf{transition:width .7s ease}
+.mini .md{transition:left .7s ease,background .3s}
+.dot.p{animation:wait 1.2s ease-in-out infinite}
+@keyframes wait{50%{box-shadow:0 0 0 8px rgba(194,65,12,.18)}}
+
+#app.play-fun .frow{animation:frIn .55s both}
+#app.play-fun .frow:nth-child(1){animation-delay:.1s}
+#app.play-fun .frow:nth-child(2){animation-delay:.7s}
+#app.play-fun .frow:nth-child(3){animation-delay:1.3s}
+#app.play-fun .frow:nth-child(4){animation-delay:1.9s}
+#app.play-fun .frow:nth-child(5){animation-delay:2.5s}
+@keyframes frIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#app.pulse-hum .hp b:before{animation:dia 1s ease-in-out infinite}
+#app.pulse-hum .who{animation:whoP 1.2s ease-in-out infinite}
+@keyframes dia{50%{transform:rotate(45deg) scale(1.7)}}
+@keyframes whoP{50%{box-shadow:0 0 0 6px rgba(194,65,12,.22)}}
+#app.pulse-files .doc{animation:docG 1.3s ease-in-out infinite}
+#app.pulse-onto .onto code,#app.pulse-onto .ri code{animation:codeG 1.3s ease-in-out infinite}
+@keyframes docG{50%{background:#1f6f66}}
+@keyframes codeG{50%{filter:brightness(1.35)}}
+#app.pulse-eval .eq{animation:eqG 1.4s ease-in-out infinite}
+@keyframes eqG{50%{color:#0f766e}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="app">
+
+<header>
+  <div class="brand"><b>Domain Knowledge (Brain) Driven Autonomous Flow</b><span>领域知识驱动的自主交付：产品定义做什么、Builder 定义怎么做，Agent 并发执行；人做必要的验收，每次判断都写回 Domain Knowledge</span></div>
+  <div class="legend">
+    <span><i class="lg-exec"></i>执行流</span>
+    <span><i class="lg-know"></i>知识读写</span>
+    <span><i class="lg-dia"></i>人的判断点</span>
+    <span><i class="lg-cond"></i>按条件触发</span>
+  </div>
+</header>
+
+<div id="ctrl">
+  <button class="cb" id="bOver">全景</button>
+  <div id="chips"></div>
+  <div id="cap"></div>
+  <div class="cbtns"><button class="cb" id="bPrev" title="上一步 ←">◀</button><button class="cb" id="bNext" title="下一步 →">▶</button><button class="cb pri" id="bPlay">▶ 自动演示</button></div>
+  <div id="prog"></div>
+</div>
+
+<div id="content">
+
+<!-- ② Decision funnel -->
+<div class="pane blk" id="fun">
+  <div class="pt"><span class="no">2</span><b>决策漏斗</b><small>把注意力留给判断</small></div>
+  <div id="frows"></div>
+  <div class="fnote"><b>Brain 越完整、检查越确定，上层吸收的决策越多，到人的就越少。</b>人出现在机械层，说明决策边界划错了：修边界，不加人。</div>
+</div>
+
+<!-- Intent entry -->
+<div class="pane blk" id="int">
+  <div class="pt"><b>Intent 入口</b></div>
+  <div class="int-main">一句话意图 + 验收标准</div>
+  <div class="int-src"><div><b style="color:#9a3412">产品</b>需求 · 用户反馈</div><div><b style="color:#9a3412">Builder</b>技术债 · 告警</div><div><b>系统</b>Eval 缺口 · 定时</div></div>
+</div>
+
+<!-- ① Project Agent -->
+<div class="pane blk" id="pa">
+  <div class="pt"><span class="no">1</span><b>Project Agent</b></div>
+  <div class="pa-sub">规范的并发 runs</div>
+  <div class="pa-list">
+    <div class="pa-row"><b>范围</b><span>repos · 资产 · 知识范围</span></div>
+    <div class="pa-row"><b>模式</b><span>Pipeline profile 或 Native</span></div>
+    <div class="pa-row"><b>并发</b><span>本机 N 个 · 云端 N 个</span></div>
+    <div class="pa-row"><b>隔离</b><span>每个 run 独立工作区</span></div>
+    <div class="pa-row"><b>授权</b><span>哪些自己定，哪些问产品<br>或 Builder</span></div>
+    <div class="pa-row"><b>回收</b><span>trace · 结果 · 学到的，<br>都回到同一个 Brain</span></div>
+    <div class="pa-row"><b>默认值</b><span>哪个 Brain、哪种模式、<br>在哪跑，都不用问人</span></div>
+  </div>
+</div>
+
+<!-- ② Human-on-the-loop -->
+<div class="pane blk" id="hum">
+  <div class="pt"><span class="no">2</span><b style="color:#9a3412">Human-on-the-loop</b><small class="solo"><svg width="14" height="14" viewBox="0 0 26 26"><circle cx="13" cy="8" r="5" fill="#fff"/><path d="M3,25 C3,17 8,14 13,14 C14,14 23,17 23,25 Z" fill="#fff"/></svg>人只在这里</small><small>按条件触发，不是每个 run 都停</small><small class="r">一个人兼两个角色时，流程不变</small></div>
+  <div class="who" style="top:36px"><svg width="18" height="18" viewBox="0 0 26 26"><circle cx="13" cy="8" r="5" fill="#fff"/><path d="M3,25 C3,17 8,14 13,14 C18,14 23,17 23,25 Z" fill="#fff"/></svg><div><b>产品</b><span>做什么<br>ACs</span></div></div>
+  <div class="who b2" style="top:96px"><svg width="18" height="18" viewBox="0 0 26 26"><circle cx="13" cy="8" r="5" fill="#fff"/><path d="M3,25 C3,17 8,14 13,14 C18,14 23,17 23,25 Z" fill="#fff"/></svg><div><b>Builder</b><span>怎么做<br>守质量</span></div></div>
+  <div class="lanesep"></div>
+  <div id="hpoints"></div>
+</div>
+
+<!-- ④ Execution -->
+<div class="pane blk" id="exe">
+  <div class="pt"><span class="no">4</span><b>执行编排</b></div>
+  <div class="tip"><b>TIP</b><span>人只参与 <em>需求 · 设计 · 交付</em>，其余全由 Agent 自主</span></div>
+  <div class="nohum"><b>阶段</b><span style="color:#c2410c">橙色 = 人参与</span><br>其余 = Agent</div>
+  <div id="cols"></div>
+  <div id="lanes"></div>
+  <div class="ends-l">只管两头<span>中间交给 agent</span></div>
+  <div id="ends"></div>
+  <div class="modes">
+    <div><b>Autonomous Pipeline</b><span>按 profile 选两端的深度：full · bugfix · trivial · research</span></div>
+    <div><b>Native Run</b><span>小改动直接做：改 → 测 → 按需专家评审 → 提交。有风险的改动只问一次：直接做，还是走 Pipeline</span></div>
+  </div>
+</div>
+
+<!-- Run Trace: the one source both Reflect and Eval read -->
+<div class="pane blk" id="trace">
+  <div class="tr-t"><b>Run Trace</b><span>每个 run 的完整记录 · Reflect 与 Eval 同源</span></div>
+  <div class="tr-items"><span>意图与计划</span><span title="改了什么 · 跑了什么 · 对外做了什么">关键动作</span><span>决策与理由</span><span>检查结果</span><span class="h">人的回答与纠正</span><span>全口径 token</span></div>
+</div>
+
+<!-- ② Reflect -->
+<div class="pane blk" id="ref">
+  <div class="pt"><span class="no">2</span><b>Reflect 闭环</b><small>读这个 run 自己的 trace：学到了什么，按类型写回 Brain</small></div>
+  <div class="ritems">
+    <div class="ri"><b>关键决策</b><em>Key decisions<code>decision</code></em><span>定了什么、为什么、<br>否决了什么</span></div>
+    <div class="ri"><b>经验教训</b><em>Lessons &amp; Learns<code>pitfall</code></em><span>做成的 · 失败的 · 踩过的坑</span></div>
+    <div class="ri"><b>纠正</b><em>Corrections<code>correction</code></em><span>人纠正过的判断，<br>同一问题不问第二次</span></div>
+    <div class="ri"><b>缺口</b><em>Gaps<code>→ 下一个 run</code></em><span>缺的知识、待补的测试</span></div>
+  </div>
+</div>
+
+<!-- ③ Eval -->
+<div class="pane blk" id="eva">
+  <div class="pt"><span class="no">3</span><b>Eval</b><small>独立评估：做得怎么样</small></div>
+  <div class="eq">做完这次任务，系统是不是<br>比之前更少需要人？</div>
+  <div class="ein">输入：跨 run 汇总 Run Trace，含 golden task</div>
+  <div class="eg" style="top:136px"><b>Autonomous</b><em>自主度</em>
+    <div>无人工介入完成的 run 占比</div>
+    <div>交付正确率：验证通过，不只是没人纠正</div></div>
+  <div class="eg" style="top:268px"><b>Human Attention</b><em>人的注意力</em>
+    <div>介入落在判断点的比例</div>
+    <div>重复纠正率趋向 0</div></div>
+  <div class="eg" style="top:400px"><b>Knowledge Health</b><em>知识健康</em>
+    <div>知识有用率 · 过时与冲突条目</div>
+    <div>去掉知识后 golden task 掉分 = 知识在承重</div></div>
+  <div class="eg" style="top:532px"><b>Token Cost</b><em>成本记录</em>
+    <div>全口径：input · output · cache 读写</div>
+    <div>按成功任务计；只做诊断，不设上限</div></div>
+  <div class="eout">
+    <div class="h">→ 低分 run 标给人复看，只看这些</div>
+    <div class="k">→ 缺口和新 golden case 写回 Brain</div>
+  </div>
+</div>
+
+<!-- Brain -->
+<div id="brain" class="blk">
+  <div class="bt"><b>Domain Brain</b><em>领域知识 · DDD</em><span>每个项目一个 Brain。产品和 Builder 各维护自己那一侧，agent 把每个 run 学到的写回对应一侧；只保留当前有效的知识。</span></div>
+  <div class="bfiles">
+    <div class="zh">主要 MARKDOWN</div>
+    <div class="frowx">
+      <div class="doc"><b>AGENTS.md</b><em>身份<i class="own both">共同</i></em><span>做什么 · 边界<br>从哪里读起</span></div>
+      <div class="doc"><b>PRODUCT.md</b><em>产品<i class="own">产品</i></em><span>意图 · 用户<br>非目标</span></div>
+      <div class="doc"><b>TECH.md</b><em>技术<i class="own">Builder</i></em><span>架构 · 约定<br>运行时的坑</span></div>
+      <div class="doc"><b>IMPROVEMENT.md</b><em>改进<i class="own">Builder</i></em><span>做成的 · 失败的<br>踩过的坑</span></div>
+      <div class="doc"><b>PROJECT.md</b><em>项目<i class="own both">共同</i></em><span>当前重点 · 决策<br>待办</span></div>
+      <div class="doc"><b>gates/ skills/</b><em>门禁 · 能力<i class="own">Builder</i></em><span>质量 · 安全<br>Skills · Tools</span></div>
+    </div>
+    <div class="bmeta"><b>资产 0..N</b>代码仓库 · 数据源 · 文档，纯知识的 Brain 也完整　　<b>*-archive.md</b>被覆盖或撤回的历史，只供查阅</div>
+  </div>
+  <div class="onto">
+    <div class="zh">轻量 ONTOLOGY · 不用图数据库</div>
+    <div class="ot"><b>分类</b><span>7 种类型，3 层</span></div>
+    <div class="ot" style="margin-top:4px"><b style="font-weight:400;color:#a7d0c9">元认知</b><span><code>principle</code><code>correction</code></span></div>
+    <div class="ot" style="margin-top:4px"><b style="font-weight:400;color:#a7d0c9">认知</b><span><code>decision</code><code>model</code></span></div>
+    <div class="ot" style="margin-top:4px"><b style="font-weight:400;color:#a7d0c9">操作</b><span><code>guideline</code><code>pitfall</code><code>process</code></span></div>
+    <div class="ot"><b>关系</b><span>写入时声明：<code class="r">new</code><code class="r">same</code><code class="r">adds to</code><code class="r">replaces</code><code class="r">repeats</code></span></div>
+    <div class="ot"><b>生命周期</b><span>只会新增 · 覆盖 · 撤回，不按时间衰减</span></div>
+  </div>
+  <div class="bflow"><b>一个 Brain，多路执行</b><span><i>READ</i>本机和云端的每个 run 读同一份</span><span><i>WRITE</i>Reflect 回写 · 人的纠正 · Eval 缺口，进同一份</span><span><i>COMPOUND</i>下一个 run 更少需要人</span></div>
+</div>
+
+<svg id="wires" viewBox="0 0 1600 1236">
+  <defs>
+    <marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+    <marker id="aE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="aH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+  </defs>
+  <g id="wireg"></g>
+</svg>
+
+</div>
+</div></div>
+<script>
+// ---------- geometry (stage px) ----------
+const EX=480, EY=236;              // execution pane origin
+const C0=104, CW=92;                // first stage column x (pane-relative), column width
+const cx=i=>EX+C0+CW*i+CW/2;        // stage column centre, absolute
+const rcx=i=>C0+CW*i+CW/2;          // stage column centre, pane-relative
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html,style)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)Object.assign(e.style,style);return e;};
+
+// ---------- ② funnel rows ----------
+const W=[240,222,204,186,168,150], RH=100, RG=14, RT=50, PANE=256;
+const rows=[
+  {tier:'ALL',t:'Run 里的每一个决策',s:'写什么 · 怎么写 · 测什么<br>做完没有 · 能不能上线',bg:'#f3f4f6',c:'#111827'},
+  {tier:'MECHANICAL',t:'Brain 已有答案',s:'照已有的决策、原则、<br>非目标直接执行',bg:'#dbf1ec',c:'#0f766e'},
+  {tier:'MECHANICAL',t:'确定性检查来判',s:'test · lint · 安全门禁<br>看 exit code，不看模型意见',bg:'#e8ecf2',c:'#111827'},
+  {tier:'TASTE',t:'Agent 授权内自决',s:'有合理默认值：先做、<br>记理由，交付时批量看',bg:'#eef0f3',c:'#111827'},
+  {tier:'JUDGMENT',t:'到人：只剩判断',s:'意图歧义 · 高风险设计<br>不可逆动作 · 交付验收',bg:'#fde4d0',c:'#c2410c'},
+];
+rows.forEach((r,k)=>{
+  const wt=W[k], wb=W[k+1], ins=(wt-wb)/2;
+  $('#frows').appendChild(el('div','frow',`<div class="tier">${r.tier}</div><b style="color:${r.c}">${r.t}</b><span>${r.s}</span>`,{
+    left:((PANE-wt)/2)+'px', top:(RT+k*(RH+RG))+'px', width:wt+'px', height:RH+'px', background:r.bg,
+    clipPath:`polygon(0 0,100% 0,calc(100% - ${ins}px) 100%,${ins}px 100%)`}));
+});
+
+// ---------- ④ stage columns ----------
+const stages=[
+  ['需求','Requirements','澄清意图<br>定验收标准'],
+  ['设计','Design-Spec','方案对比<br>前提审查'],
+  ['计划','Plan','任务拆分<br>完成标准'],
+  ['构建','Build','Native Coding<br>agent 自己定'],
+  ['Agent 评审','Agent Review','对抗评审<br>质量/安全门禁'],
+  ['交付','Deliver','PR / 结果<br>证据报告'],
+  ['Reflect','回写','决策 · 教训<br>纠正'],
+];
+stages.forEach((s,i)=>{
+  const x=C0+CW*i, refl=i===6, hum=[0,1,5].includes(i);
+  $('#cols').appendChild(el('div','colbg'+(refl?' refl':'')+(i===3?' free':'')+(hum?' hum':''),null,{left:x+'px',width:CW+'px'}));
+  $('#cols').appendChild(el('div','sh'+(refl?' refl':'')+(hum?' hum':'')+(i===4?' agent':''),`<b><i>${i+1}</i>${s[0]}</b><em>${s[1]}</em><span>${s[2]}</span>`,{left:x+'px'}));
+});
+
+// ---------- ④ the pipeline owns only the two ends ----------
+[[0,3,'','流程管','把需求理解对'],[3,4,' free','不管',''],[4,7,'','流程管','把质量守住']].forEach(([a,b,f,t,e])=>{
+  $('#ends').appendChild(el('div','ends'+f,`<span>${t}${e?`<em>${e}</em>`:'<i>怎么写、怎么测</i>'}</span>`,{left:(C0+CW*a+4)+'px',width:(CW*(b-a)-8)+'px'}));
+});
+
+// ---------- ① ④ concurrent runs ----------
+// per stage: d=done, c=current, p=waiting on a person, t=to do, s=skipped by profile, n=not in this mode
+const LANES=[
+  {top:130,name:'run A',tag:'Pipeline · full'},
+  {top:166,name:'run B',tag:'Native Run',note:'小改动直接做'},
+  {top:270,name:'run C',tag:'Pipeline · full'},
+  {top:306,name:'run D',tag:'Pipeline · bugfix'},
+];
+// lane state for each demo step (0 = overview)
+const LS=[
+  ['ddddctt','nnnddct','dpttttt','dsdcttt'],
+  ['ttttttt','nnntttt','ttttttt','tsttttt'],
+  ['ttttttt','nnntttt','ttttttt','tsttttt'],
+  ['dcttttt','nnncttt','ctttttt','csttttt'],
+  ['dddcttt','nnndctt','dcttttt','dsctttt'],
+  ['ddddctt','nnnddct','dpttttt','dsdcttt'],
+  ['dddddct','nnndddc','ddctttt','dsddctt'],
+  ['ddddddc','nnndddd','dddcttt','dsdddct'],
+  ['ddddddc','nnndddd','dddcttt','dsdddct'],
+  ['ddddddd','nnndddd','ddddctt','dsddddd'],
+];
+// captions next to a lane's dot: step -> {lane:[stage,text,cls]}
+const LC={
+  0:{2:[1,'⏸ 异步等人答 → 恢复','p'],3:[3,'无人值守','']},
+  1:{0:[0,'排队中','']},
+  2:{0:[0,'装载知识中','']},
+  3:{3:[0,'无人值守','']},
+  4:{3:[2,'无人值守','']},
+  5:{2:[1,'⏸ 等产品和 Builder 看 spec','p'],3:[3,'无人值守','']},
+  6:{2:[2,'↻ 人答完，已恢复',''],0:[5,'等结果评判','p']},
+  7:{3:[5,'无人值守','']},
+  8:{3:[5,'无人值守','']},
+  9:{},
+};
+[
+  {top:112,html:'<b>本机 Local</b><span>独立工作区，主线照常前进</span>'},
+  {top:252,html:'<b>云端 Cloud</b><span>状态持久化 · 异步提问 · 断点恢复 · 不需要人的电脑开着</span>'},
+].forEach(g=>$('#lanes').appendChild(el('div','grp',g.html,{top:g.top+'px'})));
+const laneBox=el('div',null,null,{position:'absolute',left:'0',top:'0'});
+$('#lanes').appendChild(laneBox);
+function renderLanes(step){
+  laneBox.innerHTML='';
+  LANES.forEach((L,n)=>{
+    const lane=el('div','lane',null,{top:L.top+'px'});
+    lane.appendChild(el('div','ll',`<b>${L.name}</b><span>${L.tag}</span>`));
+    const st=LS[step][n].split('');
+    for(let i=0;i<6;i++){
+      const a=st[i], b=st[i+1];
+      if(a==='n') continue;
+      let cls='track';
+      if(a==='d'&&'dcp'.includes(b)) cls+=' done';
+      if(a==='s'||b==='s') cls='track skip';
+      lane.appendChild(el('div',cls,null,{left:rcx(i)+'px',width:CW+'px'}));
+    }
+    st.forEach((v,i)=>{ if(v!=='n'&&v!=='s') lane.appendChild(el('div','dot '+v,null,{left:rcx(i)+'px'})); });
+    const c=(LC[step]||{})[n];
+    if(c&&c[1]) lane.appendChild(el('div','cap '+c[2],c[1],{left:(rcx(c[0])+14)+'px'}));
+    if(L.note) lane.appendChild(el('div','cap',L.note,{left:(C0+6)+'px',color:'#9ca3af'}));
+    laneBox.appendChild(lane);
+  });
+}
+// many more runs, drawn compact: [start stage, current stage at overview, waiting-on-person?]
+const MINI_OFF=[0,-9,-9,-3,-2,0,1,2,2,3];
+const miniRows=[];
+function minis(top,list,label){
+  $('#lanes').appendChild(el('div','more',`<b>${label}</b><span>同时在跑</span>`,{top:(top-2)+'px'}));
+  list.forEach((m,k)=>{
+    const [s0,c,p]=m, y=top+k*7;
+    const row=el('div','mini',null,{left:'0px',top:y+'px',width:'760px'});
+    row.appendChild(el('div','mt',null,{left:rcx(s0)+'px',width:(rcx(6)-rcx(s0))+'px'}));
+    const mf=el('div','mf',null,{left:rcx(s0)+'px',width:'0px'}), md=el('div','md',null,{left:rcx(s0)+'px'});
+    row.appendChild(mf); row.appendChild(md);
+    miniRows.push({s0,c,p,mf,md});
+    $('#lanes').appendChild(row);
+  });
+}
+minis(206,[[0,2],[0,5],[3,4],[0,1],[0,6]],'+5 个 run');
+minis(342,[[0,3],[0,0,1],[0,4],[3,5],[0,2],[0,5],[0,6],[0,1]],'+8 个 run');
+function updateMinis(step){
+  miniRows.forEach(m=>{
+    const c=Math.max(m.s0,Math.min(6,m.c+MINI_OFF[step]));
+    m.mf.style.width=(rcx(c)-rcx(m.s0))+'px';
+    m.md.style.left=rcx(c)+'px';
+    m.md.className='md'+(m.p&&(step===0||step===5)?' p':'');
+  });
+}
+
+// ---------- ② human points: two role lanes, aligned to stage columns ----------
+// top 38 = 产品 (what we want, is it done), top 98 = Builder (how, quality)
+[
+  {r:38,i:0,t:'需求澄清',s:'意图有歧义时'},
+  {r:38,i:1,t:'设计评审',s:'范围与取舍'},
+  {r:38,i:5,t:'结果验收',s:'对照验收标准'},
+  {r:38,i:6,t:'纠正',s:'业务判断',soft:true},
+  {r:98,i:1,t:'设计评审',s:'新、高风险任务'},
+  {r:98,i:5,t:'PR 评审',s:'看证据，不逐行'},
+  {r:98,i:6,t:'纠正',s:'技术判断',soft:true},
+].forEach(p=>$('#hpoints').appendChild(el('div','hp'+(p.soft?' soft':''),`<b>${p.t}</b><span>${p.s}</span>`,{left:(C0+CW*p.i)+'px',top:p.r+'px'})));
+$('#hpoints').appendChild(el('div','hspan',null,{left:(C0+CW*2+4)+'px',width:(CW*3-8)+'px',top:'94px'}));
+$('#hpoints').appendChild(el('div','hp',`<b>审批 · 任意阶段</b><span>危险权限 · 对外 · 不可逆 · 客户数据</span>`,{left:(C0+CW*2+4)+'px',width:(CW*3-8)+'px',top:'100px'}));
+$('#hpoints').appendChild(el('div','hp',`<span style="color:#9ca3af">计划 · 构建 · 评审<br>不需要人</span>`,{left:(C0+CW*2+4)+'px',width:(CW*3-8)+'px',top:'44px'}));
+
+// ---------- wires (each tagged with a key the demo can light up) ----------
+const NS='http://www.w3.org/2000/svg', G=$('#wireg'), WG={};
+function grp(k){if(!WG[k]){const g=document.createElementNS(NS,'g');g.setAttribute('class','w');g.dataset.k=k;G.appendChild(g);WG[k]=g;}return WG[k];}
+function path(k,d,stroke,marker,dash,w){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',stroke);p.setAttribute('stroke-width',w||2);p.setAttribute('class',dash?'dash':'solid');if(dash)p.setAttribute('stroke-dasharray',dash);if(marker)p.setAttribute('marker-end',`url(#${marker})`);grp(k).appendChild(p);}
+function text(k,x,y,t,cls){const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('class',cls);e.textContent=t;grp(k).appendChild(e);}
+// human points drop into their stage
+[0,1,5,6].forEach(i=>path('h'+i,`M${cx(i)},224 L${cx(i)},274`,'#c2410c','aH','4 3',1.6));
+// Intent -> Project Agent
+path('int',`M370,224 L370,234`,'#334155','aE',null,2);
+// Project Agent dispatches to local + cloud groups
+const ly=EY+180, cy2=EY+320;
+path('disp',`M456,${(ly+cy2)/2} L467,${(ly+cy2)/2}`,'#334155',null,null,2);
+path('disp',`M467,${ly} L467,${cy2}`,'#334155',null,null,2);
+path('disp',`M467,${ly} L478,${ly}`,'#334155','aE',null,2);
+path('disp',`M467,${cy2} L478,${cy2}`,'#334155','aE',null,2);
+// every run writes its trace
+path('run2trace',`M860,736 L860,750`,'#334155','aE',null,2);
+// trace -> Reflect (per run) and trace -> Eval (across runs)
+path('trace2ref',`M860,800 L860,822`,'#334155','aE',null,2);
+path('trace2eval',`M1240,776 L1262,776`,'#334155','aE',null,2);
+// Reflect -> Brain (WRITE)
+path('write',`M860,948 L860,970`,'#0f766e','aK',null,2.5);
+text('write',872,964,'写回 WRITE','wl');
+// Eval -> Brain
+path('gold',`M1424,948 L1424,970`,'#0f766e','aK',null,2.5);
+text('gold',1436,964,'缺口 · golden case','wl');
+// Brain -> Project Agent (READ)
+path('read',`M300,970 L300,738`,'#0f766e','aK',null,2.5);
+text('read',312,788,'装载 READ','wl');
+text('read',312,808,'每个 run 启动时','wl2');
+text('read',312,826,'装载相关知识','wl2');
+
+// ---------- step-by-step demo ----------
+const STEPS=[
+  {chip:'全景',cap:'<b>全景</b>Brain 驱动的自主交付闭环。点「自动演示」，或用 ← → 逐步看。'},
+  {chip:'意图',focus:['int'],wires:['int'],cap:'<b>意图进来</b>一句话意图加验收标准：产品提需求和反馈，Builder 提技术债和告警，系统提 Eval 缺口。'},
+  {chip:'装载',focus:['int','pa','brain'],wires:['int','read'],extra:'pulse-files',cap:'<b>Brain 装载</b>产品写的意图与非目标、Builder 写的架构与坑，Project Agent 一起带进每个 run。'},
+  {chip:'并发',focus:['pa','exe'],wires:['disp'],cap:'<b>规范并发</b>同一份契约派发到本机和云端，十几个 run 同时跑。流程只管两端，中间编码和测试由 agent 自己定。'},
+  {chip:'漏斗',focus:['fun','exe'],extra:'play-fun',cap:'<b>决策漏斗</b>run 里的决策先被 Brain、确定性检查、agent 授权逐层吸收，只剩判断到人。'},
+  {chip:'人',focus:['hum','exe'],wires:['h0','h1'],extra:'pulse-hum',cap:'<b>Human-on-the-loop</b>人只在这里：产品管做什么和 ACs，Builder 管怎么做和质量。run C 在设计评审处等两人看 spec，其他 run 照跑。'},
+  {chip:'交付',focus:['hum','exe'],wires:['h5'],cap:'<b>交付评判</b>产品对照验收标准看结果，Builder 看证据审 PR；危险、对外、不可逆的动作才要审批。'},
+  {chip:'Trace',focus:['exe','trace'],wires:['run2trace','h6'],extra:'pulse-trace',cap:'<b>Run Trace</b>每个 run 留下完整记录：计划、关键动作、决策与理由、检查结果、人的回答与纠正、token。'},
+  {chip:'Reflect',focus:['trace','ref','brain'],wires:['trace2ref','write'],extra:'pulse-onto',cap:'<b>Reflect 回写</b>读这个 run 的 trace，把关键决策、教训、纠正按类型写回 Markdown。'},
+  {chip:'Eval',focus:['trace','eva','brain'],wires:['trace2eval','gold'],extra:'pulse-eval',cap:'<b>Eval</b>跨 run 汇总 trace：自主度、人的注意力、知识健康、成本。系统是不是更少需要人？'},
+];
+const APP=$('#app'), BLOCKS=[...document.querySelectorAll('.blk')], EXTRAS=['play-fun','pulse-hum','pulse-files','pulse-onto','pulse-eval','pulse-trace'];
+const DUR=5600; let cur=0, timer=null, playing=false;
+STEPS.forEach((S,i)=>{ if(i===0) return; const c=el('div','chip',`<i>${i}</i>${S.chip}`); c.onclick=()=>{stop();go(i);}; $('#chips').appendChild(c); });
+function go(n){
+  cur=n; const S=STEPS[n];
+  APP.classList.toggle('demo',n>0);
+  BLOCKS.forEach(b=>b.classList.toggle('on',n>0&&S.focus.includes(b.id)));
+  Object.entries(WG).forEach(([k,g])=>g.classList.toggle('on',n>0&&(S.wires||[]).includes(k)));
+  EXTRAS.forEach(x=>APP.classList.remove(x));
+  if(S.extra){ void APP.offsetWidth; APP.classList.add(S.extra); }
+  renderLanes(n); updateMinis(n);
+  $('#cap').innerHTML=S.cap;
+  [...$('#chips').children].forEach((c,i)=>{c.classList.toggle('cur',i+1===n);c.classList.toggle('done',i+1<n);});
+  $('#bOver').classList.toggle('on',n===0);
+}
+function bar(){const p=$('#prog');p.style.transition='none';p.style.width='0';void p.offsetWidth;p.style.transition=`width ${DUR}ms linear`;p.style.width='100%';}
+function tick(){ timer=setTimeout(()=>{ if(cur<STEPS.length-1){go(cur+1);bar();tick();} else {stop();go(0);} },DUR); }
+function play(){ playing=true; $('#bPlay').textContent='❚❚ 暂停'; if(cur===0||cur===STEPS.length-1) go(1); bar(); tick(); }
+function stop(){ playing=false; clearTimeout(timer); $('#bPlay').textContent='▶ 自动演示'; const p=$('#prog');p.style.transition='none';p.style.width='0'; }
+$('#bPlay').onclick=()=>playing?stop():play();
+$('#bNext').onclick=()=>{stop();go(Math.min(STEPS.length-1,cur+1));};
+$('#bPrev').onclick=()=>{stop();go(Math.max(0,cur-1));};
+$('#bOver').onclick=()=>{stop();go(0);};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){stop();go(Math.min(STEPS.length-1,cur+1));}
+  else if(e.key==='ArrowLeft'){stop();go(Math.max(0,cur-1));}
+  else if(e.key===' '){e.preventDefault();playing?stop():play();}
+  else if(e.key==='Escape'){stop();go(0);}
+});
+window.__go=go;
+go(0);
+if(location.hash==='#play') play();
+// #static: plain diagram for export (no demo bar)
+if(location.hash==='#static'){ $('#ctrl').style.display='none'; $('#content').style.top='0'; APP.style.height='1236px'; fit(); }
+
+// ---------- fit to window ----------
+function fit(){const a=$('#app'),H=a.offsetHeight,s=Math.min(innerWidth/1600,innerHeight/H);a.style.transform=`scale(${s})`;a.style.left=((innerWidth-1600*s)/2)+'px';a.style.top=((innerHeight-H*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

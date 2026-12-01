@@ -227,6 +227,7 @@
     - [Quant Trading](#quant-trading)
     - [Payment](#payment)
     - [Insurance](#insurance)
+    - [FinTech Executive Workshop](#fintech-executive-workshop)
   - [Hospitality](#hospitality)
 
 ## Learning and Support Resources
@@ -355,6 +356,7 @@
   - [图解AI三大核心技术：RAG、大模型、智能体](https://mp.weixin.qq.com/s/pe2Rn6O_1KyqfFbCtMpqiw)
   - [红杉 AI Ascent 2026 主题演讲全文译](https://mp.weixin.qq.com/s/rUdF81Reofw7ZbojM0zZwg?scene=334), [2026红杉美国年度分享：AGI已经到来，重新定义AI革命](https://mp.weixin.qq.com/s/kZ-9O-tGMcgoCXEZ897o4Q?scene=334)
   - [An update from Amazon engineering leadership on the role of the developer in the age of AI](https://www.aboutamazon.com/news/company-news/amazon-software-engineer-role-guideline-ai)
+  - [从 AI 工具到自进化组织](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-final.html) - 从工具、数字员工到 AI Native 组织再到自进化：以工作轨迹蒸馏专家经验，数字员工上岗前备好知识、权限、评测、审计四项底座，以 DRI 为支点组织 Agent，分层放权
 
 ### Prompt Engineering
   - [Prompt engineering techniques and best practices with Claude3](https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/)
@@ -757,7 +759,7 @@
   - [E2B]
     - [e2b-dev Github](https://github.com/e2b-dev/E2B)
     - [E2B on AWS](https://github.com/aws-samples/sample-e2b-on-aws)
-    - [E2B 与 AgentCore Runtime API 对照：管理层与运行时调用](https://pippin.amazon.dev/docs/fdHU84jSgFH96Y/e2b-agentcore-runtime-api)
+    - [E2B 与 AgentCore Runtime API 对照：管理层与运行时调用](ai-ml/chatgpt/agent/e2b/E2B%20与%20AgentCore%20Runtime%20API%20对照：管理层与运行时调用-2026-11-02.md) - 管理层与运行时调用逐项对照、Runtime 兼容 SDK 的实现路径、InvokeAgentRuntime 认证授权
       - [AgentCore provider for the official E2B SDK](https://github.com/vokako/e2b-agentcore)
   - [Kata Container]
     - [Kata Container - a secure container runtime with lightweight virtual machines that feel and perform like containers, but provide stronger workload isolation using hardware virtualization technology as a second layer of defense](https://katacontainers.io/)
@@ -765,6 +767,7 @@
     - [GenAI on EKS Starter Kit](https://github.com/aws-samples/sample-genai-on-eks-starter-kit)
   - [Lambda MicroVM]
     - [Lambda MicroVMs 适用场景与 Samples 总结](ai-ml/chatgpt/agent/lambdaMicroVM/Lambda-MicroVM-Use-Cases.md)
+    - [Agent Sandbox 选型](ai-ml/chatgpt/agent/lambdaMicroVM/Agent-Sandbox-Options.md) - 按功能逐层过滤的选型漏斗：Code Interpreter → AgentCore Runtime → Lambda MicroVMs → Nitro Sandbox → EKS / E2B → 原生 Firecracker，含 runc / gVisor / Kata 与 Kata 各 VMM 的同层比较
     - [AWS Lambda MicroVMs core concepts](https://docs.aws.amazon.com/lambda/latest/dg/microvms-how-it-works.html) ([Blog](https://aws.amazon.com/blogs/aws/run-isolated-sandboxes-with-full-lifecycle-control-aws-lambda-introduces-microvms/))
     - [Claude Self-Hosted Sandboxes on AWS Lambda MicroVMs](https://github.com/aws-samples/sample-lambda-microvm-claude-managed-agents)
     - [sample-multi-tenant-ai-agents-on-lambda-microvm](https://github.com/aws-samples/sample-multi-tenant-ai-agents-on-lambda-microvm) 
@@ -778,7 +781,6 @@
     - [AgentCore Launch Pad](https://github.com/aws-samples/sample-agentcore-launchpad/tree/console-v3)
       - [Workshop](https://yourlin.github.io/agent-dlc-workshop/)
     - [New in Amazon Bedrock AgentCore: Build agents with broader knowledge and continuous learning](https://aws.amazon.com/blogs/machine-learning/new-in-amazon-bedrock-agentcore-build-agents-with-broader-knowledge-and-continuous-learning/)
-      - [Amazon Bedrock AgentCore introduces new optimization capabilities to continuously improve agents in production](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/)
     - [Agent Core Hands on Lab]
       - [QuickStart](ai-ml/chatgpt/agent/bedrock_agentcore/quickstart/amazon-bedrock-agentcore-quickstart-key-components.md)
         - Above quick start based on [sample-strands-in-5-minutes bedrock-agentcore-integration](https://github.com/aws-samples/sample-strands-in-5-minutes)
@@ -790,6 +792,7 @@
       - [将 Dify 工作流 运行至 Amazon Bedrock AgentCore 的实践与验证](https://aws.amazon.com/cn/blogs/china/amazon-bedrock-agentcore-practice-validation/)
       - [Migrate agentic workloads to Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/migrate-agentic-workloads-to-amazon-bedrock-agentcore/)
       - [Modernize your applications using Amazon Bedrock AgentCore Gateway and Kiro powers](https://aws.amazon.com/tr/blogs/migration-and-modernization/modernize-your-applications-using-amazon-bedrock-agentcore-gateway-and-kiro-powers/)
+      - [Amazon Bedrock AgentCore vs 阿里 AgentCore：一体化全栈 vs 多平台拼接](ai-ml/chatgpt/agent/bedrock_agentcore/AgentCore_vs_Ali_AgentCore.html) - 定位、客户画像、架构对比、五大优势与按需推荐（基于截至 2026-10-31 的公开信息）
     - [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
       - [Architecture patterns for fast session startup on Amazon Bedrock AgentCore runtime](https://aws.amazon.com/blogs/machine-learning/architecture-patterns-for-fast-session-startup-on-amazon-bedrock-agentcore-runtime/)
     - [Introducing Amazon Bedrock AgentCore Identity: Securing agentic AI at scale](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-agentcore-identity-securing-agentic-ai-at-scale/)
@@ -852,7 +855,11 @@
     - [AIPLC skill](https://amzn-chn.feishu.cn/docx/NRxMdMCJAopDPCxjUDKcte1unLg)
     - [Skills For Real Engineers](https://github.com/mattpocock/skills/tree/main)
     - [AIDLC Collaborative 总结](https://aws-samples.github.io/sample-collaborative-ai-dlc/)
+    - [AWS AI Coding 两年演进：从 AI 辅助开发到 Domain Brain](ai-ml/aicoding/AIDLC-AgentDLC/AWS-AI-Coding-两年演进-v2.1.html)
+    - [AI-DLC Studio 团队分享](ai-ml/aicoding/AIDLC-AgentDLC/AI-DLC-Studio-分享.html) - AI-DLC 1.0 到 2.0：从「靠 AI 自觉」到「靠引擎保证」，统一的决策队列、证据与事件追溯
+    - [Domain Knowledge (Brain) Driven Autonomous Flow](ai-ml/aicoding/AIDLC-AgentDLC/2026-11-05-brain-driven-autonomous-flow.html)（[合并版](ai-ml/aicoding/AIDLC-AgentDLC/2026-11-05-autonomous-flow-combined.html)）
     - [ai-for-software-engineering-on-aws](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws)
+    - [AI DevFlow × AIDLC：AI 写代码之后，企业交付怎么真正变快](ai-ml/aicoding/AIDLC-AgentDLC/devflow_sharing_20261109.pptx) - 从 AI-DLC V1/V2 讲起，用 DORA 定位交付耗时，再看一次真实 MR 上的 AI 评审（commit → review → CI → release → deploy）
     - [qoderwake](https://qoder.cn/qoderwake)
   - [Ontoplogy on AI Coding]
     - [GitNexus: The Zero-Server Code Intelligence Engine - GitNexus is a client-side knowledge graph creator that runs entirely in your browser.](https://github.com/abhigyanpatwari/GitNexus)
@@ -961,6 +968,7 @@
 ### GPU 性能
   - [GPU Perf - LLM GPU推理性能可视化平台](https://github.com/yytdfc/llm-performance-viz)
   - [Chip and Morta - AWS Chip Strategy](https://www.airealist.ai/p/chip-and-mortar)
+  - [GPU 四卡对比：H20 96GB vs H20 141GB vs RTX PRO 6000D vs RTX PRO 5500](EC2/GPU/GPU%20四卡对比.html) - 四款中国区可用 GPU 的规格与适用场景对比
 #### 推理加速 Inference Accleration
   - [PD Prefill and Decode 分离的推理加速](https://mp.weixin.qq.com/s/sQdO0z4hnptJs2_zSCn1Rg?scene=334)
   - [GPU infra as Skills: Claude Code Skills for deploying LLMs on AWS GPU](https://github.com/yuhuiaws/ML-study/tree/main/%E7%94%9F%E6%88%90%E5%BC%8FAI/Claude-code-Skills)
@@ -1402,6 +1410,7 @@
 - [Top 2022 AWS data protection service and cryptography tool](https://aws.amazon.com/blogs/security/top-2022-aws-data-protection-service-and-cryptography-tool-launches/)
 
 ### Security For AI and AI For Security
+  - [AI 时代的网络安全新范式：从边界防御走向持续验证、最小授权与智能体治理](security/ai_security/02_AI_Cybersecurity.pdf) - 金融科技高管研讨会 AI 安全 Session 回顾：AI 让攻防速度不对称，安全工作从定期扫描转向持续验证、最小授权和智能体治理
   - [AWS Continuum - Security Agent Workshop](https://workshop-eval.gcr.aws.dev/events/aiforsecurity-workshop-20260918)
     - [Security Agent Workshop 总结](security/secure-development/security-agent/AWS-Security-Agent-实验总结.md)
   - [Break It to Secure It: A Hands-on Agent Governance Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/bf8d9c7e-b59e-4093-bacd-0a473f5ef137/en-US)
@@ -1514,6 +1523,7 @@
 - [Automated Security Response on AWS](https://aws.amazon.com/solutions/implementations/automated-security-response-on-aws/)
 
 ### Vulnerability Assessment - Inspector and Alternative
+- [PHP2Shell 事件（CVE-2026-109618 / 109619，预认证 RCE）应对要点](security/ai_security/PHP2Shell.pptx) - 业务风险、是否受影响、补丁与临时措施，以及用 Amazon Inspector 发现受影响资产、AWS WAF 规则拦截
 - [Inspector alternantive in China region - tenable nessus](https://zh-cn.tenable.com/products/nessus)
 
 ## Network
@@ -2462,6 +2472,7 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
     - [Life Sciences Innovation with Agentic AI](https://aws.amazon.com/blogs/industries/accelerating-life-sciences-innovation-with-agentic-ai-on-aws/)
     - [Claude for Life Sciences](https://www.anthropic.com/news/claude-for-life-sciences)
     - [Nexus-AI](https://nexus-ai.epochx.cn/)
+      - [Nexus AI 产品汇报 v0.3.29：AI Agent 全生命周期运营平台](ai-ml/chatgpt/agent/nexus_ai/nexus-ai-v0.3.29-product-briefing.html) - 智造 / 装配 / 自驱 / 复利 / 善治五层能力与数字分身，整套部署在客户自有 AWS 账户；两个客户案例（已有应用改造托管、已有 Agent 迁移开放）
     - [临床招募 AI Agent Demo 方案概览](https://nexus-ai-event-workspace-2026.s3.amazonaws.com/f1d592f6-5c39-46e1-afc5-ef5e94c0cf69/0be8d6f8-9b30-4516-b002-2a4ffe62dff0/demo_overview.html)
       - Demo 1: 智能患者-试验匹配 Agent
       - Demo 2: 患者预筛选对话 Agent
@@ -2522,12 +2533,21 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
 	- [backtrader - A feature-rich Python framework for backtesting and trading](https://www.backtrader.com/)
 	- 
 ### Payment
+- [支付行业基础知识](fsi/payment_industry_fundamentals.pptx) - 从商业模式和收入驱动理解支付行业：行业分类、八大业务领域、一笔卡支付经过的机构、六阶段交易生命周期、行业趋势
 - [Agents that transact: Introducing Amazon Bedrock AgentCore payments, built with Coinbase and Stripe](https://aws.amazon.com/blogs/machine-learning/agents-that-transact-introducing-amazon-bedrock-agentcore-payments-built-with-coinbase-and-stripe/)
   - [基于Amazon Bedrock AgentCore与 x402 的Agentic Payment 方案](https://aws.amazon.com/cn/blogs/china/ai-agent-based-on-amazon-bedrock-agentcore-x402-agentic-payment-solution/)
 - [Zero-ETL 在支付业务离线数据上的实践](https://aws.amazon.com/cn/blogs/china/zero-etl-practice-on-offline-payment-business-data/)
 ### Insurance
 - [Documents to Decisions: Agentic Underwriting with Amazon Bedrock event](https://catalog.workshops.aws/workshops/0eb7cf8e-2946-4be3-a1b8-5c6d82037ba3/en-US)
 	- [The complete source code for this workshop](https://github.com/aws-samples/sample-genai-underwriting-workbench-demo)
+
+### FinTech Executive Workshop
+2026-11-13 金融科技高管研讨会各 Session 的要点回顾（PDF）：
+- [AI 重塑全球金融科技：资本流向、财富管理创新与综合金融服务的下一阶段](fsi/01_FinTech_AI_Trends.pdf)
+- [AI 时代的网络安全新范式：从边界防御走向持续验证、最小授权与智能体治理](security/ai_security/02_AI_Cybersecurity.pdf)
+- [链上金融的机构化进程：稳定币、代币化存款、资产代币化与下一代金融基础设施](fsi/03_Onchain_Finance.pdf)
+- [东南亚银行技术现代化：核心系统重构、采购决策与金融科技供应商的竞争定位](fsi/04_SEA_Banking_Modernization.pdf)
+- [金融科技出海与 AI 产品化：Airwallex、金融一账通的市场进入、组织建设与业务演进](fsi/05_Airwallex_OneConnect_Roundtable.pdf)
 
 ## Hospitality
 - [travel concierge agent](https://github.com/awslabs/amazon-bedrock-agentcore-samples/tree/main/05-blueprints/travel-concierge-agent)
