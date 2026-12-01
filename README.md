@@ -356,7 +356,7 @@
   - [图解AI三大核心技术：RAG、大模型、智能体](https://mp.weixin.qq.com/s/pe2Rn6O_1KyqfFbCtMpqiw)
   - [红杉 AI Ascent 2026 主题演讲全文译](https://mp.weixin.qq.com/s/rUdF81Reofw7ZbojM0zZwg?scene=334), [2026红杉美国年度分享：AGI已经到来，重新定义AI革命](https://mp.weixin.qq.com/s/kZ-9O-tGMcgoCXEZ897o4Q?scene=334)
   - [An update from Amazon engineering leadership on the role of the developer in the age of AI](https://www.aboutamazon.com/news/company-news/amazon-software-engineer-role-guideline-ai)
-  - [从 AI 工具到自进化组织](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-final.html) - 从工具、数字员工到 AI Native 组织再到自进化：以工作轨迹蒸馏专家经验，数字员工上岗前备好知识、权限、评测、审计四项底座，以 DRI 为支点组织 Agent，分层放权
+  - [从 AI 工具到自进化组织](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-1201.html) - 从工具、数字员工到 AI Native 组织再到自进化：以工作轨迹蒸馏专家经验，数字员工上岗前备好知识、权限、评测、审计四项底座，以 DRI 为支点组织 Agent，分层放权
 
 ### Prompt Engineering
   - [Prompt engineering techniques and best practices with Claude3](https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/)
@@ -778,8 +778,9 @@
   - [Bedrock AgentCore]
     - [introducing-amazon-bedrock-agentcore](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/)
     - [AgentCore use case examples](ai-ml/chatgpt/agent/Agent-implement-samples.md)
-    - [AgentCore Launch Pad](https://github.com/aws-samples/sample-agentcore-launchpad/tree/console-v3)
-      - [Workshop](https://yourlin.github.io/agent-dlc-workshop/)
+    - [AgentCore LaunchPad](https://github.com/aws-samples/sample-agentcore-launchpad/tree/console-v3)
+      - [使用 Launchpad 无代码端到端 Agent 开发评估闭环实战](https://catalog.us-east-1.prod.workshops.aws/workshops/3f18b2a3-fe79-4559-9efd-7c627088f601/zh-CN)
+      - [SA personal Workshop](https://yourlin.github.io/agent-dlc-workshop/)
     - [New in Amazon Bedrock AgentCore: Build agents with broader knowledge and continuous learning](https://aws.amazon.com/blogs/machine-learning/new-in-amazon-bedrock-agentcore-build-agents-with-broader-knowledge-and-continuous-learning/)
     - [Agent Core Hands on Lab]
       - [QuickStart](ai-ml/chatgpt/agent/bedrock_agentcore/quickstart/amazon-bedrock-agentcore-quickstart-key-components.md)
@@ -969,6 +970,7 @@
   - [GPU Perf - LLM GPU推理性能可视化平台](https://github.com/yytdfc/llm-performance-viz)
   - [Chip and Morta - AWS Chip Strategy](https://www.airealist.ai/p/chip-and-mortar)
   - [GPU 四卡对比：H20 96GB vs H20 141GB vs RTX PRO 6000D vs RTX PRO 5500](EC2/GPU/GPU%20四卡对比.html) - 四款中国区可用 GPU 的规格与适用场景对比
+  - [RTX PRO 6000D 部署 DeepSeek-V4.1-Flash：长上下文性能与业务选型](EC2/GPU/RTXPro6000D-DS4.1Flash-performance-guide.html) - 105 格性能矩阵（共享前缀热读、独立冷读、持续冷读），按业务场景换算首字等待与并发准入参数
 #### 推理加速 Inference Accleration
   - [PD Prefill and Decode 分离的推理加速](https://mp.weixin.qq.com/s/sQdO0z4hnptJs2_zSCn1Rg?scene=334)
   - [GPU infra as Skills: Claude Code Skills for deploying LLMs on AWS GPU](https://github.com/yuhuiaws/ML-study/tree/main/%E7%94%9F%E6%88%90%E5%BC%8FAI/Claude-code-Skills)

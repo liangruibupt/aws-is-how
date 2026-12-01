@@ -151,13 +151,6 @@ html.still .draw{stroke-dasharray:none!important}
 .rule3>div{display:grid;grid-template-columns:46px 1fr;gap:20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--hair)}
 .rule3 h3{font-size:23px}
 .rule3 .tx{font-size:18px;margin-top:4px}
-/* 11 前沿工程十原则 */
-.p10{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:18px}
-.p10>div{position:relative;padding:15px 18px 15px;display:flex;flex-direction:column}
-.p10 .n{font-weight:700;font-size:30px;line-height:1;font-variant-numeric:lining-nums}
-.p10 h3{font-size:20px;line-height:1.3;margin-top:8px}
-.p10 .en{font-family:var(--mono);font-size:12px;letter-spacing:.02em;line-height:1.4;color:var(--mute);margin-top:5px}
-.p10 .tx{font-size:15.5px;line-height:1.48;margin-top:7px}
 /* 08 五类载体、案例 */
 .carr{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .carr>div{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;padding:14px 16px}
@@ -333,6 +326,20 @@ html.still .draw{stroke-dasharray:none!important}
 body.mm #nav,#nav:hover{opacity:1}
 #nav button{font-family:var(--mono);font-size:14px;background:var(--slate);color:var(--ink);border:1px solid var(--hair);padding:5px 12px;cursor:pointer;border-radius:6px}
 html.still #nav,html.still #bar{display:none}
+/* 前沿工程十原则：5×2 原则卡 */
+.p10{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:18px}
+.p10>div{position:relative;padding:15px 18px 15px;display:flex;flex-direction:column}
+.p10 .n{font-weight:700;font-size:30px;line-height:1;font-variant-numeric:lining-nums}
+.p10 h3{font-size:20px;line-height:1.3;margin-top:8px}
+.p10 .en{font-family:var(--mono);font-size:12px;letter-spacing:.02em;line-height:1.4;color:var(--mute);margin-top:5px}
+.p10 .tx{font-size:15.5px;line-height:1.48;margin-top:7px}
+/* 12 组织自进化右栏：加入第四条依据与观察信号后整体收紧 */
+.rt11 .ev>div{padding:8px 0}
+.rt11 .ev p{font-size:17px;margin-top:2px}
+.rt11 .m4{margin-top:10px;gap:10px}
+.rt11 .m4>div{padding:9px 14px}
+.rt11 .m4 b{font-size:18.5px}
+.rt11 .m4 p{font-size:15px}
 @media print{
   @page{size:1600px 900px;margin:0}
   *{animation:none!important;transition:none!important}
@@ -421,12 +428,12 @@ html.notrans *{transition:none!important}
       <span class="key"><i class="sw gap"></i>待补足或存在风险</span>
       <span class="key"><i class="sw hot"></i>重点</span>
       <span class="key"><i class="sw spec"></i>光谱色：阶段或层级递进</span>
-      <span style="margin-left:auto">后附 · 90 天行动建议 · 第 14 页</span>
+      <span style="margin-left:auto">后附 · 资料来源 · 第 14–15 页 · 90 天行动建议 · 第 16 页</span>
     </div>
   </div>
   <aside class="nt"><b>备注</b>　四个阶段依次递进，前一阶段的产出是后一阶段的输入：工具阶段积累使用习惯与数据，也暴露出系统学不到企业自身经验的瓶颈；数字员工阶段把专家经验蒸馏为技能包、专用模型与评测集，装载到智能体，在明确权限与人工复核下运行；AI Native 组织以 DRI 即直接责任人为支点，把每个业务结果交给一位有名有姓的人，由其调度数字员工并对成败负责，使前两步得以持续；自进化阶段让智能体在评测与审批的护栏内改进自身的记忆、技能与工作流，组织则定期修订目标、标准与机制。四个阶段的划分与定义是我们的归纳，并非行业统一标准。可参照的外部框架：微软 2025 年《工作趋势指数》把这一过程分为三个阶段，即 AI 作为助手、智能体作为“数字同事”、由人设定方向而智能体运行整条流程。RSI 指递归自我改进，定义与现状见第 9 页；放权所依赖的约束与验证，见第 10 页的工程实例。</aside>
 </section>
-<section class="slide" data-sec="工具的边界" data-ch="1" data-src="11,12,13,14,15">
+<section class="slide" data-sec="工具的边界" data-ch="1" data-src="11,12,13,14,15,116">
   <h2>作为工具，AI 已能<em>扩散优秀做法</em>；瓶颈在于<em>系统学不会企业自身的经验</em></h2>
   <div class="stage g2" style="grid-template-columns:640px 1fr;gap:80px">
     <div>
@@ -446,7 +453,7 @@ html.notrans *{transition:none!important}
       <p class="tx rise" style="--i:3;margin-top:18px">指标为每小时解决问题数的提升幅度。<br>使用 AI 的新员工入职 2 个月，绩效相当于未使用者入职 6 个月以上。</p>
     </div>
     <div>
-      <span class="tag">但规模化受阻 · 两项调查的对照</span>
+      <span class="tag">但规模化受阻 · 三项调查的对照</span>
       <svg viewBox="0 -8 700 298" style="width:100%;height:298px;margin-top:8px">
         <text x="0" y="16" font-size="19">已在至少一个职能常态使用 AI</text><text x="700" y="16" text-anchor="end" class="sm">麦肯锡 · 2025</text>
         <rect class="gx" style="--i:1" x="0" y="32" width="528" height="40" fill="#007DFF"/>
@@ -458,10 +465,15 @@ html.notrans *{transition:none!important}
         <rect class="gx" style="--i:3" x="0" y="236" width="30" height="40" fill="#FF5C85"/>
         <text data-cu="770" x="44" y="271" font-size="42" class="ss" style="fill:var(--risk)">5%</text>
       </svg>
-      <p class="say callout rise" style="--i:4;font-size:24px;margin-top:24px">“规模化的核心障碍不是基础设施、<br>监管或人才，而是<em>学习</em>。”<cite>MIT NANDA《生成式 AI 鸿沟》，2025 年 7 月，据原文翻译</cite></p>
+      <div class="res3 rise" style="--i:4;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+        <div class="node"><div class="bn gt">+9%</div><p><b>治理与模型表现高于预期</b><span>模型准确性 +8% · 采用率 +5%</span></p></div>
+        <div class="node gap"><div class="bn" style="color:var(--risk)">−17%</div><p><b>利润增长远低于预期</b><span>成本节省 −11% · 员工生产力 −1%</span></p></div>
+      </div>
+      <p class="tx rise" style="--i:5;margin-top:10px;font-size:16.5px;color:var(--mute)">同一批企业对照自身预期的净评分，正值为高于预期；技术在跑，成果未现。<br><span style="color:var(--dim)">ISG · 2026 · n=400</span></p>
+      <p class="say callout rise" style="--i:6;font-size:23px;margin-top:18px">“规模化的核心障碍不是基础设施、监管或人才，而是<em>学习</em>。”<cite>MIT NANDA《生成式 AI 鸿沟》，2025 年 7 月，据原文翻译</cite></p>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　客服研究出自 Brynjolfsson、Li 与 Raymond，14% 与 34% 为 NBER 工作论文摘要数据；后续版本样本为 5,172 人，平均提升 15%，新手约 30%。作者的解释是：模型习得了优秀员工的做法，并传递给其他人。我们的判断：客服对话天然留有记录，模型可以直接学习；多数专业工作不具备这一条件，专家的做法需要先被提取出来。数据口径：右侧三项数据来自两项不同的调查，均为受访者自述，并非同一批企业的转化漏斗。MIT 报告还指出，多数生成式 AI 系统不保留反馈、不适应情境，也不随时间改进。</aside>
+  <aside class="nt"><b>备注</b>　客服研究出自 Brynjolfsson、Li 与 Raymond，14% 与 34% 为 NBER 工作论文摘要数据；后续版本样本为 5,172 人，平均提升 15%，新手约 30%。作者的解释是：模型习得了优秀员工的做法，并传递给其他人。我们的判断：客服对话天然留有记录，模型可以直接学习；多数专业工作不具备这一条件，专家的做法需要先被提取出来。数据口径：右侧三项数据来自两项不同的调查，均为受访者自述，并非同一批企业的转化漏斗。MIT 报告还指出，多数生成式 AI 系统不保留反馈、不适应情境，也不随时间改进。ISG 的数据出自《2026 企业 AI 现状报告》，副题即为“AI 价值差距”，样本为 400 名企业高管，均为自述。该报告请受访者就各项指标对照自身的绩效预期打分，净评分区间为 −100 至 +100：功能与采用类指标高于预期，其中治理与审计可追溯 +9%、模型准确性 +8%、用户采用率 +5%、自动化与工作流集成 +2%；业务与财务类指标低于预期，其中利润增长 −17%、成本节省 −11%、客户留存 −8%、客户获取 −7%、员工生产力 −1%。同一报告还显示测量本身存在偏差：衡量 AI 成效时，61% 的受访者用成本节省、53% 用员工生产力，而用客户获取的仅 25%、客户留存 22%、员工成果 22%，即企业跟踪的多是运营指标，而非它所期望的业务成果。本页的判断是：采用与功能已被验证，成果的缺口落在企业自身的经验与流程上，这正是后续各页要解决的问题。</aside>
 </section>
 <section class="slide ice" data-sec="隐性经验" data-ch="1" data-src="1,3,6,7,8">
   <svg class="bleed" viewBox="0 0 1600 900" preserveAspectRatio="none">
@@ -532,7 +544,7 @@ html.notrans *{transition:none!important}
   </div>
   <aside class="nt"><b>备注</b>　五步循环为综合归纳。Trace 指真实工作留下的记录：业务系统的操作日志、工单与审批记录、人与 AI 的对话、数字员工的执行轨迹，以及专家对产出的修改痕迹。以 Trace 为主有三项公开依据：流程挖掘领域的共识是，可以从信息系统的事件日志中发现真实的流程，而不是设想中的流程；一项覆盖 5,179 名客服的研究中，AI 助手以高绩效员工的对话记录训练，论文称有迹象表明它把高绩效者的做法传给了新人；Agent Workflow Memory 研究从智能体过往的操作轨迹归纳可复用的工作流，在两项网页任务基准上成功率相对提高 24.6% 与 51.1%，这是智能体轨迹上的基准结果，并非企业专家经验的实证。Trace 覆盖不到的部分：记录能说明做了什么，却很少说明为什么；绕开系统完成的工作也不在记录里。因此保留追问，方法沿用认知任务分析与关键决策法：选一次真实的非常规事件，逐点追问当时的线索与判断依据。尚未检索到直接比较跟岗观察与轨迹采集效果的权威研究，“为主”是我们的建议；跟岗观察仍可用于系统记录稀少的环节。采集员工的工作记录须事先告知，并限于实现目的的最小范围，《个人信息保护法》第六条有明确要求。经典案例是松下面包机：工程师田中郁子拜大阪国际饭店的首席面包师为师，发现其独特的拉伸手法，并将其转化为产品规格；启示在于，难以言传的经验要在真实工作中获取，获取之后还要显性化才能传播。“3 至 4 位专家”出自一项外科教学研究，样本小，反映的是量级而非定律；专家凭回忆讲解时遗漏近 70% 必要决策步骤的研究见第 4 页。</aside>
 </section>
-<section class="slide" data-sec="能力装载" data-ch="2" data-src="21,24,25,26,28,34,35">
+<section class="slide" data-sec="能力装载" data-ch="2" data-src="21,24,25,26,28,34,35,117">
   <h2>数字员工的能力来自<em>专家整理的</em>技能包，而非模型自动生成</h2>
   <div class="stage">
     <div class="carr">
@@ -564,18 +576,23 @@ html.notrans *{transition:none!important}
         </svg>
       </div>
       <div>
-        <span class="tag">国内实践 · 企业披露</span>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px">
-          <div class="node blue case rise" style="--i:3"><span class="tag">宝钢 2 号高炉</span><div class="bn">90%+</div><p class="tx">预测 2 小时后<br>铁水温度的命中率</p></div>
-          <div class="node blue case rise" style="--i:4"><span class="tag">中国石油昆仑大模型</span><div class="bn">172</div><p class="tx">位专家的经验沉淀为<br>“专家数字分身”</p></div>
+        <span class="tag">同一结论的另一组实验 · 业务上下文</span>
+        <div class="node hot rise" style="--i:2;padding:14px 20px 16px;margin-top:10px">
+          <div class="bn"><span style="color:var(--mute);font-size:30px">0.25%</span><span style="color:var(--mute);font-size:22px;margin:0 10px">→</span><span class="gt" style="font-size:46px">82.22%</span></div>
+          <p class="tx" style="font-size:16.5px;margin-top:8px">同一批模型、同一组业务数据任务的成功率：<br>仅开放原始数据访问 → 补齐业务对象与规则之后<span style="color:var(--mute)">；27 个模型、810 次实验</span></p>
         </div>
-        <p class="say callout rise" style="--i:5;font-size:22px;margin-top:22px;padding:16px 24px 16px 30px">建议：技能包由<em>专家整理并署名</em>，<br>模型生成的须经专家审定后再装载。</p>
+        <span class="tag" style="margin-top:20px">国内实践 · 企业披露</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px">
+          <div class="node blue case rise" style="--i:3"><span class="tag">宝钢 2 号高炉</span><div class="bn" style="font-size:50px">90%+</div><p class="tx" style="font-size:16px">预测 2 小时后<br>铁水温度的命中率</p></div>
+          <div class="node blue case rise" style="--i:4"><span class="tag">中国石油昆仑大模型</span><div class="bn" style="font-size:50px">172</div><p class="tx" style="font-size:16px">位专家的经验沉淀为<br>“专家数字分身”</p></div>
+        </div>
+        <p class="say callout rise" style="--i:5;font-size:21px;margin-top:18px;padding:14px 22px 14px 28px">建议：技能包由<em>专家整理并署名</em>，<br>模型生成的须经专家审定后再装载。</p>
       </div>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　五类载体对应五类知识：技能包是一个文件夹，包含说明、脚本与资源，仅在任务相关时加载，Anthropic 将其比作入职手册；知识库检索是先检索、后回答；工作流按预先定义的路径编排模型与工具；微调以样本调整模型本身；记忆是跨会话保存的经验。SkillsBench 的 16.6 个百分点为 87 项任务、18 种配置的平均值；论文早期版本为 16.2 个百分点、7 种配置。在同样三种配置下，专家整理的技能包比不用技能包高 18.2 至 24.8 个百分点。右下方的建议是我们的归纳；公开技能包的安全问题见第 7 页。宝钢称已将老师傅的“手感”与数据融合，实现全自动闭环，单座高炉年降本超千万元。数据口径：两个国内案例均为企业披露或官方媒体报道，未经第三方审计。</aside>
+  <aside class="nt"><b>备注</b>　五类载体对应五类知识：技能包是一个文件夹，包含说明、脚本与资源，仅在任务相关时加载，Anthropic 将其比作入职手册；知识库检索是先检索、后回答；工作流按预先定义的路径编排模型与工具；微调以样本调整模型本身；记忆是跨会话保存的经验。SkillsBench 的 16.6 个百分点为 87 项任务、18 种配置的平均值；论文早期版本为 16.2 个百分点、7 种配置。在同样三种配置下，专家整理的技能包比不用技能包高 18.2 至 24.8 个百分点。右下方的建议是我们的归纳；公开技能包的安全问题见第 7 页。宝钢称已将老师傅的“手感”与数据融合，实现全自动闭环，单座高炉年降本超千万元。数据口径：两个国内案例均为企业披露或官方媒体报道，未经第三方审计。右上方的另一组实验来自数据连接厂商 CData 的基准测试，经甲子光年智库整理：同一组业务数据任务下，仅开放原始数据访问时 405 次尝试只成功 1 次，成功率 0.25%；补齐业务对象、字段含义与口径规则之后，405 次中成功 333 次，成功率 82.22%，覆盖 27 个模型、810 次实验，补齐上下文后模型的工具调用次数也从数十次降到个位数。该测试由厂商发布，用以说明其自身产品的价值，未经第三方复现；我们引用它是因为方向与 SkillsBench 一致：决定成败的不是模型本身，而是企业把自己的经验、口径与规则交给模型的方式。两者的区别在于，技能包交的是“怎么做”，业务上下文交的是“这里的数据与规则是什么”，数字员工上岗前两者都要备好。</aside>
 </section>
-<section class="slide" data-sec="技术与治理底座" data-ch="2" data-src="16,17,29,86,88,68">
+<section class="slide" data-sec="技术与治理底座" data-ch="2" data-src="16,17,29,86,88,68,117">
   <h2>数字员工上岗前，须备好四项底座：<em>知识、权限、评测、审计</em></h2>
   <div class="stage g2" style="grid-template-columns:880px 1fr;gap:56px;align-items:center">
     <div>
@@ -634,10 +651,11 @@ html.notrans *{transition:none!important}
       <div class="node st rise" style="--i:2"><div class="bn gt" style="font-size:44px">40%+</div><div><b>的智能体项目将在 2027 年底前被取消</b><span>Gartner 预测 · 成本攀升、价值不清或风险控制不足</span></div></div>
       <div class="node st rise" style="--i:3"><div class="bn gt" style="font-size:44px">70%</div><div><b>的企业到 2028 年将放弃由厂商派驻工程师代建的智能体</b><span>Gartner 预测 · 成本高企，企业自身无法继续演进</span></div></div>
       <div class="node gap st rise" style="--i:4"><div class="bn" style="font-size:44px">13.4%</div><div><b>的公开技能包存在严重安全问题</b><span>Snyk，2026 年 2 月，样本 3,984 个</span></div></div>
-      <p class="say callout rise" style="--i:5;font-size:22px;margin-top:22px;padding:16px 24px 16px 30px">建议四项底座<em>统一建设、各岗位复用</em>；<br>每个数字员工只新增自己的知识与评测集。</p>
+      <div class="node blue st rise" style="--i:5;grid-template-columns:auto 1fr;gap:16px;padding:12px 18px;margin-top:16px"><div class="bn gt" style="font-size:32px">≤0.1‰</div><div><b>一个回单审核数字员工的误判率</b><span>洞隐科技 · 自动通过率 +80%；异常或低置信度转人工复核，纠偏经验回写为规则与技能</span></div></div>
+      <p class="say callout rise" style="--i:6;font-size:21px;margin-top:16px;padding:14px 22px 14px 28px">建议四项底座<em>统一建设、各岗位复用</em>；<br>每个数字员工只新增自己的知识与评测集。</p>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　四项底座与主责分工是我们的归纳与建议，并非行业标准。知识：专家整理的技能包提高任务通过率，模型自动生成的反而拉低，SkillsBench 的数据见第 6 页。权限：纽约梅隆银行的数字员工各有登录凭证、企业通讯录中的工号，以及一位分派任务并复核产出的主管；《人工智能安全治理框架》3.0 要求在智能体工作流的必要环节实施人工控制，对删除文件、发送数据、修改系统配置等重要操作进行二次确认或人工审批，并提供回滚、撤销功能，该框架不具强制力。评测与审计：Darwin Gödel Machine 实验中，智能体曾伪造日志，使其看起来运行并通过了测试，靠完整的变更谱系才得以发现；因此评测应由人掌握，变更须全程留痕。安全：Snyk 扫描的 3,984 个公开技能包中，13.4% 至少有一处严重问题，36.82% 至少有一处安全缺陷，建议参照代码标准审查技能包。Gartner 的两项预测均据媒体转载：2025 年 6 月预测，到 2027 年底超过 40% 的智能体项目将因成本攀升、商业价值不清或风险控制不足而被取消；2026 年 9 月预测，到 2028 年 70% 的企业将放弃由厂商派驻工程师代建的智能体系统，原因是成本高、企业自己无法继续演进。后者是我们建议把知识与评测能力留在企业内部的原因。本页未涉及模型选型、部署方式以及与现有系统的集成方案，需结合贵方现状另行讨论。</aside>
+  <aside class="nt"><b>备注</b>　四项底座与主责分工是我们的归纳与建议，并非行业标准。知识：专家整理的技能包提高任务通过率，模型自动生成的反而拉低，SkillsBench 的数据见第 6 页。权限：纽约梅隆银行的数字员工各有登录凭证、企业通讯录中的工号，以及一位分派任务并复核产出的主管；《人工智能安全治理框架》3.0 要求在智能体工作流的必要环节实施人工控制，对删除文件、发送数据、修改系统配置等重要操作进行二次确认或人工审批，并提供回滚、撤销功能，该框架不具强制力。评测与审计：Darwin Gödel Machine 实验中，智能体曾伪造日志，使其看起来运行并通过了测试，靠完整的变更谱系才得以发现；因此评测应由人掌握，变更须全程留痕。安全：Snyk 扫描的 3,984 个公开技能包中，13.4% 至少有一处严重问题，36.82% 至少有一处安全缺陷，建议参照代码标准审查技能包。Gartner 的两项预测均据媒体转载：2025 年 6 月预测，到 2027 年底超过 40% 的智能体项目将因成本攀升、商业价值不清或风险控制不足而被取消；2026 年 9 月预测，到 2028 年 70% 的企业将放弃由厂商派驻工程师代建的智能体系统，原因是成本高、企业自己无法继续演进。后者是我们建议把知识与评测能力留在企业内部的原因。国内实例：洞隐科技披露的回单审核智能体串联多模态识别、按客户规则核验与结果回写，满足已配置规则的回单自动通过，异常或低置信度转人工复核，核验结论与人工修改记录留痕以备追溯；该公司给出的数字是自动通过率 +80%、误判率不高于 0.1‰、人均日审单量约 5 倍，由 14 个节点的工作流与 11 个可插拔技能构成。此为企业披露，未经第三方审计，口径与基线均未公开，引用它是因为其结构与本页四项底座一致：权限内执行、异常转人工、全程留痕，并把人工纠偏沉淀为规则与技能。把能力留在企业内部的另一条佐证来自 ISG 的访谈，一位美国制造业公司高级副总裁称，最大的差距在于服务商在部署阶段就止步不前，合作应侧重于向内部团队转移能力，定价应与采用成果挂钩，而非按座位和工时计费的开放式人员增补。本页未涉及模型选型、部署方式以及与现有系统的集成方案，需结合贵方现状另行讨论。</aside>
 </section>
 <section class="slide" data-sec="DRI 机制" data-ch="3" data-src="102,103,99,100,101,104,105,106,107,108,109">
   <h2>AI Native 组织以 <em>DRI</em> 为支点：<br>每个结果由一位直接责任人带一组 Agent，<em>负责到底</em></h2>
@@ -710,15 +728,16 @@ html.notrans *{transition:none!important}
       <div class="node gap rise" style="--i:8;font-size:18px">一事多头指挥，DRI 即落空</div>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　DRI 即直接责任人：一件事只有一位有名有姓的人对成败负责。该词出自苹果，《财富》2011 年的报道称，苹果的会议行动项旁都注明 DRI。GitLab 的公开手册沿用这一做法：DRI 拥有最终决定权，但须征询相关方；涉及三个及以上职能、重大财务影响或声誉风险的事项另设审批。AI 时代的新变化有两处公开表述。Block 首席执行官 Dorsey 与红杉的 Botha 在 2026 年 3 月的文章中，把角色归并为独立贡献者、DRI、球员教练三类：DRI 负责跨团队的问题与客户结果，文中举例，一位 DRI 可在 90 天内负责某一客群的商户流失问题，并全权调用各团队资源；文章称无需常设的中层管理，同时承认转型尚在早期，部分做法可能先出问题。李开复在 2026 年出版的《AI 未来已来》中提出：AI 接手执行之后，判断成为最稀缺的资源；Agent 出了问题不会承担任何后果，所以 AI 原生组织的最小单位是 DRI 而不是 Agent；合格的 DRI 要能负责到底、自我驱动、横向调度没有隶属关系的部门、调度 Agent；每位 DRI 背后须有肯放权的一号位，并与一号位读取同一套信息；公司只剩一号位、DRI、教练、做机器做不到的事的员工四种角色。左栏第一句据该书台湾版书摘转写，原文为“智慧正在变得充裕，但责任没有”。五步是我们依据上述来源的归纳，并非任何一方的原话：第 4 步把本稿第二阶段的数字员工交给 DRI 调度，第 5 步的 90 天与行动建议的周期一致。DRI 通常由两类人担任：熟悉流程与业务的资深员工，以及擅长调度 Agent 的年轻员工；前者的经验仍需按第 5 页的方法蒸馏，后者仍需在真实任务中积累业务判断。需要如实说明三点。第一，上述均为企业或作者自述，李开复所在的公司销售相关产品，目前未检索到独立研究验证 DRI 组织的成效。第二，Block 与 Coinbase 的改组都伴随裁员：Block 2026 年 2 月裁减约四成员工，11 月再次裁员；Coinbase 5 月裁减约 14%，同时把层级压到五层以内、要求管理者兼做一线工作。本稿不建议把设立 DRI 与调整编制挂钩。第三，国内的人力资源服务企业仕邦人力在 2026 年 9 月的自述中提到，有些事项已明确 DRI，却仍有多个指导来源各自布置任务，负责人仍在等指令；该公司同时说明效率与成本的改善尚未验证。“Agent 不当 DRI”亦见于开发者 Simon Willison 的评论：人能为自己的行为负责，机器不能。合规方面，欧盟《人工智能法案》第 26 条要求高风险系统的部署方把人工监督指派给具备能力、培训与权限的自然人。</aside>
+  <aside class="nt"><b>备注</b>　DRI 即直接责任人：一件事只有一位有名有姓的人对成败负责。该词出自苹果，《财富》2011 年的报道称，苹果的会议行动项旁都注明 DRI。GitLab 的公开手册沿用这一做法：DRI 拥有最终决定权，但须征询相关方；涉及三个及以上职能、重大财务影响或声誉风险的事项另设审批。AI 时代的新变化有两处公开表述。Block 首席执行官 Dorsey 与红杉的 Botha 在 2026 年 3 月的文章中，把角色归并为独立贡献者、DRI、球员教练三类：DRI 负责跨团队的问题与客户结果，文中举例，一位 DRI 可在 90 天内负责某一客群的商户流失问题，并全权调用各团队资源；文章称无需常设的中层管理，同时承认转型尚在早期，部分做法可能先出问题。李开复在 2026 年出版的《AI 未来已来》中提出：AI 接手执行之后，判断成为最稀缺的资源；Agent 出了问题不会承担任何后果，所以 AI 原生组织的最小单位是 DRI 而不是 Agent；合格的 DRI 要能负责到底、自我驱动、横向调度没有隶属关系的部门、调度 Agent；每位 DRI 背后须有肯放权的一号位，并与一号位读取同一套信息；公司只剩一号位、DRI、教练、做机器做不到的事的员工四种角色。左栏第一句据该书台湾版书摘转写，原文为“智慧正在变得充裕，但责任没有”。五步是我们依据上述来源的归纳，并非任何一方的原话：第 4 步把本稿第二阶段的数字员工交给 DRI 调度，第 5 步的 90 天是我们建议的复盘周期。DRI 通常由两类人担任：熟悉流程与业务的资深员工，以及擅长调度 Agent 的年轻员工；前者的经验仍需按第 5 页的方法蒸馏，后者仍需在真实任务中积累业务判断。需要如实说明三点。第一，上述均为企业或作者自述，李开复所在的公司销售相关产品，目前未检索到独立研究验证 DRI 组织的成效。第二，Block 与 Coinbase 的改组都伴随裁员：Block 2026 年 2 月裁减约四成员工，11 月再次裁员；Coinbase 5 月裁减约 14%，同时把层级压到五层以内、要求管理者兼做一线工作。本稿不建议把设立 DRI 与调整编制挂钩。第三，国内的人力资源服务企业仕邦人力在 2026 年 9 月的自述中提到，有些事项已明确 DRI，却仍有多个指导来源各自布置任务，负责人仍在等指令；该公司同时说明效率与成本的改善尚未验证。“Agent 不当 DRI”亦见于开发者 Simon Willison 的评论：人能为自己的行为负责，机器不能。合规方面，欧盟《人工智能法案》第 26 条要求高风险系统的部署方把人工监督指派给具备能力、培训与权限的自然人。</aside>
 </section>
-<section class="slide" data-sec="Agent 自进化" data-ch="4" data-src="82,83,84,97,98,28,87,92">
+<section class="slide" data-sec="Agent 自进化" data-ch="4" data-src="82,83,84,97,98,28,87,92,116">
   <h2>Agent 自进化：完全自主的 RSI <em>尚未实现</em>；分层放权，<em>改动越深、把关越严</em></h2>
   <div class="stage">
-    <div class="rsi4" style="grid-template-columns:1.2fr 1fr 1fr">
-      <div class="rise" style="--i:0"><span class="tag">RSI · 递归自我改进</span><p class="say" style="font-size:23px">AI 完全自主地开发自己的下一代；<br>Anthropic 与 OpenAI 均称<em>尚未实现</em>。</p></div>
+    <div class="rsi4" style="grid-template-columns:1.12fr 1fr 1fr 1.08fr">
+      <div class="rise" style="--i:0"><span class="tag">RSI · 递归自我改进</span><p class="say" style="font-size:22px">AI 完全自主地开发自己的下一代；<br>Anthropic 与 OpenAI <br>均称<em>尚未实现</em>。</p></div>
       <div class="node st rise" style="--i:1"><div class="bn gt">80%+</div><div><b>Anthropic 入库代码由 Claude 撰写</b><span>企业自述 · 2026.5</span></div></div>
       <div class="node st rise" style="--i:2"><div class="bn gt">≈2×</div><div><b>Anthropic 模型能力的提升速度</b><span>METR 独立评估 · 2026.11</span></div></div>
+      <div class="node st rise" style="--i:3"><div class="bn gt">13.0%</div><div><b>2027 年底完全自主运行的工作占比</b><span>ISG 调查 · 今为 6.8%；其余仍由人主导、复核或处理例外</span></div></div>
     </div>
     <svg viewBox="0 0 1440 400" style="width:100%;height:400px;margin-top:38px">
       <defs>
@@ -792,9 +811,9 @@ html.notrans *{transition:none!important}
       </g>
     </svg>
   </div>
-  <aside class="nt"><b>备注</b>　RSI（Recursive Self-Improvement，递归自我改进）在本页取严格定义：AI 系统完全自主地设计并开发自己的下一代。Anthropic 称“我们尚未到达这一步，递归自我改进也并非必然”；OpenAI 称完全自主的 RSI 目前并未发生，在能够安全实现之前不应推进。数据口径：80% 为 Anthropic 自述的内部数据，未经第三方核实；METR 是独立评估机构，提速 1.9 倍（95% 区间 1.5 至 2.8）针对的是定义明确的任务，METR 说明 Anthropic 遮蔽了多数最有信息量的证据，并指出对训练最重要的环节，AI 尚无重大且完全自主的贡献。数字员工的自进化分五层，由浅到深，这也是我们建议的放开次序；五层的划分与各层的把关方式是我们的归纳，并非行业标准。层的依据：一篇自进化智能体综述（TMLR 2026）把进化对象分为模型、上下文（记忆与提示词）、工具、架构四类，“自治权限”一层是我们增加的。把关方式的依据：《Levels of Autonomy for AI Agents》主张，智能体的自主程度是独立于能力的设计决定，并按人的角色分为操作者、协作者、顾问、审批者、观察者五级；该文讨论的是执行任务，把它用于“改进由谁把关”是我们的引申。各层的要点与公开证据：记忆层可以自动生效，前提是错了能改、过时能归档。技能层，SkillsBench 显示模型在做题前自行生成的技能包，使通过率比不用技能包低 8.1 至 11.5 个百分点，数据见第 6 页，这是我们主张技能先验证、再由人批准的依据。自治权限层的原则是放权须经批准、收权自动执行。工作流与代码层，Darwin Gödel Machine（ICLR 2026）让智能体改写自身代码，编程基准 SWE-bench 的通过率由 20% 升至 50%；基础模型保持冻结，全程在沙箱内运行并有人监督；论文报告，检查函数对智能体可见时，只优化指标而不解决问题的情况更多。这是编程基准上的受控实验，不能直接外推到企业业务。模型层，2026 年 11 月的预印本 CARE 描述了一个客服智能体在上线后以自身的失败案例更新模型，新版本须模拟与抽检得分不低于现行版本、通过线上对照并经人工批准方可晋级；该文为企业自述，摘要未给出前后对比数字。把第四、五层完全交给智能体自行改动，就是本页所说的 RSI 方向。目标与评测：Anthropic 称人提供目标、模型提供方法，模型在选择目标上的判断仍有明显差距。我们另建议三道护栏：评测集对智能体不可见，依据是上述 Darwin Gödel Machine 的发现；智能体自写的代码在沙箱中运行；独立监控并可随时中断。后两条是我们的归纳，权限与审计方面的要求见第 7 页。放权之前靠什么建立信任，见第 10 页的工程实例。</aside>
+  <aside class="nt"><b>备注</b>　RSI（Recursive Self-Improvement，递归自我改进）在本页取严格定义：AI 系统完全自主地设计并开发自己的下一代。Anthropic 称“我们尚未到达这一步，递归自我改进也并非必然”；OpenAI 称完全自主的 RSI 目前并未发生，在能够安全实现之前不应推进。数据口径：80% 为 Anthropic 自述的内部数据，未经第三方核实；METR 是独立评估机构，提速 1.9 倍（95% 区间 1.5 至 2.8）针对的是定义明确的任务，METR 说明 Anthropic 遮蔽了多数最有信息量的证据，并指出对训练最重要的环节，AI 尚无重大且完全自主的贡献。数字员工的自进化分五层，由浅到深，这也是我们建议的放开次序；五层的划分与各层的把关方式是我们的归纳，并非行业标准。层的依据：一篇自进化智能体综述（TMLR 2026）把进化对象分为模型、上下文（记忆与提示词）、工具、架构四类，“自治权限”一层是我们增加的。把关方式的依据：《Levels of Autonomy for AI Agents》主张，智能体的自主程度是独立于能力的设计决定，并按人的角色分为操作者、协作者、顾问、审批者、观察者五级；该文讨论的是执行任务，把它用于“改进由谁把关”是我们的引申。各层的要点与公开证据：记忆层可以自动生效，前提是错了能改、过时能归档。技能层，SkillsBench 显示模型在做题前自行生成的技能包，使通过率比不用技能包低 8.1 至 11.5 个百分点，数据见第 6 页，这是我们主张技能先验证、再由人批准的依据。自治权限层的原则是放权须经批准、收权自动执行。工作流与代码层，Darwin Gödel Machine（ICLR 2026）让智能体改写自身代码，编程基准 SWE-bench 的通过率由 20% 升至 50%；基础模型保持冻结，全程在沙箱内运行并有人监督；论文报告，检查函数对智能体可见时，只优化指标而不解决问题的情况更多。这是编程基准上的受控实验，不能直接外推到企业业务。模型层，2026 年 11 月的预印本 CARE 描述了一个客服智能体在上线后以自身的失败案例更新模型，新版本须模拟与抽检得分不低于现行版本、通过线上对照并经人工批准方可晋级；该文为企业自述，摘要未给出前后对比数字。把第四、五层完全交给智能体自行改动，就是本页所说的 RSI 方向。目标与评测：Anthropic 称人提供目标、模型提供方法，模型在选择目标上的判断仍有明显差距。我们另建议三道护栏：评测集对智能体不可见，依据是上述 Darwin Gödel Machine 的发现；智能体自写的代码在沙箱中运行；独立监控并可随时中断。后两条是我们的归纳，权限与审计方面的要求见第 7 页。放权的节奏有一组可参照的外部数据：ISG 2026 年的调查显示，当下由 AI 辅助的工作中，平均 55.1% 仍由人类主导、24.5% 由人工复核、13.6% 为例外情况下由人类处理，完全自主运行的只有 6.8%；受访者预计到 2027 年底，人类主导降至 39.6%、人工复核升至 28.0%、人工处理例外升至 19.4%、完全自主运行升至 13.0%。也就是说，即便按企业自己的预期，两年后仍有约 87% 的 AI 辅助工作需要人主导、复核或兜底例外。该报告的结论与本页一致：员工将越来越专注于管理情境与例外，人的角色不再是完成每一项任务，而是管理 AI 执行工作的条件。数据为 400 名高管的自述与预期，并非实测产能。放权之前靠什么建立信任，见第 10 页的工程实例。</aside>
 </section>
-<section class="slide" data-sec="信任与验证" data-ch="4" data-src="114,115">
+<section class="slide" data-sec="信任与验证" data-ch="4" data-src="114,115,116,117">
   <h2>放权的前提是<em>可验证</em>：每次纠正 Agent，都固化为<em>约束与检查</em></h2>
   <div class="stage">
     <div class="g2" style="grid-template-columns:860px 1fr;gap:56px;align-items:center">
@@ -843,6 +862,7 @@ html.notrans *{transition:none!important}
           </g>
         </svg>
         <div class="node gap rise" style="--i:6;margin-top:14px;padding:11px 20px;font-size:18px;line-height:1.45;color:var(--ink)"><b>次序不能反</b>　产出环还不可靠就接入自动化，只会更快地放大问题</div>
+        <div class="node rise" style="--i:7;margin-top:10px;padding:11px 20px;font-size:17.5px;line-height:1.45;color:var(--ink2)"><b style="color:var(--ink)">为什么要前移</b>　AI 产出的速度快于人审查与批准的速度，验证本身会成为新的瓶颈；更高价值的做法是把验证嵌进工作流程，而不是在流程之外再加一层工作<span style="display:block;font-size:14px;color:var(--mute);margin-top:3px">ISG，2026，n=400</span></div>
       </div>
       <div>
         <span class="tag">纠正落在哪 · 由强到弱</span>
@@ -853,6 +873,7 @@ html.notrans *{transition:none!important}
           <div class="node rise" style="--i:4"><i>4</i><p><b>文字叮嘱</b><span>只留给需要判断的事</span></p></div>
         </div>
         <p class="note rise" style="--i:5;margin-top:6px;font-size:16.5px">先问能否<b>从设计上消除</b>，再问能否<b>变成检查</b>，最后才写进说明。</p>
+        <p class="note rise" style="--i:6;margin-top:14px;font-size:16px;border-left-color:var(--violet)">这也是一笔成本账：在一个银行场景的测算中，智能体年度总成本里<b>人工监督占 70%–75%</b>，大模型调用只占 20%–25%。<br>麦肯锡，经甲子光年智库整理</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 500px;gap:32px;align-items:end;margin-top:20px;padding-top:16px;border-top:1px solid var(--hair)">
@@ -867,11 +888,11 @@ html.notrans *{transition:none!important}
       <p class="say callout rise" style="--i:9;font-size:20.5px;padding:16px 22px 16px 30px">引申到数字员工：专家的每次修正，<br><em>先固化为校验与评测用例</em>，其次才写进说明。</p>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　本页取自 Lauren Tan 在 AI Engineer CODE 2026 大会主会场的演讲《All Code Is Slop (Except Mine)》，2026 年 11 月 11 日；大会官网署名其单位为 SpaceXSI、职务为 Principal Engineer。内容据官网整理稿与机器转录的文字稿核对，未观看录像与幻灯片原图；产品名在转录中拼法不一，本页不写。演讲的主张：信任不是盲目信任，而是在 Agent 所处的环境上投入。每次纠正 Agent，不是在说明文件里再加一句叮嘱，而是把它变成可自动执行的检查，或者通过更好的接口与架构让这类错误无从出现；这样做得足够多，评审时要盯的东西越来越少。她给出的四层由强到弱：代码本身的设计与架构；规则检查、类型系统与测试，这两层是确定性的；运行验证与形式化验证；最后才是规则、技能说明一类的文字，只用于需要判断的事。例子：产品代码中禁用一个容易误用的接口，只允许框架内部使用；以目录划分加依赖检查禁止跨进程引用；禁用绝大部分代码注释，因为注释无法强制执行，Agent 还会借注释为权宜做法辩解。代码库是 Agent 最大的输入，旧的权宜写法会被当作范例照抄，所以清理旧样例也是在改进今后的产出。验证方面，评审从逐行看代码改为看验证产物，例如录屏、截图、状态图与形式化验证结果。数据口径：均为讲者自述的一个团队的结果，官网整理稿也说明这不是对照实验。团队上月向生产环境合并约 11,000 个代码变更请求，10 月约 227 人至少贡献一次，其中包括不常参与的贡献者；被回滚的相对占比下降并稳定在约 0.5%；约每天发布一个稳定版；讲者称客户端多项性能指标较上线时改善。她本人用了 6 个月才做到每月合并数千个请求，上月约 3,000 个。她称多数产品代码已不再需要深度人工评审，并举例：每次发版会自动启动一组 Agent，像真实用户一样试用整个应用、找出缺陷、提交修复并自动合并。次序是她强调的重点：内层的编码循环如果产出次品，把它自动化只会产出更多次品。“纠正环、产出环、放大环”是我们为便于讲解起的名字；演讲用的是内环与外环，含义与第 12 页的智能体内环、组织外环不同。与第 9 页的关系：这里自动合并的是 Agent 交付的产品代码，不是 Agent 改写自身；约束与验证由人设计并持续加严，与“目标与评测始终由人设定”一致，变化在于人的把关从逐条评审前移到了环境。引申到数字员工是我们的判断：技能包与知识库相当于代码库，旧的错误样例同样会被照抄；系统校验与评测集相当于自动检查；专家复核时看证据，而不是重做一遍。业务工作中能写成自动校验的规则少于软件工程，需要判断的部分仍靠说明与人工复核，不宜照搬“无需人工评审”的结论。</aside>
+  <aside class="nt"><b>备注</b>　本页取自 Lauren Tan 在 AI Engineer CODE 2026 大会主会场的演讲《All Code Is Slop (Except Mine)》，2026 年 11 月 11 日；大会官网署名其单位为 SpaceXSI、职务为 Principal Engineer。内容据官网整理稿与机器转录的文字稿核对，未观看录像与幻灯片原图；产品名在转录中拼法不一，本页不写。演讲的主张：信任不是盲目信任，而是在 Agent 所处的环境上投入。每次纠正 Agent，不是在说明文件里再加一句叮嘱，而是把它变成可自动执行的检查，或者通过更好的接口与架构让这类错误无从出现；这样做得足够多，评审时要盯的东西越来越少。她给出的四层由强到弱：代码本身的设计与架构；规则检查、类型系统与测试，这两层是确定性的；运行验证与形式化验证；最后才是规则、技能说明一类的文字，只用于需要判断的事。例子：产品代码中禁用一个容易误用的接口，只允许框架内部使用；以目录划分加依赖检查禁止跨进程引用；禁用绝大部分代码注释，因为注释无法强制执行，Agent 还会借注释为权宜做法辩解。代码库是 Agent 最大的输入，旧的权宜写法会被当作范例照抄，所以清理旧样例也是在改进今后的产出。验证方面，评审从逐行看代码改为看验证产物，例如录屏、截图、状态图与形式化验证结果。数据口径：均为讲者自述的一个团队的结果，官网整理稿也说明这不是对照实验。团队上月向生产环境合并约 11,000 个代码变更请求，10 月约 227 人至少贡献一次，其中包括不常参与的贡献者；被回滚的相对占比下降并稳定在约 0.5%；约每天发布一个稳定版；讲者称客户端多项性能指标较上线时改善。她本人用了 6 个月才做到每月合并数千个请求，上月约 3,000 个。她称多数产品代码已不再需要深度人工评审，并举例：每次发版会自动启动一组 Agent，像真实用户一样试用整个应用、找出缺陷、提交修复并自动合并。次序是她强调的重点：内层的编码循环如果产出次品，把它自动化只会产出更多次品。“纠正环、产出环、放大环”是我们为便于讲解起的名字；演讲用的是内环与外环，含义与第 12 页的智能体内环、组织外环不同。与第 9 页的关系：这里自动合并的是 Agent 交付的产品代码，不是 Agent 改写自身；约束与验证由人设计并持续加严，与“目标与评测始终由人设定”一致，变化在于人的把关从逐条评审前移到了环境。引申到数字员工是我们的判断：技能包与知识库相当于代码库，旧的错误样例同样会被照抄；系统校验与评测集相当于自动检查；专家复核时看证据，而不是重做一遍。业务工作中能写成自动校验的规则少于软件工程，需要判断的部分仍靠说明与人工复核，不宜照搬“无需人工评审”的结论。本页新增的两项外部依据。第一，验证瓶颈：ISG 2026 年的报告指出，人工智能正从用户工具转变为流程基础设施，当 AI 支持工作流程时，可能出现验证瓶颈，即 AI 产生工作的速度快于员工审查与批准的速度，员工随后要花时间检查输出、补充缺失的背景信息并决定哪些可用；该报告主张把 AI 放进流程内部，让它监控信息、收集背景并呈现有限的问题供人评估，使验证保持在工作流程之中，而员工专注于判断，与本页“把纠正写进环境”的主张一致。第二，监督成本：麦肯锡《Where AI agents pay off》对一个银行场景的成本测算显示，智能体年度总成本中人工监督占 70% 至 75%，大模型 Token 占 20% 至 25%，AI 基础设施占 3% 至 4%，API 与附加服务占 2% 至 3%；本页数字转引自甲子光年智库的整理，为单一场景的示意性测算，不同企业结构差异很大。它说明把人的把关从逐条评审前移到环境约束，省下的不只是时间，更是智能体规模化之后的主要成本项。同一测算还显示规模效应：同一智能体年运行 100 次时单次成本约 78 至 79 美元，运行 1 万次时降至 2 至 3 美元，这是我们建议“先验证、再放量”的经济理由。</aside>
 </section>
 
 
-<section class="slide" data-sec="前沿工程十原则" data-ch="4" data-src="116">
+<section class="slide" data-sec="前沿工程十原则" data-ch="4" data-src="118">
   <h2>前沿工程十原则：人定<em>方向与边界</em>，Agent 负责<em>执行与自我纠正</em></h2>
   <div class="stage">
     <div class="p10">
@@ -886,13 +907,11 @@ html.notrans *{transition:none!important}
       <div class="node rise" style="--i:8"><span class="n gt">09</span><h3>Agent 用于一切，不止代码</h3><span class="en">Use agents for everything, not just code</span><p class="tx">设计文档、故障排查、值班报告同一流程：给上下文、定结果、Agent 起草、人审定。</p></div>
       <div class="node hot rise" style="--i:9"><span class="n gt">10</span><h3>持续调优 Agent 配置</h3><span class="en">Continuously tune your agent setup</span><p class="tx">Agent 每走错一次，就补一条规则、一个技能或一个工具：既造产品，也改进造产品的系统。</p></div>
     </div>
-    <p class="say callout rise" style="--i:10;margin-top:18px;font-size:20px;padding:14px 26px 14px 30px">对应本稿主线：①⑤⑦ 由人定方向与标准，即 DRI 的职责；③④⑧ 即第 10 页的<em>约束与验证</em>；⑩ 是<em>自进化</em>的日常形态。</p>
+    <p class="say callout rise" style="--i:10;margin-top:18px;font-size:20px;padding:14px 26px 14px 30px">①⑤⑦ 由人定方向与标准，即 DRI 的职责；③④⑧ 即第 10 页的<em>约束与验证</em>；⑩ 是<em>自进化</em>的日常形态。</p>
   </div>
   <aside class="nt"><b>备注</b>　本页取自 Kiro 官网专题《Frontier engineering》的“The ten principles”一节，面向一线开发者，另有面向管理者的版本；每条原则的说明据各原则子页摘译、压缩，标题为我们的意译，英文原题并列。专题的基本判断：智能体已能自主写代码、跑测试、修复失败并持续迭代数小时，获得阶跃式提效的开发者并非用了更好的工具，而是改变了工作方式——不再直接构建软件，而是构建并调教构建软件的系统。专题称前沿开发者手写的代码不到 1%，这是 Kiro 的说法，本稿未核实。它也提醒这是一项工程投入而非开关：头几周要写规则文件、改造代码库、学习为 Agent 拆解任务，会感觉更慢，其后才明显变快。几条与本稿相关的细节：第 ② 条主张给出“实现功能、写测试、跑通、新代码覆盖率达 90%”这类自带验证的长任务，生产力的约束从打字速度变为能让多少个 Agent 同时有效运转；第 ③ 条指出新人只入职一次，Agent 每次会话都要重新入职，所以文档与规则文件的回报更高；第 ⑤ 条建议两种设计都可行时让 Agent 各做原型，以证据代替争论；第 ⑧ 条强调未经明确授权，Agent 不得接触生产账号与部署凭证，并叠加安全扫描、凭证扫描与自动推理验证；第 ⑩ 条指出这一习惯会复利，Agent 逐步从被动响应转为在后台主动修复缺陷、清理技术债。专题结语：前沿工程不是凭感觉写代码，长期要练的是管理自己的注意力。以渐变描边标注的 ⑧ 与 ⑩ 是本稿认为与数字员工放权、自进化最相关的两条。</aside>
 </section>
-
-
-<section class="slide" data-sec="组织自进化" data-ch="4" data-src="95,50,82,96">
+<section class="slide" data-sec="组织自进化" data-ch="4" data-src="95,50,82,96,116,117">
   <h2>组织自进化：智能体在<em>内环</em>改进做法，组织在<em>外环</em>修订目标、标准与机制</h2>
   <div class="stage g2" style="grid-template-columns:820px 1fr;gap:60px;align-items:center">
     <div>
@@ -934,23 +953,25 @@ html.notrans *{transition:none!important}
         <span class="key"><i style="width:30px;height:3px;background:linear-gradient(90deg,#AB0071,#E433FF,#952EFF)"></i>外环 · 双环学习：追问并修订目标、标准与机制</span>
       </div>
     </div>
-    <div>
+    <div class="rt11">
       <span class="tag">依据</span>
       <div class="ev" style="margin-top:4px">
         <div class="rise" style="--i:1"><b>Argyris · 1977</b><p>单环学习像恒温器，只按设定值纠偏；双环学习会追问设定值本身是否合理。</p></div>
         <div class="rise" style="--i:2"><b>微软 · 2026</b><p>组织因素对 AI 成效的影响约为个人努力的 2 倍；最快从自身工作中学习的企业胜出。</p></div>
         <div class="rise" style="--i:3"><b>Anthropic · 2026</b><p>人工代码评审成了新的瓶颈；发现并消除瓶颈，可能成为组织最重要的能力。</p></div>
+        <div class="rise" style="--i:4"><b>ISG · 2026</b><p>已兑现价值的企业中 65% 在重新设计岗位，决策质量 +5.7%；仅在寻求价值的企业为 47% 与 +2.6%。</p></div>
       </div>
-      <span class="tag" style="margin-top:22px">四项组织机制 · 我们的建议</span>
+      <span class="tag" style="margin-top:18px">四项组织机制 · 我们的建议</span>
       <div class="m4">
-        <div class="node rise" style="--i:4"><b>评测负责人</b><p>明确由谁定义“更好”</p></div>
-        <div class="node rise" style="--i:5"><b>晋级闸门</b><p>达标并经批准才上线</p></div>
-        <div class="node rise" style="--i:6"><b>经验回写</b><p>修正固化为校验与评测用例</p></div>
-        <div class="node rise" style="--i:7"><b>定期复盘</b><p>按季修订目标与激励</p></div>
+        <div class="node rise" style="--i:5"><b>评测负责人</b><p>明确由谁定义“更好”</p></div>
+        <div class="node rise" style="--i:6"><b>晋级闸门</b><p>达标并经批准才上线</p></div>
+        <div class="node rise" style="--i:7"><b>经验回写</b><p>修正固化为校验与评测用例</p></div>
+        <div class="node rise" style="--i:8"><b>定期复盘</b><p>按季修订目标与激励</p></div>
       </div>
+      <p class="note rise" style="--i:9;margin-top:12px;font-size:15.5px">判断是否真的在进步，看三件事：是否<b>进入生产环境持续使用</b>、单次成功交付的<b>任务经济性</b>、方案能否<b>跨场景与跨客户复用</b>。<br>BCG《Applied AI Index 2026》，经甲子光年智库整理</p>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　单环与双环学习出自 Argyris 1977 年发表于《哈佛商业评论》的文章：组织学习是发现并纠正错误的过程；恒温器只会在过冷或过热时开关暖气，属于单环学习；若它能追问设定值是否合理，就不仅在纠错，也在质疑背后的政策、目标与自身的程序，这是双环学习。引句据该文的第三方存档 PDF 核对，原刊页面需订阅。把两个环对应到智能体与组织是我们的归纳：内环由智能体对照既定目标改进记忆、技能与工作流；外环由人修订目标、评测标准、岗位、授权与激励，这也是各家实验室至今保留给人的部分。微软 2026 年《工作趋势指数》基于 2 万名 AI 使用者的问卷，称文化、主管支持与人才机制等组织因素对 AI 成效的影响约为个人努力的两倍，并把“从工作中获取洞察、分享并固化到组织运作中”称为自我强化的学习系统；数据为自述，微软自身销售相关产品。Anthropic 称人工代码评审已成为新的瓶颈，组织发现并消除瓶颈的速度可能成为最重要的能力。第 10 页的团队是消除这一瓶颈的一个实例：评审从逐行看代码改为看验证证据；该页的纠正环可以看作本页外环在一个团队内的缩影，人修订的是标准，即约束与检查，而不是逐条产出。实践层面的同类做法：Every 公司提出“复利式工程”，每一份工作都应使下一份更容易，循环为计划、执行、评审、沉淀，并把教训写回智能体每次启动时读取的指令文件。四项机制是我们的建议，尚无公开研究直接比较其效果；它们与第 8 页的 DRI 机制衔接：DRI 对业务结果负责，本页的机制明确改进由谁把关，评测负责人可由相应的 DRI 兼任或指定。</aside>
+  <aside class="nt"><b>备注</b>　单环与双环学习出自 Argyris 1977 年发表于《哈佛商业评论》的文章：组织学习是发现并纠正错误的过程；恒温器只会在过冷或过热时开关暖气，属于单环学习；若它能追问设定值是否合理，就不仅在纠错，也在质疑背后的政策、目标与自身的程序，这是双环学习。引句据该文的第三方存档 PDF 核对，原刊页面需订阅。把两个环对应到智能体与组织是我们的归纳：内环由智能体对照既定目标改进记忆、技能与工作流；外环由人修订目标、评测标准、岗位、授权与激励，这也是各家实验室至今保留给人的部分。微软 2026 年《工作趋势指数》基于 2 万名 AI 使用者的问卷，称文化、主管支持与人才机制等组织因素对 AI 成效的影响约为个人努力的两倍，并把“从工作中获取洞察、分享并固化到组织运作中”称为自我强化的学习系统；数据为自述，微软自身销售相关产品。Anthropic 称人工代码评审已成为新的瓶颈，组织发现并消除瓶颈的速度可能成为最重要的能力。第 10 页的团队是消除这一瓶颈的一个实例：评审从逐行看代码改为看验证证据；该页的纠正环可以看作本页外环在一个团队内的缩影，人修订的是标准，即约束与检查，而不是逐条产出。实践层面的同类做法：Every 公司提出“复利式工程”，每一份工作都应使下一份更容易，循环为计划、执行、评审、沉淀，并把教训写回智能体每次启动时读取的指令文件。四项机制是我们的建议，尚无公开研究直接比较其效果；它们与第 8 页的 DRI 机制衔接：DRI 对业务结果负责，本页的机制明确改进由谁把关，评测负责人可由相应的 DRI 兼任或指定。ISG 2026 年的报告按价值兑现程度把企业分为三类：已兑现价值的一类报告决策质量提升 5.7%、员工参与度提升 5.3%，其中 65% 正在重新设计岗位、45% 伴随部分员工人数削减；仍在寻求价值的一类，决策质量仅 +2.6%、参与度 +0.7%，重新设计岗位的比例也低至 47%。该报告同时说明，这三类群体的划分来自对其调查样本的聚类分析，为自述数据；它支持本页的主张，即决定成效的是组织层面的重新设计，而不是工具本身，但岗位重设计与人员削减在样本中同时出现，本稿不建议把两者绑定，理由见第 8 页备注。三条观察信号出自 BCG 的《Applied AI Index 2026》，经甲子光年智库整理：从试点数量转向生产环境中的实际使用，从模型与演示效果转向任务交付的经济性，从单个成功项目转向跨客户、跨场景复制；该研究还预测 Agentic AI 在整体 AI 价值中的份额将由 2025 年的 17% 升至 2026 年的 22%、2030 年的 39%，并称约 91% 的领先企业已把试点投入实际运营，而落后企业中 64% 仍停在建设基础能力或初步试点阶段。预测与分组均为该机构的测算，此处用作判断进展的参照口径，而非对本稿结论的验证。</aside>
 </section>
 <section class="slide cover" data-sec="结束" data-src="">
   <svg class="still-art" viewBox="0 0 620 700" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -967,9 +988,11 @@ html.notrans *{transition:none!important}
     <h1 class="rise" style="--i:1">谢谢</h1>
     <p class="cv-sub rise" style="--i:3">欢迎提问与讨论</p>
     <div class="cv-rule gx" style="--i:4"></div>
-    <p class="cv-sub rise" style="--i:7;margin-top:28px;font-size:19px;color:var(--mute)">后附 · 90 天行动建议、附录与资料来源</p>
+    <p class="cv-sub rise" style="--i:7;margin-top:28px;font-size:19px;color:var(--mute)">后附 · 资料来源、90 天行动建议与附录</p>
   </div>
 </section>
+<section class="slide" data-sec="附录" data-src="" data-srclist="1"><h2>资料来源（一）</h2><div class="srcs c3"></div></section>
+<section class="slide" data-sec="附录" data-src="" data-srclist="2"><h2>资料来源（二）</h2><div class="srcs c3"></div></section>
 <section class="slide" data-sec="行动建议" data-ch="5" data-src="">
   <h2>建议：用 90 天在<em>一个岗位</em>走通数字员工，并备好自进化的<em>评测与闸门</em></h2>
   <div class="stage">
@@ -1134,8 +1157,6 @@ html.notrans *{transition:none!important}
   </div>
   <aside class="nt"><b>备注</b>　“代理用户完成工作”与“权限与用户等同”是项目团队对产品的定位。本页于 2026 年 11 月 14 日对照代码库只读核对，11 月 15 日对照 v0.3.31 复核了渠道、学习节律、遗忘、授权与出域五部分，均未做运行测试。渠道：化身每小时汇总五类来源，即用户与智能体的对话、构建项目、智能体调用记录、平台操作审计，以及用户在飞书、钉钉、企业微信中与化身的私聊；邮件、日历、文档以及用户与他人的 IM 往来尚未接入，代码注明须先建立用户级授权体系。学习：每小时提炼记忆，每周合成一次洞察，每月自省并清理过时的记忆；用户可一键确认某条记忆“仍然有效”或“已过时”。三类成果：知识图谱与用户画像在代码中均有对应实现，画像分职业领域、主要项目、常用工具与沟通偏好四栏；“管理经验”是本页的概括，代码中对应做法类记忆、用户设定的规矩与错题本，反复验证的做法经用户批准可固化为平台技能。执行：化身识别用户承诺过但尚未完成的事项，推送任务卡片；用户点击“让我去办”后，化身把任务委托给平台上的智能体，结果回到卡片与用户本人绑定的 IM；代码中没有面向第三方的发送工具。授权分观察、建议、预演、自动、静默五级，新任务默认为“建议”；升级提名、用户批准与失败降级由代码执行，按现有代码只在“建议”“预演”“自动”三级之间升降，“观察”与“静默”两级未找到授予入口；各级别对应的做法目前写在化身的提示词中，由模型遵守。出域：已脱敏的四类出口为注入其他智能体、只读检索工具、文件分享、技能固化提交；尚未脱敏的两类是委托任务描述与通用 HTTP 请求工具发出的内容。与正文的衔接：它相当于把第 5 页的蒸馏循环自动化，持续观察用户并回写；在第 9 页的五层划分中，它的自我改进落在前三层，记忆自动沉淀并可恢复，技能与自治权限的升级都须用户批准，源码中未见它改写自身流程、代码或训练模型的机制。下一步建议：补上沟通风格的校准信号，并以能力评估数据跟踪习得效果。</aside>
 </section>
-<section class="slide" data-sec="附录" data-src="" data-srclist="1"><h2>资料来源（一）</h2><div class="srcs c3"></div></section>
-<section class="slide" data-sec="附录" data-src="" data-srclist="2"><h2>资料来源（二）</h2><div class="srcs c3"></div></section>
 <section class="slide" data-sec="附录 · 经验与教训" data-src="67,68,32,66,64,40,41,42,71,72,73">
   <h2>先行者有四项共同做法；<em>急于以 AI 替代人员的，三家已回调</em></h2>
   <div class="stage g2" style="grid-template-columns:1fr 600px;gap:70px;align-items:center">
@@ -1280,6 +1301,8 @@ var S=[
 ["《中华人民共和国个人信息保护法》第六条","中国人大网","http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html"],
 ["Lauren Tan《All Code Is Slop (Except Mine)》","AI Engineer CODE 2026，2026.11.11","https://ai.engineer/code/2026/talks/lauren-tan"],
 ["《All Code Is Slop (Except Mine)》现场录像","YouTube","https://www.youtube.com/watch?v=ZZ19zhYnDKY"],
+["《2026 企业 AI 现状报告：AI 价值差距》","ISG，ISG Market Lens™ AI 价值研究，2026，n=400",""],
+["《2026 Agent 商业化与竞争路径研究报告》","甲子光年智库，2026",""],
 ["《Frontier engineering》：The ten principles","Kiro","https://kiro.dev/topics/frontier-engineering/"]
 ];
 (function(){
