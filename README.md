@@ -220,6 +220,7 @@
     - [E-Commerce 选品和设计](#e-commerce-选品和设计)
     - [Amazon Global Selling](#amazon-global-selling)
     - [导购和客服](#导购和客服)
+    - [GEO 生成式引擎优化](#geo-生成式引擎优化)
     - [物流和供应链](#物流和供应链)
   - [FSI](#fsi)
     - [Banking \& Online Banking](#banking--online-banking)
@@ -2502,6 +2503,9 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
   - [Introducing Amazon Lens Live: Instant scanning, real-time product matches, and insights from Amazon's AI Shopping Assistant](https://www.aboutamazon.com/news/retail/search-image-amazon-lens-live-shopping-rufus)
   - [Introducing seven new features of the Agentic Shopping Assistant on AWS](https://aws.amazon.com/blogs/industries/introducing-seven-new-features-of-the-agentic-shopping-assistant-on-aws/)
 - [Visa Intelligent Commerce on AWS: Enabling agentic commerce with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/introducing-visa-intelligent-commerce-on-aws-enabling-agentic-commerce-with-amazon-bedrock-agentcore/)
+
+### GEO 生成式引擎优化
+- [GEO 运营方案总结](rch/GEO-summary.md) - 让品牌在 ChatGPT / Claude / Gemini / Perplexity 等 AI 回答中被准确理解、可信引用、适时推荐：品牌档案 / 知识资产 / 行为日志三类运营基础，问题集规划 → 可见性扫描 → 营销内容生成 → 持续监控 → 效果归因 → 策略校准六步闭环，以及基于 CloudFront、ECS Fargate、Bedrock AgentCore、Step Functions 的 AWS 技术架构
 
 ### 物流和供应链
 - [物流数据湖构建与分析中台转型案例分析](https://aws.amazon.com/cn/blogs/china/logistics-data-lake-construction-and-analytics-middle-office-transformation-case-study/)
