@@ -61,6 +61,14 @@
     - [Agent Harness Provider](#agent-harness-provider)
     - [OpenClaw](#openclaw)
     - [Digital Human Agent](#digital-human-agent)
+  - [GPU](#gpu)
+    - [GPU 上线部署](#gpu-上线部署)
+    - [G 系列 GPU](#g-系列-gpu)
+    - [P 系列 GPU](#p-系列-gpu)
+    - [GPU 性能](#gpu-性能)
+      - [推理加速 Inference Accleration](#推理加速-inference-accleration)
+    - [GPU 网络](#gpu-网络)
+    - [GPU 虚拟化](#gpu-虚拟化)
   - [Cost](#cost)
     - [Cost analysis and pricing](#cost-analysis-and-pricing)
     - [Network cost](#network-cost)
@@ -815,6 +823,7 @@
       - [企业智能体之旅：为什么评估（Evaluation）是一切的起点](https://aws.amazon.com/cn/blogs/china/part-1-enterprise-intelligent-why-evaluation/?p=bl_ar_l=1)
       - [企业智能体之旅: 评估企业级智能体：从原型验证到生产就绪](https://aws.amazon.com/cn/blogs/china/part-2-enterprise-intelligent-validation/?p=bl_ar_l=1)
       - [企业智能体之旅: 如何在亚马逊云科技上构建企业级智能体](https://aws.amazon.com/cn/blogs/china/part-3-how-to-build-enterprise-intelligent/?p=bl_ar_l=2)
+      - [From Prototype to Production with AWS - Agentic AI Evaluation and Observability](https://catalog.us-east-1.prod.workshops.aws/workshops/927fb19e-6733-4986-904c-3e63b28c21e7/en-US)
     - [AgentCore in Practice]
       - [使用Amazon Bedrock + 自建ECS Docker Sandbox实现Agent 程序化工具调用Programmatic Tool Calling](https://aws.amazon.com/cn/blogs/china/programmatic-tool-calling-agent-using-bedrock-and-ecs-docker-sandbox/)
       - [深入 AgentCore：从 Playwright 到Agent，玩转 Browser Tool 网页自动化](https://mp.weixin.qq.com/s/fF3Zwf8APdTXEE9pVhBqvg)
@@ -939,6 +948,38 @@
   - [Multica]
     - [Introduce Maltica](https://github.com/multica-ai/multica/blob/main/README.zh.md)
 
+## GPU
+### GPU 上线部署
+  - [GPU Onboarding 知识中枢](https://tiny.amazon.com/18klxjenl/GPUKnowledgeHub)
+  - [GPU on EKS](https://github.com/aws-samples/sample-eks-enterprise-quickstart)
+### G 系列 GPU
+  - [How to build Graphics Workstation on Amazon EC2 G4 Instances](EC2/graphics-remote-desktop/Windows-Graphics-Workstation-on-Amazon-EC2.md)
+  - [Deploying Unreal Engine Pixel Streaming Server on EC2](https://github.com/aws-samples/deploying-unreal-engine-pixel-streaming-server-on-ec2)
+### P 系列 GPU
+
+### GPU 性能
+  - [GPU Perf - LLM GPU推理性能可视化平台](https://github.com/yytdfc/llm-performance-viz)
+  - [Chip and Morta - AWS Chip Strategy](https://www.airealist.ai/p/chip-and-mortar)
+#### 推理加速 Inference Accleration
+  - [PD Prefill and Decode 分离的推理加速](https://mp.weixin.qq.com/s/sQdO0z4hnptJs2_zSCn1Rg?scene=334)
+  - [GPU infra as Skills: Claude Code Skills for deploying LLMs on AWS GPU](https://github.com/yuhuiaws/ML-study/tree/main/%E7%94%9F%E6%88%90%E5%BC%8FAI/Claude-code-Skills)
+  - [kimi-k3-sglang](https://github.com/whn09/kimi-k3-sglang)
+  - [基于SGLang的大模型推理实践——从benchmark方法论到部署方案选型与调优](https://aws.amazon.com/cn/blogs/china/based-on-sglang-large-model-inference-practice/)
+    - 
+### GPU 网络
+  - [NCCL - 负责让多块 GPU（单机或跨机）高效地交换数据, 实现集合通信（Collective Communication）](https://developer.nvidia.com/nccl)
+    - MoE 模型的专家路由:All-to-All, 每块 GPU 向其他每块 GPU 发送不同的数据
+
+### GPU 虚拟化
+  - [Nvidia MIG]
+    - [基于 MIG 技术在 Amazon SageMaker HyperPod 上实现 GPU 虚拟化](https://aws.amazon.com/cn/blogs/china/gpu-virtualization-using-mig-technology-on-amazon-sagemaker-hyperpod/)
+    - [Maximizing GPU utilization with NVIDIA’s Multi-Instance GPU (MIG) on Amazon EKS: Running more pods per GPU for enhanced performance](https://aws.amazon.com/blogs/containers/maximizing-gpu-utilization-with-nvidias-multi-instance-gpu-mig-on-amazon-eks-running-more-pods-per-gpu-for-enhanced-performance/)
+    - [Maximizing GPU Utilization using NVIDIA Run:ai in Amazon EKS](https://aws.amazon.com/blogs/containers/maximizing-gpu-utilization-using-nvidia-runai-in-amazon-eks/)
+    - [Maximizing GPU Utilization with NVIDIA MIG on Amazon EKS](https://medium.com/@farrukh.mustafa/maximizing-gpu-utilization-with-nvidia-mig-on-amazon-eks-c1a488641d99)
+  - [Project-HAMi - Heterogeneous AI Computing Virtualization Middleware](https://github.com/Project-HAMi/HAMi)
+    - [Virtualizing Any GPU on AWS with HAMi: Free Memory Isolation](https://dynamia.ai/blog/aws)
+
+  
 ## Cost
 本地笔记按类型整理在 [cost](cost/README.md)：cost-analysis / pricing。
 
@@ -998,29 +1039,6 @@
   - [How to connect to Windows EC2 via NICE DCV Client](EC2/graphics-remote-desktop/Windows-NICE-DCV-Servers-on-Amazon-EC2.md)
   - [Amazon EC2 針對 Windows Server 2012/R2 EOL](https://aws.amazon.com/tw/events/taiwan/techblogs/Amazon-EC2-end-of-support-guidelines-for-Windows-server/)
 
-
-- [GPU Daily usage]
-  - [GPU Onboarding 知识中枢](https://tiny.amazon.com/18klxjenl/GPUKnowledgeHub)
-  - [How to build Graphics Workstation on Amazon EC2 G4 Instances](EC2/graphics-remote-desktop/Windows-Graphics-Workstation-on-Amazon-EC2.md)
-  - [Deploying Unreal Engine Pixel Streaming Server on EC2](https://github.com/aws-samples/deploying-unreal-engine-pixel-streaming-server-on-ec2)
-  - [GPU Perf - LLM GPU推理性能可视化平台](https://github.com/yytdfc/llm-performance-viz)
-  - [Chip and Morta - AWS Chip Strategy](https://www.airealist.ai/p/chip-and-mortar)
-  - [GPU 网络]
-    - [NCCL - 负责让多块 GPU（单机或跨机）高效地交换数据, 实现集合通信（Collective Communication）](https://developer.nvidia.com/nccl)
-      - MoE 模型的专家路由:All-to-All, 每块 GPU 向其他每块 GPU 发送不同的数据
-  - [GPU 虚拟化]
-    - [Nvidia MIG]
-      - [基于 MIG 技术在 Amazon SageMaker HyperPod 上实现 GPU 虚拟化](https://aws.amazon.com/cn/blogs/china/gpu-virtualization-using-mig-technology-on-amazon-sagemaker-hyperpod/)
-      - [Maximizing GPU utilization with NVIDIA’s Multi-Instance GPU (MIG) on Amazon EKS: Running more pods per GPU for enhanced performance](https://aws.amazon.com/blogs/containers/maximizing-gpu-utilization-with-nvidias-multi-instance-gpu-mig-on-amazon-eks-running-more-pods-per-gpu-for-enhanced-performance/)
-      - [Maximizing GPU Utilization using NVIDIA Run:ai in Amazon EKS](https://aws.amazon.com/blogs/containers/maximizing-gpu-utilization-using-nvidia-runai-in-amazon-eks/)
-      - [Maximizing GPU Utilization with NVIDIA MIG on Amazon EKS](https://medium.com/@farrukh.mustafa/maximizing-gpu-utilization-with-nvidia-mig-on-amazon-eks-c1a488641d99)
-    - [Project-HAMi - Heterogeneous AI Computing Virtualization Middleware](https://github.com/Project-HAMi/HAMi)
-      - [Virtualizing Any GPU on AWS with HAMi: Free Memory Isolation](https://dynamia.ai/blog/aws)
-  - [推理加速 Inference Accleration]
-    - [PD Prefill and Decode 分离的推理加速](https://mp.weixin.qq.com/s/sQdO0z4hnptJs2_zSCn1Rg?scene=334)
-    - [GPU infra as Skills: Claude Code Skills for deploying LLMs on AWS GPU](https://github.com/yuhuiaws/ML-study/tree/main/%E7%94%9F%E6%88%90%E5%BC%8FAI/Claude-code-Skills)
-    - [kimi-k3-sglang](https://github.com/whn09/kimi-k3-sglang)
-    - [基于SGLang的大模型推理实践——从benchmark方法论到部署方案选型与调优](https://aws.amazon.com/cn/blogs/china/based-on-sglang-large-model-inference-practice/)
 - [Network of EC2]
   - [Python code attach EC2 EIP](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/ec2-example-elastic-ip-addresses.html)
   - [EC2 network performance](EC2/networking/EC2_Networking_performance.md)
@@ -1750,6 +1768,7 @@
 - [Assess secure Windows Servers for TCO analysis using Migration Evaluator](https://aws.amazon.com/blogs/mt/assess-secure-windows-servers-for-tco-analysis-using-migration-evaluator/)
 - [Resource Discovery for Azure](https://github.com/awslabs/resource-discovery-for-azure)
 - [AWS AI-Powered Migration Assistant - Cloud Migration assessment](https://prod.migration.gcr.aws.dev/home)
+- [Multicloud Placement Advisor](https://github.com/awslabs/multicloud-placement-advisor)
 
 ### File migration
 - [Getting Start Transfer Family](migration/TransferFamily/GettingStartTransferFamily.md)
@@ -2334,6 +2353,8 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
   - [Using zonal shift with Amazon EC2 Auto Scaling](https://aws.amazon.com/blogs/compute/using-zonal-shift-with-amazon-ec2-auto-scaling/)
 - [基于 Amazon Q Developer CLI 进行智能混沌工程实验](https://aws.amazon.com/cn/blogs/china/conducting-intelligent-chaos-engineering-experiments-with-the-amazon-q-developer-cli/)
 
+- [Cyber recovery on AWS: A reference approach for recovering from ransomware and destructive events](https://aws.amazon.com/blogs/architecture/cyber-resilience-on-aws-a-reference-approach-for-recovery-from-ransomware-and-destructive-events/)
+  
 ## Game
 ### GameLift
 - [unreal engine game server]
@@ -2493,12 +2514,16 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
 ### Quant Trading
 - [Aeron – the global technology standard for high-throughput, low-latency, fault-tolerant trading systems](https://aeron.io/)
   - [standby Cluster improved availability, disaster recovery, and load management](https://aeron.io/premium-docs/aeron-cluster-standby/standby-overview.html)
+- [Agentic Backtesting for Quants by Bedrock AgentCore and Strands Agents](https://catalog.us-east-1.prod.workshops.aws/workshops/dcf31eb4-6479-48ed-acc5-e58fe1f53656/en-US)
+	- [backtrader - A feature-rich Python framework for backtesting and trading](https://www.backtrader.com/)
+	- 
 ### Payment
 - [Agents that transact: Introducing Amazon Bedrock AgentCore payments, built with Coinbase and Stripe](https://aws.amazon.com/blogs/machine-learning/agents-that-transact-introducing-amazon-bedrock-agentcore-payments-built-with-coinbase-and-stripe/)
   - [基于Amazon Bedrock AgentCore与 x402 的Agentic Payment 方案](https://aws.amazon.com/cn/blogs/china/ai-agent-based-on-amazon-bedrock-agentcore-x402-agentic-payment-solution/)
 - [Zero-ETL 在支付业务离线数据上的实践](https://aws.amazon.com/cn/blogs/china/zero-etl-practice-on-offline-payment-business-data/)
 ### Insurance
 - [Documents to Decisions: Agentic Underwriting with Amazon Bedrock event](https://catalog.workshops.aws/workshops/0eb7cf8e-2946-4be3-a1b8-5c6d82037ba3/en-US)
+	- [The complete source code for this workshop](https://github.com/aws-samples/sample-genai-underwriting-workbench-demo)
 
 ## Hospitality
 - [travel concierge agent](https://github.com/awslabs/amazon-bedrock-agentcore-samples/tree/main/05-blueprints/travel-concierge-agent)
