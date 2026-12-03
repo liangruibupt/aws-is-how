@@ -1,6 +1,11 @@
 """
 Amazon Ergo-1.0 on Amazon Bedrock via the OpenAI-compatible APIs.
 
+Bedrock Deployment is 1P4D, 5 x trn3 host to deploy. Use the Decart DOS Framework and Trn3SR.
+
+TRN3 SRAM refers to Amazon's Trainium3SR (Trn3SR), a disaggregated AI inference system announced at 
+AWS re:Invent 2026 that pairs AWS Trainium3 chips with a specialized static random-access memory (SRAM) processor.
+
 Amazon Ergo-1.0 is Amazon's open-weight model for agentic coding and
 professional work, designed for complex, long-running tasks. It is a
 mixture-of-experts transformer with 1.1T total parameters and 55B active per
