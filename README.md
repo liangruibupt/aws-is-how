@@ -434,6 +434,7 @@
     - [Kimi K3 on Amazon Bedrock Example](ai-ml/chatgpt/OpenWeights/Kimi/kimi_k3_bedrock.py) 
     - [用 Kimi K3 做 Coding Assistant: 单文件登月游戏实战](ai-ml/chatgpt/OpenWeights/Kimi/kimi_k3_coding_assistant_moon_lander.md) - OpenCode/OpenAI 兼容端点接入、提示词与迭代过程、Converse API 坑、无头验证脚本
       - [moon_lander.html 游戏本体](ai-ml/chatgpt/OpenWeights/Kimi/moon_lander.html) - 单文件无依赖，方向键控制姿态与升降，需在崎岖月面选择平坦着陆点并保持箭体直立
+    - [鹈鹕骑自行车动画测试](ai-ml/chatgpt/OpenWeights/Kimi/pelican_bicycle.html) - 经典 pelican benchmark 的视频提示词版：Kimi K3（经 Kiro）生成的单文件 SVG/JS 10 秒动画（侧面跟拍 → 前视角 S 形骑行、车把与前轮随向偏转、双脚整周踩踏、前后轮同步），含 window.pelican 无头验证钩子；截图见 media/pelican-bicycle-*.png
 #### vLLM and Ollama
   - [vllm_quickstart](ai-ml/chatgpt/vllm_ollama/vllm_quickstart.md)
   - [lightweight tool designed to simplify models deployment](https://github.com/aws-samples/easy-model-deployer)
