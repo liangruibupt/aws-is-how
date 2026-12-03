@@ -961,6 +961,7 @@
     - [introducing-openai-frontier](https://openai.com/index/introducing-openai-frontier/)
   - [Multica]
     - [Introduce Maltica](https://github.com/multica-ai/multica/blob/main/README.zh.md)
+    - [Running the full development lifecycle on the Multica collaboration platform](https://catalog.us-east-1.prod.workshops.aws/workshops/fbe8bbf3-cb44-4da1-b8a1-6f8fbd82a584/en-US)
 
 ## GPU
 ### GPU 上线部署
