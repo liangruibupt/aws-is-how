@@ -422,6 +422,7 @@
   - [ChatGLM on SageMaker](ai-ml/chatgpt/OpenWeights/chatglm/sagemaker-inference-chatglm.ipynb)
   - [ChatYuan on SageMaker](ai-ml/chatgpt/OpenWeights/chatyuan/chatyuan_sagemaker_byos.ipynb)
 #### More Open-Source Model
+  - [OpenWeights 目录索引](ai-ml/chatgpt/OpenWeights/README.md) - 按厂商（Amazon / Grok / Kimi / 国内模型）列出所有开放权重模型的示例脚本与笔记
   - [ColossalAI for LLM quick training](https://github.com/hpcaitech/ColossalAI)
   - [Amazon Ergo]
     - [Amazon Ergo-1.0 on Amazon Bedrock Example](ai-ml/chatgpt/OpenWeights/Amazon/ergo_bedrock.py) - Amazon 开放权重编码/Agent 模型（1.1T MoE，55B 激活，1M 上下文）：Chat Completions / Responses / Converse、工具调用、结构化输出、推理强度对比、输出预算 ≥8192 的原因、显式提示缓存、Web Search 服务端工具（含 us./global. 推理路由与数据驻留差异）
