@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transformer 是怎么工作的？</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#04060c;}
+  body{display:flex;align-items:center;justify-content:center;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
+  #stage{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);background:#070b16;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.65);}
+  svg{display:block;width:100%;height:100%;}
+  #controls{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;box-sizing:border-box;background:linear-gradient(180deg,rgba(5,8,16,.72),rgba(5,8,16,.94));color:#dbe6ff;font-size:14px;user-select:none;}
+  #playBtn{flex:0 0 auto;width:62px;height:28px;border:1px solid rgba(150,180,255,.35);border-radius:14px;background:rgba(90,140,255,.14);color:#eaf1ff;font-size:14px;cursor:pointer;transition:background .2s;}
+  #playBtn:hover{background:rgba(90,140,255,.3);}
+  #chapter{flex:0 0 auto;min-width:150px;color:#9fb6e8;letter-spacing:1px;}
+  #time{flex:0 0 auto;font-variant-numeric:tabular-nums;color:#7f93b8;width:96px;text-align:center;}
+  #bar{position:relative;flex:1 1 auto;height:8px;border-radius:5px;background:rgba(140,170,230,.18);cursor:pointer;}
+  #fill{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:5px;background:linear-gradient(90deg,#ff9d4d,#5aa9ff 55%,#57d99a);}
+  #knob{position:absolute;top:50%;left:0%;width:15px;height:15px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(140,190,255,.9);}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bgGrad" cx="50%" cy="38%" r="80%">
+    <stop offset="0%" stop-color="#101a33"/>
+    <stop offset="55%" stop-color="#090f20"/>
+    <stop offset="100%" stop-color="#05080f"/>
+  </radialGradient>
+  <linearGradient id="qGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff7a3c"/><stop offset="100%" stop-color="#ffc06a"/>
+  </linearGradient>
+  <linearGradient id="kGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#3f8cff"/><stop offset="100%" stop-color="#7cc4ff"/>
+  </linearGradient>
+  <linearGradient id="vGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#2fbf83"/><stop offset="100%" stop-color="#7ce8b5"/>
+  </linearGradient>
+  <linearGradient id="attGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff9d4d"/><stop offset="100%" stop-color="#5aa9ff"/>
+  </linearGradient>
+  <linearGradient id="mixGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff9d4d"/><stop offset="45%" stop-color="#57d99a"/><stop offset="100%" stop-color="#2fbf83"/>
+  </linearGradient>
+  <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1280" height="720" fill="url(#bgGrad)"/>
+<g id="grid" opacity="0.16"></g>
+<g id="sceneRoot"></g>
+<g id="subtitleLayer" pointer-events="none">
+  <rect id="subBg" x="150" y="590" width="980" height="88" rx="16" fill="rgba(3,6,13,0.42)" opacity="0"/>
+  <text id="sub1" x="640" y="626" text-anchor="middle" font-size="28" fill="#f2f6ff" font-weight="500"></text>
+  <text id="sub2" x="640" y="662" text-anchor="middle" font-size="28" fill="#f2f6ff" font-weight="500"></text>
+</g>
+<g id="cardLayer" pointer-events="none" opacity="0">
+  <rect x="410" y="278" width="460" height="146" rx="20" fill="rgba(6,11,24,.88)" stroke="rgba(140,175,255,.35)"/>
+  <text id="cardNo" x="640" y="320" text-anchor="middle" font-size="16" letter-spacing="4" fill="#7f9fe0"></text>
+  <text id="cardTitle" x="640" y="374" text-anchor="middle" font-size="36" font-weight="600" fill="#f4f7ff"></text>
+</g>
+</svg>
+<div id="controls">
+  <button id="playBtn">暂停</button>
+  <span id="chapter">开场</span>
+  <span id="time">0:00 / 1:30</span>
+  <div id="bar"><div id="fill"></div><div id="knob"></div></div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const DURATION=90;
+const C={q:"#ff9d4d",k:"#5aa9ff",v:"#57d99a",pos:"#c792ea",ink:"#eef3ff",sub:"#9fb0d0"};
+const sceneDefs=[
+ {id:"intro",title:"开场",start:0,end:6},
+ {id:"task",title:"任务",start:6,end:14},
+ {id:"embed",title:"分词与词向量",start:14,end:24},
+ {id:"position",title:"位置编码",start:24,end:32},
+ {id:"attention",title:"自注意力 Q / K / V",start:32,end:50},
+ {id:"multihead",title:"多头注意力",start:50,end:60},
+ {id:"layer",title:"一个 Transformer 层",start:60,end:72},
+ {id:"predict",title:"预测下一个词",start:72,end:84},
+ {id:"summary",title:"总结",start:84,end:90}
+];
+const TOKENS=["小猫","坐在","垫子","上","，","因为","它","累","了"];
+const W=[0.52,0.06,0.05,0.03,0.02,0.08,0.12,0.08,0.04];
+const $=id=>document.getElementById(id);
+function h(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function T(parent,x,y,str,attrs){const e=h("text",Object.assign({x:x,y:y,fill:C.ink},attrs||{}),parent);e.textContent=str;return e;}
+function clamp01(p){return p<0?0:p>1?1:p;}
+function ease(p){p=clamp01(p);return p*p*(3-2*p);}
+function prog(t,a,b){return ease((t-a)/(b-a));}
+function fade(t,a,d){return ease((t-a)/d);}
+function lerp(a,b,p){return a+(b-a)*p;}
+function setOp(e,o){e.setAttribute("opacity",clamp01(o).toFixed(3));}
+function setText(e,s){if(e.textContent!==s)e.textContent=s;}
+function tokenX(i,w,gap,start){return start+i*(w+gap)+w/2;}
+function roundedToken(parent,cx,y,w,label,opt){
+  opt=opt||{};const g=h("g",{},parent);
+  h("rect",{x:cx-w/2,y:y,width:w,height:opt.h||48,rx:10,fill:opt.fill||"rgba(120,155,230,.10)",stroke:opt.stroke||"rgba(150,185,255,.38)","stroke-width":opt.sw||1.4},g);
+  T(g,cx,y+(opt.h||48)/2+8,label,{ "text-anchor":"middle","font-size":opt.fs||25,fill:opt.color||C.ink,"font-weight":opt.fw||500});
+  return g;
+}
+(function(){const g=$("grid");for(let x=40;x<1280;x+=64)for(let y=30;y<600;y+=64)h("circle",{cx:x,cy:y,r:1,fill:"#5f7fc4"},g);})();
+
+/* ---------- subtitles ---------- */
+const SUBS=[
+ {s:0.5,e:3.1,l1:"我们用一句话，看懂 Transformer。",l2:""},
+ {s:3.1,e:6,l1:"看它怎样读懂顺序、建立联系，",l2:"并预测下一个词。"},
+ {s:6.4,e:10,l1:"示例：小猫 坐在 垫子 上 ， 因为 它 累 了。",l2:""},
+ {s:10,e:14,l1:"模型的任务：根据前文，",l2:"预测下一个词。"},
+ {s:14.4,e:18.5,l1:"先分词：一句话被拆成一个个 token。",l2:""},
+ {s:18.5,e:24,l1:"每个 token 查表变成一个数字向量，",l2:"一列数字就是它的表示。"},
+ {s:24.4,e:28.5,l1:"注意力本身不知道词的顺序。",l2:""},
+ {s:28.5,e:32,l1:"所以给每个位置加上正弦位置信号，",l2:"模型就知道谁先谁后。"},
+ {s:32.4,e:36,l1:"以「它」为例：用它的向量算出 Query。",l2:""},
+ {s:36,e:40,l1:"其余每个词，都算出 Key 和 Value。",l2:""},
+ {s:40,e:44,l1:"Q 和每个 K 打分，经 softmax 变成权重，",l2:"「小猫」拿到的权重最大。"},
+ {s:44,e:47.5,l1:"按权重混合所有 Value，",l2:"得到「它」的新表示。"},
+ {s:47.5,e:50,l1:"Q 问“我在找什么”，K 答“我是什么”，",l2:"V 是“我能提供的信息”。"},
+ {s:50.4,e:54,l1:"一个头不够，就并行多组：",l2:"这就是多头注意力。"},
+ {s:54,e:57.5,l1:"有的头管指代，有的管相邻，",l2:"有的头管句法关系。"},
+ {s:57.5,e:60,l1:"各头结果拼接，再做线性变换。",l2:""},
+ {s:60.4,e:64.5,l1:"一层里，注意力之后先做",l2:"残差连接和层归一化。"},
+ {s:64.5,e:68.5,l1:"再进入前馈网络，",l2:"同样接残差、做归一化。"},
+ {s:68.5,e:72,l1:"这样的层堆叠 N 次，",l2:"表示被逐层提炼。"},
+ {s:72.4,e:76,l1:"最后位置的向量，",l2:"经过线性层和 softmax。"},
+ {s:76,e:79.5,l1:"得到下一个词的概率分布：",l2:"「。」以 0.72 排在最高。"},
+ {s:79.5,e:84,l1:"选中它并接回输入，再预测下一个。",l2:"自回归，就是一次生成一个词。"},
+ {s:84.4,e:90,l1:"注意力看到全句，多层堆叠提炼含义，",l2:"一次只预测一个词。"}
+];
+let curSub=-1;
+function updateSubtitle(t){
+  let idx=-1;
+  for(let i=0;i<SUBS.length;i++){if(t>=SUBS[i].s&&t<SUBS[i].e){idx=i;break;}}
+  const s1=$("sub1"),s2=$("sub2"),bg=$("subBg");
+  if(idx<0){setOp(s1,0);setOp(s2,0);setOp(bg,0);curSub=-1;return;}
+  const d=SUBS[idx],p=fade(t,d.s,.28),dy=(1-p)*5;
+  if(idx!==curSub){setText(s1,d.l1);setText(s2,d.l2);curSub=idx;}
+  setOp(s1,p);setOp(s2,d.l2?p:0);setOp(bg,p*.8);
+  s1.setAttribute("transform","translate(0 "+dy.toFixed(2)+")");
+  s2.setAttribute("transform","translate(0 "+dy.toFixed(2)+")");
+}
+
+/* ---------- scene builders ---------- */
+const builders=[];
+function baseScene(def){
+  const g=h("g",{"data-scene":def.id},$("sceneRoot"));
+  g.style.display="none";
+  return g;
+}
+
+/* 1 intro */
+builders.push(function(def){
+  const g=baseScene(def);
+  const halo=h("ellipse",{cx:640,cy:300,rx:330,ry:150,fill:"rgba(70,120,255,.07)"},g);
+  const title=T(g,640,282,"Transformer 是怎么工作的？",{"text-anchor":"middle","font-size":58,"font-weight":700,fill:"#f5f8ff"});
+  const sub=T(g,640,344,"一句话：从输入到预测下一个词",{"text-anchor":"middle","font-size":30,fill:"#a9bce6"});
+  const row=h("g",{},g);
+  const mini=["小猫","坐在","垫子","上","，","因为","它","累","了"];
+  const gs=mini.map((s,i)=>roundedToken(row,250+i*97,422,78,s,{h:46,fs:22,stroke:i===6?"rgba(255,157,77,.8)":"rgba(150,185,255,.3)"}));
+  const arc=h("path",{d:"M 832 422 Q 650 300 250 422",fill:"none",stroke:"url(#attGrad)","stroke-width":7,"stroke-linecap":"round",filter:"url(#softGlow)"},g);
+  const arcLen=620;arc.setAttribute("stroke-dasharray",arcLen);
+  const next=h("g",{},g);
+  roundedToken(next,1118,422,78,"。",{h:46,fs:24,stroke:"rgba(87,217,154,.8)",fill:"rgba(87,217,154,.08)"});
+  const arr=h("path",{d:"M 1010 445 L 1068 445",stroke:C.v,"stroke-width":2.5,fill:"none","marker-end":""},g);
+  const dot=h("circle",{r:5,fill:"#fff",filter:"url(#softGlow)"},g);
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));
+    const p1=fade(lt,.2,.9),p2=fade(lt,1, .9);
+    setOp(title,p1);title.setAttribute("transform","translate(0 "+((1-p1)*16)+")");
+    setOp(sub,p2);
+    setOp(halo,p1*.9);
+    gs.forEach((e,i)=>{const p=fade(lt,1.7+i*.09,.5);setOp(e,p);e.setAttribute("transform","translate(0 "+((1-p)*12)+")");});
+    const pa=prog(lt,2.8,4.1);arc.setAttribute("stroke-dashoffset",(arcLen*(1-pa)).toFixed(1));setOp(arc,pa>0?1:0);
+    const pn=fade(lt,4.2,.7);setOp(next,pn);setOp(arr,pn);
+    const pd=clamp01((lt-4.4)/1.4);
+    if(lt>4.4&&lt<5.9){setOp(dot,Math.sin(pd*Math.PI));dot.setAttribute("cx",lerp(250,832,pd));dot.setAttribute("cy",422-Math.sin(pd*Math.PI)*122);}else setOp(dot,0);
+  }};
+});
+
+/* 2 task */
+builders.push(function(def){
+  const g=baseScene(def),w=80,gap=16,start=216,y=206;
+  const head=T(g,640,126,"根据前文，预测下一个词",{"text-anchor":"middle","font-size":34,"font-weight":600});
+  const toks=TOKENS.map((s,i)=>roundedToken(g,tokenX(i,w,gap,start),y,w,s,{fs:24,stroke:i===8?"rgba(255,190,110,.75)":"rgba(150,185,255,.35)"}));
+  const bracket=h("path",{d:"M 206 278 L 206 292 L 1002 292 L 1002 278",fill:"none",stroke:"rgba(150,185,255,.45)","stroke-width":1.5},g);
+  const inLab=T(g,604,322,"输入：前文（上下文）",{"text-anchor":"middle","font-size":22,fill:"#9fb6e8"});
+  const flow=h("path",{d:"M 1070 230 L 1114 230",fill:"none",stroke:C.v,"stroke-width":2.5},g);
+  const qGroup=h("g",{},g);
+  h("rect",{x:1118,y:206,width:80,height:48,rx:10,fill:"rgba(87,217,154,.06)",stroke:C.v,"stroke-width":1.6,"stroke-dasharray":"6 5"},qGroup);
+  const qMark=T(qGroup,1158,239,"？",{"text-anchor":"middle","font-size":26,fill:C.v});
+  const result=T(qGroup,1158,239,"。",{"text-anchor":"middle","font-size":27,fill:"#8ff0bd","font-weight":700});
+  const cap=T(g,640,404,"语言模型：不断根据已经出现的词，预测接下来最可能的一个词",{"text-anchor":"middle","font-size":24,fill:"#c3d2f2"});
+  const scan=h("rect",{x:0,y:y-6,width:80,height:60,rx:12,fill:"rgba(255,170,90,.10)",stroke:"rgba(255,180,100,.5)"},g);
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.15,.6));
+    toks.forEach((e,i)=>{const p=fade(lt,.4+i*.1,.5);setOp(e,p);e.setAttribute("transform","translate(0 "+((1-p)*12)+")");});
+    setOp(bracket,fade(lt,1.8,.6));setOp(inLab,fade(lt,2.1,.6));
+    setOp(flow,fade(lt,2.8,.6));setOp(qGroup,fade(lt,3.2,.6));
+    setOp(cap,fade(lt,4.2,.8));
+    const sw=clamp01((lt-2)/4.5),on=lt>2&&lt<6.5;
+    setOp(scan,on?Math.sin(sw*Math.PI)*.9:0);
+    scan.setAttribute("x",start+sw*(8*96)-4);
+    const rp=prog(lt,9.8,10.6);setOp(result,rp);setOp(qMark,1-rp);
+    qGroup.setAttribute("transform","translate(0 0) scale(1)");
+  }};
+});
+
+/* 3 embeddings */
+builders.push(function(def){
+  const g=baseScene(def),w=84,gap=14,start=205,y=148;
+  const head=T(g,640,100,"分词 → 词向量：每个 token 变成一列数字",{"text-anchor":"middle","font-size":32,"font-weight":600});
+  const cols=[];
+  TOKENS.forEach((s,i)=>{
+    const cx=tokenX(i,w,gap,start);
+    const tg=roundedToken(g,cx,y,w,s,{fs:23});
+    const line=h("line",{x1:cx,y1:y+48,x2:cx,y2:224,stroke:"rgba(150,185,255,.4)","stroke-width":1.4},g);
+    const cells=[];
+    for(let d=0;d<6;d++){
+      const r=h("rect",{x:cx-24,y:228+d*32,width:48,height:25,rx:5,fill:"hsl("+( (i*47+d*36)%360)+" 68% 58%)"},g);
+      cells.push(r);
+    }
+    const lab=T(g,cx,438,"["+(i+1)+"]",{"text-anchor":"middle","font-size":16,fill:"#7188b6"});
+    cols.push({tg:tg,line:line,cells:cells,lab:lab,cx:cx});
+  });
+  const side=h("g",{},g);
+  T(side,1066,246,"例：「它」",{ "font-size":21,fill:"#c3d2f2"});
+  const sample=["0.21","-0.84","0.07","1.32","-0.46","0.63"];
+  const sTxt=sample.map((v,i)=>T(side,1078,282+i*31,v,{"font-size":18,fill:"#9fe8c4","font-family":"monospace"}));
+  const note=T(g,640,500,"向量空间里，含义相近的词，表示也更接近",{"text-anchor":"middle","font-size":24,fill:"#c3d2f2"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    cols.forEach((c,i)=>{
+      const p=fade(lt,.35+i*.07,.5);setOp(c.tg,p);
+      const lp=prog(lt,1+i*.1,1.7+i*.1);setOp(c.line,lp);
+      c.line.setAttribute("y2",lerp(y+48,224,lp));
+      c.cells.forEach((r,d)=>{
+        const cp=prog(lt,1.4+i*.1+d*.07,2+i*.1+d*.07);
+        setOp(r,cp);r.setAttribute("transform","translate(0 "+((1-cp)*-10)+")");
+      });
+      setOp(c.lab,fade(lt,3.4+i*.05,.5));
+    });
+    setOp(side,fade(lt,4.6,.8));
+    sTxt.forEach((e,i)=>setOp(e,fade(lt,4.9+i*.12,.4)));
+    setOp(note,fade(lt,6.8,.9));
+  }};
+});
+
+/* 4 positional encoding */
+builders.push(function(def){
+  const g=baseScene(def),w=84,gap=14,start=205,y=146;
+  const head=T(g,640,98,"位置编码：把顺序信息加进向量",{"text-anchor":"middle","font-size":32,"font-weight":600});
+  const items=[];
+  TOKENS.forEach((s,i)=>{
+    const cx=tokenX(i,w,gap,start);
+    const tg=roundedToken(g,cx,y,w,s,{fs:22});
+    const pos=T(g,cx,y-14,"pos "+i,{"text-anchor":"middle","font-size":15,fill:"#c792ea"});
+    const cells=[];
+    for(let d=0;d<6;d++)cells.push(h("rect",{x:cx-24,y:220+d*30,width:48,height:23,rx:5,fill:"hsl("+( (i*47+d*36)%360)+" 62% 52%)","fill-opacity":.72},g));
+    let dpath="M";
+    for(let k=0;k<=40;k++){const yy=220+k/40*173;const xx=cx+Math.sin(k/40*Math.PI*4+i*.72)*21;dpath+=(k?" L":"")+xx.toFixed(1)+" "+yy.toFixed(1);}
+    const wave=h("path",{d:dpath,fill:"none",stroke:C.pos,"stroke-width":2.4,"stroke-linecap":"round"},g);
+    const plus=T(g,cx+34,210,"+",{"font-size":19,fill:"#d9b8f5"});
+    items.push({tg:tg,pos:pos,cells:cells,wave:wave,plus:plus});
+  });
+  const formula=T(g,640,446,"新表示 = 词向量 + 位置编码",{"text-anchor":"middle","font-size":29,"font-weight":600,fill:"#e7d6f7"});
+  const waves=h("g",{},g);
+  for(let r=0;r<2;r++){
+    let d="M";
+    for(let k=0;k<=120;k++){const xx=350+k/120*580;const yy=510+r*0+Math.sin(k/120*Math.PI*(r?10:4))* (r?12:20);d+=(k?" L":"")+xx.toFixed(1)+" "+yy.toFixed(1);}
+    h("path",{d:d,fill:"none",stroke:r?"#8f76d8":"#c792ea","stroke-width":2,opacity:.75},waves);
+  }
+  const cap=T(g,640,560,"不同维度用不同频率的正弦波，每个位置都有独一无二的信号",{"text-anchor":"middle","font-size":21,fill:"#a9bce6"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    items.forEach((c,i)=>{
+      setOp(c.tg,fade(lt,.3+i*.05,.45));
+      setOp(c.pos,fade(lt,1+i*.1,.5));
+      c.cells.forEach((r,d)=>setOp(r,fade(lt,.7+i*.06+d*.04,.4)));
+      const wp=prog(lt,1.8+i*.1,3+i*.1);
+      setOp(c.wave,wp);c.wave.setAttribute("stroke-dasharray",220);c.wave.setAttribute("stroke-dashoffset",(220*(1-wp)).toFixed(1));
+      setOp(c.plus,fade(lt,2.2+i*.08,.4));
+    });
+    setOp(formula,fade(lt,3.8,.8));
+    setOp(waves,fade(lt,4.8,.8));setOp(cap,fade(lt,5.6,.8));
+  }};
+});
+
+/* 5 self attention */
+builders.push(function(def){
+  const g=baseScene(def),w=84,gap=12,start=214,y=138;
+  const xs=TOKENS.map((s,i)=>tokenX(i,w,gap,start));
+  const head=T(g,640,44,"自注意力：让「它」去全句寻找相关信息",{"text-anchor":"middle","font-size":30,"font-weight":600});
+  const toks=TOKENS.map((s,i)=>roundedToken(g,xs[i],y,w,s,{fs:22,h:46,stroke:i===6?"rgba(255,157,77,.9)":(i===0?"rgba(90,169,255,.75)":"rgba(150,185,255,.32)"),sw:i===6?2:1.3}));
+  const qg=h("g",{},g);
+  h("rect",{x:xs[6]+17,y:230,width:18,height:46,rx:5,fill:"url(#qGrad)"},qg);
+  T(qg,xs[6]+26,222,"Q",{"text-anchor":"middle","font-size":18,"font-weight":700,fill:C.q});
+  const kvs=TOKENS.map((s,i)=>{
+    const kg=h("g",{},g);
+    h("circle",{cx:xs[i],cy:226,r:7,fill:"url(#kGrad)"},kg);
+    const vg=h("g",{},g);
+    h("rect",{x:xs[i]-10,y:246,width:20,height:34,rx:5,fill:"url(#vGrad)"},vg);
+    const wl=T(g,xs[i],310,W[i].toFixed(2),{"text-anchor":"middle","font-size":15,fill:i===0?"#ffd2a1":"#8fa6cf","font-family":"monospace"});
+    return {kg:kg,vg:vg,wl:wl};
+  });
+  T(g,xs[0]-58,230,"K",{"font-size":16,fill:C.k});T(g,xs[0]-58,268,"V",{"font-size":16,fill:C.v});
+  const lines=TOKENS.map((s,i)=>{
+    if(i===6)return h("path",{d:"M "+xs[6]+" "+y+" Q "+xs[6]+" "+(y-46)+" "+(xs[6]+1)+" "+y,fill:"none",stroke:"url(#attGrad)","stroke-linecap":"round"},g);
+    const dist=Math.abs(i-6),cy=y-(36+dist*9),mx=(xs[i]+xs[6])/2;
+    return h("path",{d:"M "+xs[6]+" "+y+" Q "+mx+" "+cy+" "+xs[i]+" "+y,fill:"none",stroke:"url(#attGrad)","stroke-linecap":"round"},g);
+  });
+  const scoreLab=T(g,640,352,"分数 = Q · K / √d",{"text-anchor":"middle","font-size":24,fill:"#bcd0f5","font-family":"monospace"});
+  const softLab=T(g,640,392,"softmax（分数）→ 权重，总和为 1",{"text-anchor":"middle","font-size":23,fill:"#a9c6f2"});
+  const mixLine=h("path",{d:"M 180 440 L 1100 440",stroke:"rgba(140,175,230,.2)","stroke-width":1},g);
+  const parts=TOKENS.map((s,i)=>h("circle",{r:3.5+W[i]*8,fill:C.v,filter:"url(#softGlow)"},g));
+  const mix=h("g",{},g);
+  h("rect",{x:470,y:458,width:340,height:42,rx:10,fill:"url(#mixGrad)"},mix);
+  T(mix,640,526,"「它」的新表示：融入了「小猫」等词的信息",{"text-anchor":"middle","font-size":23,fill:"#bfead4"});
+  const qkv=h("g",{},g);
+  T(qkv,265,558,"Q：我在找什么",{"text-anchor":"middle","font-size":21,fill:C.q});
+  T(qkv,640,558,"K：我是什么",{"text-anchor":"middle","font-size":21,fill:C.k});
+  T(qkv,1015,558,"V：我能提供的信息",{"text-anchor":"middle","font-size":21,fill:C.v});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    toks.forEach((e,i)=>setOp(e,fade(lt,.25+i*.04,.45)));
+    const qp=prog(lt,1,2);setOp(qg,qp);qg.setAttribute("transform","translate(0 "+((1-qp)*-14)+")");
+    kvs.forEach((k,i)=>{const p=prog(lt,2.4+i*.09,3.2+i*.09);setOp(k.kg,p);setOp(k.vg,p);setOp(k.wl,0);});
+    lines.forEach((ln,i)=>{
+      const appear=prog(lt,4+Math.abs(i-6)*.08,5.2+Math.abs(i-6)*.08);
+      const emphasis=prog(lt,8,9.4);
+      const wt=W[i],sw=lerp(1.2,1.5+wt*19,emphasis);
+      ln.setAttribute("stroke-width",sw.toFixed(2));
+      setOp(ln,appear*(.18+.82*clamp01(wt*1.7))* (i===0?1:.92));
+      kvs[i].wl.textContent=W[i].toFixed(2);
+      setOp(kvs[i].wl,prog(lt,9.2,10.2));
+    });
+    setOp(scoreLab,fade(lt,5.6,.7));
+    setOp(softLab,fade(lt,8.2,.7));
+    setOp(mixLine,fade(lt,11,.6));
+    const mp=prog(lt,11.4,14.6);
+    parts.forEach((pt,i)=>{
+      const local=clamp01((mp*1.35)-i*.045);
+      const e=ease(local);
+      setOp(pt,mp>0&&mp<1?Math.sin(local*Math.PI)*.95:0);
+      pt.setAttribute("cx",lerp(xs[i],640,e));
+      pt.setAttribute("cy",lerp(263,479,e)-Math.sin(e*Math.PI)*30);
+    });
+    const rp=prog(lt,13.6,15.2);setOp(mix,rp);
+    mix.setAttribute("transform","translate("+((1-rp)*-20)+" 0)");
+    setOp(qkv,fade(lt,15.8,.8));
+  }};
+});
+
+/* 6 multi-head */
+builders.push(function(def){
+  const g=baseScene(def);
+  const head=T(g,640,92,"多头注意力：多组 Q/K/V 并行，各看各的",{"text-anchor":"middle","font-size":31,"font-weight":600});
+  const names=[["头 1","指代"],["头 2","相邻"],["头 3","句法"],["头 4","全局"]];
+  const miniIdx=[0,2,5,6,7,8],labels=miniIdx.map(i=>TOKENS[i]);
+  const cards=[];
+  for(let c=0;c<4;c++){
+    const x=42+c*310,y=138,w=280,hh=268;
+    const cg=h("g",{},g);
+    h("rect",{x:x,y:y,width:w,height:hh,rx:16,fill:"rgba(110,145,220,.06)",stroke:"rgba(140,175,240,.25)"},cg);
+    T(cg,x+20,y+30,names[c][0],{"font-size":17,fill:"#8fa6cf"});
+    T(cg,x+w-20,y+30,names[c][1],{"text-anchor":"end","font-size":18,"font-weight":600,fill:["#ffb27a","#8fc2ff","#8fe6bd","#d3b5f2"][c]});
+    const pts=[];
+    miniIdx.forEach((ti,j)=>{
+      const px=x+32+j*41,py=y+160;
+      pts.push({x:px,y:py});
+      h("rect",{x:px-16,y:py-15,width:32,height:30,rx:6,fill:"rgba(130,160,230,.1)",stroke:"rgba(150,185,255,.28)"},cg);
+      T(cg,px,py+5,labels[j],{"text-anchor":"middle","font-size":14,fill:"#d7e2f8"});
+    });
+    const paths=[];
+    function arc(a,b,strong){
+      const A=pts[a],B=pts[b],mx=(A.x+B.x)/2,cy=A.y-46-Math.abs(A.x-B.x)*.28;
+      const p=h("path",{d:"M "+A.x+" "+A.y+" Q "+mx+" "+cy+" "+B.x+" "+B.y,fill:"none",stroke:"url(#attGrad)","stroke-linecap":"round"},cg);
+      paths.push({p:p,strong:strong});
+    }
+    if(c===0){arc(3,0,1);arc(3,3,.15);}
+    if(c===1){arc(3,2,.8);arc(3,4,.9);}
+    if(c===2){arc(4,2,.75);arc(4,5,.55);arc(3,4,.3);}
+    if(c===3){for(let j=0;j<6;j++)arc(3,j,j===3?.35:.45);}
+    const out=h("path",{d:"M "+(x+w/2)+" "+(y+hh)+" L "+(x+w/2)+" 452",stroke:"rgba(140,200,170,.45)","stroke-width":1.6,fill:"none"},g);
+    cards.push({cg:cg,paths:paths,out:out});
+  }
+  const concat=h("g",{},g);
+  h("rect",{x:365,y:452,width:550,height:58,rx:14,fill:"url(#mixGrad)",opacity:.92},concat);
+  T(concat,640,489,"拼接 Concat + 线性变换",{"text-anchor":"middle","font-size":25,"font-weight":600,fill:"#08131a"});
+  const note=T(g,640,552,"不同的头捕捉不同关系，合起来理解更全面",{"text-anchor":"middle","font-size":23,fill:"#c3d2f2"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    cards.forEach((c,i)=>{
+      const p=fade(lt,.4+i*.18,.6);setOp(c.cg,p);c.cg.setAttribute("transform","translate(0 "+((1-p)*14)+")");
+      c.paths.forEach((o,j)=>{
+        const ap=prog(lt,1.6+i*.15+j*.12,2.8+i*.15+j*.12);
+        o.p.setAttribute("stroke-width",1.5+o.strong*9);
+        setOp(o.p,ap*(.25+o.strong*.75));
+      });
+      setOp(c.out,prog(lt,5,6));
+    });
+    const cp=prog(lt,5.6,6.8);setOp(concat,cp);concat.setAttribute("transform","translate(0 "+((1-cp)*12)+")");
+    setOp(note,fade(lt,7.4,.8));
+  }};
+});
+
+/* 7 one layer */
+builders.push(function(def){
+  const g=baseScene(def);
+  const head=T(g,640,104,"一个 Transformer 层",{"text-anchor":"middle","font-size":32,"font-weight":600});
+  const boxes=[["多头注意力","#ff9d4d"],["残差 + 层归一化","#5aa9ff"],["前馈网络 FFN","#57d99a"],["残差 + 层归一化","#5aa9ff"]];
+  const xs=[70,350,630,910],bw=220,by=266,bh=86;
+  const flow=h("g",{},g);
+  const bgs=boxes.map((b,i)=>{
+    const bg=h("g",{},flow);
+    h("rect",{x:xs[i],y:by,width:bw,height:bh,rx:15,fill:"rgba(120,150,220,.08)",stroke:b[1],"stroke-opacity":.65,"stroke-width":1.6},bg);
+    T(bg,xs[i]+bw/2,by+52,b[0],{"text-anchor":"middle","font-size":i===0?24:21,"font-weight":600,fill:b[1]});
+    if(i<3)h("path",{d:"M "+(xs[i]+bw+8)+" "+(by+bh/2)+" L "+(xs[i+1]-10)+" "+(by+bh/2),stroke:"rgba(190,210,250,.6)","stroke-width":2.2},flow);
+    return bg;
+  });
+  const dots=[0,1,2].map(()=>h("circle",{r:5,fill:"#fff",filter:"url(#softGlow)"},flow));
+  const stack=h("g",{},g);
+  for(let i=2;i>=0;i--){
+    h("rect",{x:408+i*16,y:214+i*18,width:464,height:190,rx:20,fill:"rgba(16,26,48,.94)",stroke:"rgba(140,180,255,"+(0.25+i*.18)+")","stroke-width":1.6},stack);
+  }
+  T(stack,640,286,"Transformer 层",{"text-anchor":"middle","font-size":30,"font-weight":600,fill:"#eaf0ff"});
+  T(stack,640,332,"注意力 → 残差 / 归一化 → 前馈 → 残差 / 归一化",{"text-anchor":"middle","font-size":19,fill:"#9fb6e8"});
+  T(stack,640,376,"× N",{"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#8fe6bd"});
+  const note=T(g,640,500,"数据在层与层之间流动，词的表示被不断改写、提炼",{"text-anchor":"middle","font-size":24,fill:"#c3d2f2"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    bgs.forEach((b,i)=>{const p=fade(lt,.35+i*.25,.55);setOp(b,p);b.setAttribute("transform","translate(0 "+((1-p)*10)+")");});
+    const moving=lt>.9&&lt<6.3;
+    dots.forEach((d,i)=>{
+      const raw=((lt-.9)/2.2+i/3)%1;
+      setOp(d,moving?Math.sin(raw*Math.PI):0);
+      d.setAttribute("cx",lerp(80,1120,raw));
+      d.setAttribute("cy",by+bh/2+Math.sin(raw*Math.PI*8)*3);
+    });
+    const sp=prog(lt,6.4,7.6);setOp(stack,sp);
+    stack.setAttribute("transform","translate(0 "+((1-sp)*18)+")");
+    setOp(flow,1-prog(lt,6.1,6.9));
+    setOp(note,fade(lt,8.2,.8));
+  }};
+});
+
+/* 8 predict */
+builders.push(function(def){
+  const g=baseScene(def);
+  const head=T(g,640,76,"预测下一个词：线性层 + Softmax",{"text-anchor":"middle","font-size":30,"font-weight":600});
+  const w=62,gap=9,start=99,y=118;
+  const toks=TOKENS.map((s,i)=>roundedToken(g,tokenX(i,w,gap,start),y,w,s,{fs:19,h:40,stroke:i===8?"rgba(255,190,110,.8)":"rgba(150,185,255,.3)"}));
+  const slot=h("g",{},g);
+  const slotX=tokenX(9,w,gap,start);
+  h("rect",{x:slotX-w/2,y:y,width:w,height:40,rx:9,fill:"rgba(87,217,154,.07)",stroke:C.v,"stroke-dasharray":"5 4"},slot);
+  const slotTxt=T(slot,slotX,y+28,"。",{"text-anchor":"middle","font-size":22,"font-weight":700,fill:"#8fe6bd"});
+  const vec=h("g",{},g);
+  for(let d=0;d<5;d++)h("rect",{x:112,y:224+d*25,width:54,height:19,rx:4,fill:"hsl("+(150+d*24)+" 60% 55%)"},vec);
+  T(vec,139,372,"最后位置向量",{"text-anchor":"middle","font-size":18,fill:"#9fb6e8"});
+  const lin=h("g",{},g);
+  h("rect",{x:230,y:234,width:178,height:102,rx:15,fill:"rgba(90,169,255,.09)",stroke:"rgba(90,169,255,.6)"},lin);
+  T(lin,319,276,"线性层",{"text-anchor":"middle","font-size":23,fill:"#9cc5ff"});
+  T(lin,319,310,"+ Softmax",{"text-anchor":"middle","font-size":21,fill:"#9cc5ff"});
+  const arrows=h("g",{},g);
+  h("path",{d:"M 170 285 L 220 285",stroke:C.k,"stroke-width":2.2},arrows);
+  h("path",{d:"M 414 285 L 474 285",stroke:C.v,"stroke-width":2.2},arrows);
+  const data=[["。",.72],["！",.09],["呢",.07],["，",.06],["呀",.06]];
+  const bars=[];
+  data.forEach((d,i)=>{
+    const by=200+i*62;
+    const lab=T(g,510,by+27,d[0],{"text-anchor":"middle","font-size":24,fill:i===0?"#ffd2a1":"#d7e2f8"});
+    const track=h("rect",{x:548,y:by,width:510,height:34,rx:8,fill:"rgba(140,170,230,.09)"},g);
+    const bar=h("rect",{x:548,y:by,width:0,height:34,rx:8,fill:i===0?"url(#qGrad)":"url(#kGrad)"},g);
+    const val=T(g,1080,by+26,d[1].toFixed(2),{"font-size":20,fill:i===0?"#ffc78f":"#9fb6e8","font-family":"monospace"});
+    bars.push({lab:lab,track:track,bar:bar,val:val,p:d[1]});
+  });
+  const loop=h("g",{},g);
+  h("path",{d:"M 1010 566 C 1010 610 250 610 250 190",fill:"none",stroke:"rgba(87,217,154,.5)","stroke-width":2,"stroke-dasharray":"7 6"},loop);
+  T(loop,640,574,"接回输入 → 再预测下一个（自回归）",{"text-anchor":"middle","font-size":23,fill:"#9fe8c4"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.35));setOp(head,fade(lt,.1,.6));
+    toks.forEach((e,i)=>setOp(e,fade(lt,.25+i*.04,.4)));setOp(slot,fade(lt,.6,.5));setOp(slotTxt,0);
+    setOp(vec,prog(lt,.8,1.6));setOp(lin,prog(lt,1.4,2.2));setOp(arrows,fade(lt,1.8,.6));
+    bars.forEach((b,i)=>{
+      const p=prog(lt,2.4+i*.16,4+i*.16);
+      setOp(b.lab,p);setOp(b.track,p);setOp(b.val,prog(lt,3.6+i*.1,.5));
+      b.bar.setAttribute("width",(510*b.p*p).toFixed(1));setOp(b.bar,p);
+      if(i===0){const gl=prog(lt,4.8,5.6);b.bar.setAttribute("filter",gl>0?"url(#softGlow)":"");b.val.setAttribute("font-size",20+gl*4);}
+    });
+    const sp=prog(lt,6.2,7.2);setOp(slotTxt,sp);
+    slotTxt.setAttribute("transform","translate(0 "+((1-sp)*-10)+")");
+    setOp(loop,fade(lt,8,.9));
+  }};
+});
+
+/* 9 summary */
+builders.push(function(def){
+  const g=baseScene(def);
+  const head=T(g,640,128,"记住这三点",{"text-anchor":"middle","font-size":38,"font-weight":700});
+  const rows=[
+    ["①","注意力让每个词看到全句","用 Query 找到相关词，按权重汇聚信息","#ff9d4d"],
+    ["②","多层堆叠，逐步提炼含义","多头捕捉不同关系，一层层改写表示","#5aa9ff"],
+    ["③","一次只预测一个词","接回输入，自回归地继续生成","#57d99a"]
+  ];
+  const items=rows.map((r,i)=>{
+    const rg=h("g",{},g),yy=216+i*104;
+    h("rect",{x:280,y:yy-40,width:720,height:80,rx:16,fill:"rgba(120,150,220,.06)",stroke:"rgba(140,175,240,.2)"},rg);
+    T(rg,326,yy+10,r[0],{"font-size":34,"font-weight":700,fill:r[3]});
+    T(rg,386,yy+2,r[1],{"font-size":28,"font-weight":600,fill:"#eef3ff"});
+    T(rg,386,yy+32,r[2],{"font-size":19,fill:"#9fb6e8"});
+    return rg;
+  });
+  const fin=T(g,640,576,"Transformer：读全句，提炼含义，预测下一个词",{"text-anchor":"middle","font-size":26,fill:"#d7e4fb"});
+  return {g:g,update:function(lt){
+    setOp(g,fade(lt,0,.4));setOp(head,fade(lt,.15,.7));
+    items.forEach((e,i)=>{const p=fade(lt,.6+i*.8,.7);setOp(e,p);e.setAttribute("transform","translate("+((1-p)*-24)+" 0)");});
+    setOp(fin,fade(lt,3.6,1));
+  }};
+});
+
+const scenes=sceneDefs.map((d,i)=>Object.assign({},d,builders[i](d)));
+
+/* ---------- render ---------- */
+let time=0,playing=false,last=0,rafId=0;
+function render(t){
+  time=Math.max(0,Math.min(DURATION,t));
+  for(let i=0;i<scenes.length;i++){
+    const s=scenes[i];
+    const on=time>=s.start&&time<s.end||(i===scenes.length-1&&time>=DURATION);
+    s.g.style.display=on?"":"none";
+    if(on)s.update(Math.max(0,Math.min(s.end-s.start,time-s.start)),time);
+  }
+  let si=0;for(let i=0;i<scenes.length;i++)if(time>=scenes[i].start)si=i;
+  const s=scenes[si],lt=time-s.start;
+  const card=$("cardLayer");
+  if(si>0&&lt<1.55){
+    const p=lt<.35?prog(lt,0,.35):(lt>1.05?1-prog(lt,1.05,1.55):1);
+    setOp(card,p);
+    setText($("cardNo"),"CHAPTER 0"+si);
+    setText($("cardTitle"),s.title);
+  }else setOp(card,0);
+  updateSubtitle(time);
+  $("chapter").textContent=(si+1)+". "+s.title;
+  const pct=(time/DURATION)*100;
+  $("fill").style.width=pct+"%";$("knob").style.left=pct+"%";
+  const fmt=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
+  setText($("time"),fmt(time)+" / "+fmt(DURATION));
+}
+function tick(now){
+  if(!playing)return;
+  const dt=(now-last)/1000;last=now;
+  let nt=time+dt;
+  if(nt>=DURATION){nt=DURATION;render(nt);pause();return;}
+  render(nt);rafId=requestAnimationFrame(tick);
+}
+function play(){
+  if(time>=DURATION){time=0;}
+  playing=true;last=performance.now();$("playBtn").textContent="暂停";
+  cancelAnimationFrame(rafId);rafId=requestAnimationFrame(tick);
+}
+function pause(){playing=false;cancelAnimationFrame(rafId);$("playBtn").textContent="播放";}
+function seek(t){render(Number(t)||0);}
+$("playBtn").addEventListener("click",function(){playing?pause():play();});
+$("bar").addEventListener("pointerdown",function(e){
+  const r=$("bar").getBoundingClientRect();
+  seek(clamp01((e.clientX-r.left)/r.width)*DURATION);
+});
+window.addEventListener("keydown",function(e){
+  if(e.code==="Space"){e.preventDefault();playing?pause():play();}
+});
+window.explainer={
+  DURATION:DURATION,
+  scenes:sceneDefs.map(s=>({id:s.id,title:s.title,start:s.start,end:s.end})),
+  seek:seek,play:play,pause:pause,
+  get time(){return time;}
+};
+render(0);
+play();
+})();
+</script>
+</body>
+</html>

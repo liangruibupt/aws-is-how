@@ -425,6 +425,7 @@
   - [ColossalAI for LLM quick training](https://github.com/hpcaitech/ColossalAI)
   - [Amazon Ergo]
     - [Amazon Ergo-1.0 on Amazon Bedrock Example](ai-ml/chatgpt/OpenWeights/Amazon/ergo_bedrock.py) - Amazon 开放权重编码/Agent 模型（1.1T MoE，55B 激活，1M 上下文）：Chat Completions / Responses / Converse、工具调用、结构化输出、推理强度对比、输出预算 ≥8192 的原因、显式提示缓存、Web Search 服务端工具（含 us./global. 推理路由与数据驻留差异）
+    - [用 Amazon Ergo-1.0 生成 Transformer 讲解视频](ai-ml/chatgpt/OpenWeights/Amazon/ergo_transformer_video.py) - 让 Ergo 一次生成 90 秒 SVG/JS 动画讲解页（分词→位置编码→自注意力 Q/K/V→多头→层→预测下一个词，带中文字幕），[record_video.py](ai-ml/chatgpt/OpenWeights/Amazon/record_video.py) 按帧渲染成 mp4；成品：[transformer_explainer.html](ai-ml/chatgpt/OpenWeights/Amazon/transformer_explainer.html) / [transformer_explainer.mp4](ai-ml/chatgpt/OpenWeights/Amazon/transformer_explainer.mp4)
   - [Gemma]
     - [Google DeepMind’s DiffusionGemma for Local AI](https://blogs.nvidia.com/blog/rtx-ai-garage-local-gemma-diffusion/) ([Blog](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/))
   - [Grok]
