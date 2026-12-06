@@ -29,6 +29,16 @@ Practice scripts and notebooks for open-weight models, grouped by vendor. The Be
 
 Kimi K3 and K3.1 quotas are 0 in new accounts. Request an increase in Service Quotas before running the scripts; the account must also answer the follow-up questionnaire on the support case.
 
+## Z.ai GLM
+
+| File | What it is |
+| --- | --- |
+| [glm_bedrock.py](ZhipuAI/glm_bedrock.py) | GLM 5.4 (default) / 5.3 / 5 on Bedrock: access check, Chat Completions, Responses, Converse, tools, structured output, reasoning effort, explicit caching, and `build video [transformer|pelican]` / `build fps` generation cases |
+| [glm_bedrock_test_report.md](ZhipuAI/glm_bedrock_test_report.md) | Test report: why GLM 5.4/5.3 are not callable from internal accounts, GLM 5 results, comparison with Ergo-1.0 and Kimi K3 |
+| [glm_transformer_explainer.html](ZhipuAI/glm_transformer_explainer.html), [glm_pelican_bicycle.html](ZhipuAI/glm_pelican_bicycle.html), [glm_fps_game.html](ZhipuAI/glm_fps_game.html) | GLM 5 outputs for the three cases |
+
+GLM 5.4 and 5.3 are limited to eligible customers. In internal accounts 5.4 returns "model identifier is invalid" and 5.3 CRIS quotas are 0; run `python glm_bedrock.py check` first.
+
 ## Other models
 
 | Directory | Contents |

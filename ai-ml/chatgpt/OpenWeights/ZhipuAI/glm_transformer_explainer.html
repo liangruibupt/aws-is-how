@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Transformer 工作原理</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { 
+  width: 100%; height: 100%; 
+  background: #0a0a12; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#container {
+  width: 100vmin;
+  height: calc(100vmin * 9 / 16);
+  max-width: 100vw;
+  max-height: 100vh;
+  position: relative;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: rgba(10, 10, 18, 0.9);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+#playBtn {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 2px solid #e8e8f0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+#playBtn:hover { background: rgba(232, 232, 240, 0.1); }
+#playBtn svg { width: 16px; height: 16px; fill: #e8e8f0; }
+#progressWrap {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+#progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8c42, #ff6b35);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.1s;
+}
+#chapterName {
+  color: #b0b0c0;
+  font-size: 14px;
+  min-width: 160px;
+  text-align: right;
+}
+</style>
+</head>
+<body>
+<div id="container">
+  <canvas id="canvas" width="1280" height="720"></canvas>
+  <div id="controls">
+    <button id="playBtn">
+      <svg viewBox="0 0 24 24" id="playIcon"><polygon points="8,5 19,12 8,19"/></svg>
+    </button>
+    <div id="progressWrap"><div id="progressBar"></div></div>
+    <span id="chapterName">开场</span>
+  </div>
+</div>
+<script>
+(function() {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  
+  const W = 1280, H = 720;
+  const DURATION = 90;
+  
+  const COLORS = {
+    bg: '#0a0a12',
+    bgLight: '#12121f',
+    text: '#e8e8f0',
+    textDim: '#8888a0',
+    title: '#ffffff',
+    accent: '#ff8c42',
+    query: '#ff8c42',
+    key: '#4a9eff',
+    value: '#42c97a',
+    highlight: '#ffcc00',
+    token: ['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#cc5de8','#f783ac']
+  };
+  
+  const tokens = ['小猫', '坐在', '垫子', '上', '，', '因为', '它', '累', '了'];
+  
+  const scenes = [
+    { id: 'intro', title: '开场', start: 0, end: 6 },
+    { id: 'task', title: '预测任务', start: 6, end: 14 },
+    { id: 'embedding', title: '词向量', start: 14, end: 24 },
+    { id: 'position', title: '位置编码', start: 24, end: 32 },
+    { id: 'attention', title: '自注意力', start: 32, end: 50 },
+    { id: 'multihead', title: '多头注意力', start: 50, end: 60 },
+    { id: 'layer', title: 'Transformer层', start: 60, end: 72 },
+    { id: 'predict', title: '预测下一个词', start: 72, end: 84 },
+    { id: 'summary', title: '总结', start: 84, end: 90 }
+  ];
+  
+  const subtitles = [
+    { start: 0, end: 3, text: 'Transformer 是怎么工作的？' },
+    { start: 3, end: 6, text: '让我们一起看看它如何从输入预测下一个词' },
+    { start: 6, end: 10, text: '看这个句子：「小猫 坐在 垫子 上，因为 它 累 了」' },
+    { start: 10, end: 14, text: '模型的任务是根据前面的所有词，预测下一个词' },
+    { start: 14, end: 18, text: '首先，句子被拆分成一个个 token（词元）' },
+    { start: 18, end: 24, text: '每个 token 被转换成一个数字向量，捕捉词的含义' },
+    { start: 24, end: 28, text: '但注意力机制本身不知道词的顺序' },
+    { start: 28, end: 32, text: '所以我们要加上位置编码，让模型知道每个词的位置' },
+    { start: 32, end: 38, text: '核心是自注意力机制，以"它"为例' },
+    { start: 38, end: 44, text: 'Query问：我在找什么？Key答：我是什么？Value提供信息' },
+    { start: 44, end: 50, text: '"它"最关注"小猫"，因为它们有指代关系' },
+    { start: 50, end: 55, text: '多头注意力让模型从多个角度理解句子' },
+    { start: 55, end: 60, text: '每个头关注不同的模式，最后拼接起来' },
+    { start: 60, end: 66, text: '一个 Transformer 层包含注意力、残差连接和前馈网络' },
+    { start: 66, end: 72, text: '这样的层堆叠 N 次，逐步提炼语义信息' },
+    { start: 72, end: 78, text: '最后的位置向量经过线性层和 softmax，输出下一个词的概率' },
+    { start: 78, end: 84, text: '自回归：一次生成一个词，再把它接回输入继续生成' },
+    { start: 84, end: 90, text: '总结：注意力看到全句、多层提炼含义、逐词预测' }
+  ];
+  
+  let playing = true;  // fix: prompt requires autoplay; GLM 5 shipped false
+  let currentTime = 0;
+  let lastTimestamp = 0;
+  
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function fadeIn(t, dur) { return clamp(t / dur, 0, 1); }
+  function fadeOut(t, start, dur) { return clamp(1 - (t - start) / dur, 0, 1); }
+  
+  function rgba(hex, a) {
+    const r = parseInt(hex.slice(1,3), 16);
+    const g = parseInt(hex.slice(3,5), 16);
+    const b = parseInt(hex.slice(5,7), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+  
+  function hexToRgb(hex) {
+    return { r: parseInt(hex.slice(1,3), 16), g: parseInt(hex.slice(3,5), 16), b: parseInt(hex.slice(5,7), 16) };
+  }
+  
+  function drawText(text, x, y, size, color, align, weight) {
+    ctx.font = `${weight || 400} ${size}px -apple-system, sans-serif`;
+    ctx.textAlign = align || 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+  
+  function drawTextWrap(texts, x, y, size, color, maxWidth) {
+    ctx.font = `400 ${size}px -apple-system, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    let lines = [];
+    let line = '';
+    for (let char of texts.join('')) {
+      let test = line + char;
+      if (ctx.measureText(test).width > maxWidth) {
+        lines.push(line);
+        line = char;
+      } else {
+        line = test;
+      }
+    }
+    lines.push(line);
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], x, y + i * (size * 1.3));
+    }
+    return lines.length;
+  }
+  
+  function drawRoundRect(x, y, w, h, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+  
+  function drawSubtitle(text) {
+    ctx.save();
+    const lines = [];
+    const chars = text.split('');
+    let line = '';
+    const maxWidth = W - 160;
+    ctx.font = '400 28px -apple-system, sans-serif';
+    for (let char of chars) {
+      if (ctx.measureText(line + char).width > maxWidth) {
+        lines.push(line);
+        line = char;
+      } else {
+        line += char;
+      }
+    }
+    lines.push(line);
+    
+    const boxH = lines.length * 36 + 30;
+    const boxY = H - 80 - boxH;
+    
+    ctx.fillStyle = 'rgba(10, 10, 18, 0.85)';
+    ctx.beginPath();
+    ctx.roundRect(60, boxY, W - 120, boxH, 8);
+    ctx.fill();
+    
+    ctx.fillStyle = COLORS.text;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], W / 2, boxY + 25 + i * 36);
+    }
+    ctx.restore();
+  }
+  
+  function getCurrentSubtitle(t) {
+    for (let s of subtitles) {
+      if (t >= s.start && t < s.end) return s.text;
+    }
+    return '';
+  }
+  
+  function getCurrentScene(t) {
+    for (let s of scenes) {
+      if (t >= s.start && t < s.end) return s;
+    }
+    return scenes[scenes.length - 1];
+  }
+  
+  // Scene 1: Intro
+  function drawIntro(t) {
+    const sceneT = t;
+    const titleY = H * 0.4;
+    const subY = H * 0.52;
+    
+    if (sceneT < 2) {
+      const p = easeOut(sceneT / 2);
+      ctx.globalAlpha = p;
+      drawText('Transformer 是怎么工作的？', W / 2, titleY, 56, COLORS.title, 'center', 700);
+    } else {
+      drawText('Transformer 是怎么工作的？', W / 2, titleY, 56, COLORS.title, 'center', 700);
+      const p = easeOut(clamp((sceneT - 2) / 1.5, 0, 1));
+      ctx.globalAlpha = p;
+      drawText('一句话从输入到预测下一个词', W / 2, subY, 32, COLORS.textDim, 'center', 400);
+    }
+    
+    // Decorative neural network pattern
+    if (sceneT > 0.5) {
+      const p = fadeIn(sceneT - 0.5, 1) * 0.15;
+      ctx.globalAlpha = p;
+      for (let i = 0; i < 12; i++) {
+        const x = 100 + i * 100;
+        for (let j = 0; j < 5; j++) {
+          const y = 200 + j * 80;
+          const wave = Math.sin(sceneT * 2 + i * 0.3 + j * 0.5) * 10;
+          ctx.beginPath();
+          ctx.arc(x + wave, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = COLORS.accent;
+          ctx.fill();
+        }
+      }
+      // Connections
+      ctx.strokeStyle = rgba(COLORS.accent, 0.3);
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 11; i++) {
+        for (let j = 0; j < 5; j++) {
+          const x1 = 100 + i * 100;
+          const x2 = 100 + (i + 1) * 100;
+          const y = 200 + j * 80;
+          ctx.beginPath();
+          ctx.moveTo(x1, y);
+          ctx.lineTo(x2, y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  
+  // Scene 2: Task
+  function drawTask(t) {
+    const sceneT = t - 6;
+    const centerY = H * 0.35;
+    
+    // Draw sentence
+    const spacing = 120;
+    const startX = (W - (tokens.length - 1) * spacing) / 2;
+    
+    // "累 了" part with special highlight
+    const sentText = '小猫 坐在 垫子 上 ， 因为 它 累 了';
+    
+    if (sceneT < 4) {
+      // Typewriter effect
+      const visibleChars = Math.floor(sceneT * 5);
+      const displayText = sentText.slice(0, visibleChars);
+      drawText(displayText, W / 2, centerY, 36, COLORS.text, 'center', 400);
+      
+      // Cursor
+      if (Math.floor(sceneT * 3) % 2 === 0) {
+        const cursorX = W / 2 + ctx.measureText(displayText).width / 2 + 4;
+        ctx.fillRect(cursorX, centerY - 18, 2, 36);
+        ctx.fillStyle = COLORS.text;
+      }
+    } else {
+      drawText(sentText, W / 2, centerY, 36, COLORS.text, 'center', 400);
+      
+      // Arrow pointing to after "了"
+      const skip = sceneT - 4;
+      if (skip > 0) {
+        ctx.globalAlpha = easeOut(clamp(skip / 1, 0, 1));
+        const arrowX = startX + 8 * spacing + 40;
+        
+        // Question mark position
+        ctx.fillStyle = COLORS.highlight;
+        drawText('?', arrowX, centerY, 48, COLORS.highlight, 'center', 700);
+        
+        // Arrow down
+        ctx.beginPath();
+        ctx.moveTo(arrowX, centerY + 30);
+        ctx.lineTo(arrowX, centerY + 80);
+        ctx.strokeStyle = COLORS.accent;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(arrowX - 10, centerY + 65);
+        ctx.lineTo(arrowX, centerY + 80);
+        ctx.lineTo(arrowX + 10, centerY + 65);
+        ctx.stroke();
+        
+        drawText('预测下一个词？', W / 2, centerY + 120, 28, COLORS.accent, 'center', 500);
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+  
+  // Scene 3: Embedding
+  function drawEmbedding(t) {
+    const sceneT = t - 14;
+    const centerY = H * 0.32;
+    const spacing = 110;
+    const startX = (W - (tokens.length - 1) * spacing) / 2;
+    
+    // Draw tokens
+    for (let i = 0; i < tokens.length; i++) {
+      const x = startX + i * spacing;
+      const appearT = sceneT - i * 0.3;
+      if (appearT > 0) {
+        const p = easeOut(clamp(appearT / 0.5, 0, 1));
+        ctx.globalAlpha = p;
+        
+        // Token box
+        const boxW = 70;
+        const boxH = 40;
+        drawRoundRect(x - boxW/2, centerY - boxH/2, boxW, boxH, 6, COLORS.token[i % COLORS.token.length], null);
+        
+        // Token text
+        ctx.fillStyle = '#fff';
+        ctx.font = '500 18px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tokens[i], x, centerY);
+        
+        // Vector expansion
+        if (sceneT > 3) {
+          const vecT = sceneT - 3 - i * 0.15;
+          if (vecT > 0) {
+            const vecP = easeOut(clamp(vecT / 1.5, 0, 1));
+            const vecH = 140 * vecP;
+            const vecW = 50;
+            const vecY = centerY + 40;
+            
+            // Draw vector as colored cells
+            for (let j = 0; j < 8; j++) {
+              const cellY = vecY + j * (vecH / 8);
+              const cellH = vecH / 8 - 2;
+              const intensity = 0.3 + Math.sin(j * 0.8 + i) * 0.4 + Math.random() * 0.1;
+              const hue = (i * 40 + j * 30) % 360;
+              ctx.fillStyle = `hsla(${hue}, 70%, 50%, ${intensity})`;
+              ctx.fillRect(x - vecW/2, cellY, vecW, cellH);
+            }
+            
+            // Label
+            if (vecP > 0.8) {
+              ctx.globalAlpha = (vecP - 0.8) * 5;
+              ctx.font = '400 12px -apple-system, sans-serif';
+              ctx.fillStyle = COLORS.textDim;
+              ctx.fillText('向量', x, vecY + vecH + 16);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Title
+    if (sceneT < 3) {
+      drawText('句子拆分为 Token', W / 2, 120, 32, COLORS.title, 'center', 600);
+    } else {
+      drawText('每个 Token 转换为向量', W / 2, 120, 32, COLORS.title, 'center', 600);
+    }
+  }
+  
+  // Scene 4: Position Encoding
+  function drawPosition(t) {
+    const sceneT = t - 24;
+    const centerY = H * 0.35;
+    const spacing = 110;
+    const startX = (W - (tokens.length - 1) * spacing) / 2;
+    
+    drawText('位置编码', W / 2, 100, 32, COLORS.title, 'center', 600);
+    
+    // Draw tokens with vectors and position waves
+    for (let i = 0; i < tokens.length; i++) {
+      const x = startX + i * spacing;
+      
+      // Token box
+      drawRoundRect(x - 35, centerY - 20, 70, 40, 6, COLORS.token[i % COLORS.token.length], null);
+      ctx.fillStyle = '#fff';
+      ctx.font = '500 16px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tokens[i], x, centerY);
+      
+      // Vector representation
+      const vecY = centerY + 45;
+      const vecH = 100;
+      const vecW = 45;
+      
+      for (let j = 0; j < 6; j++) {
+        const cellY = vecY + j * (vecH / 6);
+        const cellH = vecH / 6 - 2;
+        const intensity = 0.3 + Math.sin(j * 0.8 + i) * 0.4;
+        const hue = (i * 40 + j * 30) % 360;
+        ctx.fillStyle = `hsla(${hue}, 70%, 50%, ${intensity})`;
+        ctx.fillRect(x - vecW/2, cellY, vecW, cellH);
+      }
+      
+      // Position encoding wave
+      if (sceneT > 0.5) {
+        const waveP = easeOut(clamp((sceneT - 0.5) / 1.5, 0, 1));
+        ctx.globalAlpha = waveP * 0.7;
+        
+        // Sinusoidal wave overlay
+        ctx.beginPath();
+        ctx.strokeStyle = COLORS.accent;
+        ctx.lineWidth = 2;
+        for (let py = vecY; py < vecY + vecH; py += 2) {
+          const waveVal = Math.sin(py * 0.1 + sceneT * 2 + i * 0.5) * 8;
+          if (py === vecY) {
+            ctx.moveTo(x + vecW/2 + waveVal + 5, py);
+          } else {
+            ctx.lineTo(x + vecW/2 + waveVal + 5, py);
+          }
+        }
+        ctx.stroke();
+        
+        // Position indicator
+        ctx.fillStyle = COLORS.accent;
+        ctx.font = 'bold 14px -apple-system, sans-serif';
+        ctx.fillText(`pos=${i}`, x, vecY + vecH + 20);
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Explanation
+    if (sceneT > 4) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 4) / 1, 0, 1));
+      drawText('注意力不知道词的顺序，需要加上位置信息', W / 2, H * 0.72, 22, COLORS.textDim, 'center', 400);
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  // Scene 5: Self-Attention Q/K/V
+  function drawAttention(t) {
+    const sceneT = t - 32;
+    const centerY = H * 0.38;
+    const spacing = 90;
+    const startX = (W - (tokens.length - 1) * spacing) / 2;
+    
+    // Focus on "它" (index 6)
+    const focusIdx = 6;
+    
+    drawText('自注意力机制：Q / K / V', W / 2, 60, 32, COLORS.title, 'center', 600);
+    
+    // Legend
+    if (sceneT > 2) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 2) / 1, 0, 1));
+      const legendY = 100;
+      ctx.fillStyle = COLORS.query;
+      ctx.fillRect(400, legendY - 8, 16, 16);
+      drawText('Query (问)', 440, legendY, 14, COLORS.query, 'left', 500);
+      
+      ctx.fillStyle = COLORS.key;
+      ctx.fillRect(520, legendY - 8, 16, 16);
+      drawText('Key (答)', 560, legendY, 14, COLORS.key, 'left', 500);
+      
+      ctx.fillStyle = COLORS.value;
+      ctx.fillRect(640, legendY - 8, 16, 16);
+      drawText('Value (信息)', 680, legendY, 14, COLORS.value, 'left', 500);
+      ctx.globalAlpha = 1;
+    }
+    
+    // Draw tokens with Q/K/V labels
+    for (let i = 0; i < tokens.length; i++) {
+      const x = startX + i * spacing;
+      const isFocus = i === focusIdx;
+      
+      // Highlight focus token
+      if (isFocus && sceneT > 0) {
+        ctx.globalAlpha = 0.3 + Math.sin(sceneT * 3) * 0.1;
+        ctx.beginPath();
+        ctx.arc(x, centerY, 50, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.query;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      
+      // Token box
+      const boxColor = isFocus ? COLORS.query : COLORS.token[i % COLORS.token.length];
+      drawRoundRect(x - 32, centerY - 16, 64, 32, 5, boxColor, null);
+      
+      ctx.fillStyle = '#fff';
+      ctx.font = '500 14px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tokens[i], x, centerY);
+      
+      // Q/K/V labels
+      if (sceneT > 1) {
+        const qkvP = easeOut(clamp((sceneT - 1) / 1.5, 0, 1));
+        ctx.globalAlpha = qkvP;
+        
+        if (isFocus) {
+          // Focus token generates Query
+          drawText('Q', x, centerY - 35, 18, COLORS.query, 'center', 700);
+        }
+        // All tokens generate K and V
+        drawText('K', x - 15, centerY + 30, 14, COLORS.key, 'center', 600);
+        drawText('V', x + 15, centerY + 30, 14, COLORS.value, 'center', 600);
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Draw attention connections
+    if (sceneT > 4) {
+      const connT = sceneT - 4;
+      
+      // Attention weights (simulated)
+      const weights = [0.05, 0.08, 0.07, 0.05, 0.03, 0.12, 0.15, 0.35, 0.10];
+      // Make weights sum to 1
+      const sum = weights.reduce((a,b) => a+b, 0);
+      const normWeights = weights.map(w => w / sum);
+      
+      const focusX = startX + focusIdx * spacing;
+      
+      for (let i = 0; i < tokens.length; i++) {
+        if (i === focusIdx) continue;
+        
+        const x = startX + i * spacing;
+        const weight = normWeights[i];
+        const lineAlpha = easeOut(clamp(connT / 1.5, 0, 1)) * weight * 3;
+        const lineWidth = 1 + weight * 15;
+        
+        // Draw attention line from Q to each K
+        ctx.globalAlpha = lineAlpha;
+        ctx.beginPath();
+        ctx.moveTo(focusX, centerY);
+        
+        // Curved line
+        const midY = centerY - 80 - (1 - weight) * 40;
+        ctx.quadraticCurveTo((focusX + x) / 2, midY, x, centerY);
+        
+        // Gradient for line
+        const grad = ctx.createLinearGradient(focusX, centerY, x, centerY);
+        grad.addColorStop(0, rgba(COLORS.query, lineAlpha));
+        grad.addColorStop(1, rgba(COLORS.key, lineAlpha));
+        
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+        
+        // Attention score
+        if (connT > 2 && sceneT < 10) {
+          ctx.globalAlpha = easeOut(clamp((connT - 2) / 0.5, 0, 1));
+          ctx.font = '600 12px -apple-system, sans-serif';
+          ctx.fillStyle = COLORS.highlight;
+          const scoreY = midY - 10;
+          ctx.fillText(`${(weight * 100).toFixed(0)}%`, (focusX + x) / 2, scoreY);
+        }
+        ctx.globalAlpha = 1;
+      }
+      
+      // Softmax visualization
+      if (connT > 3 && sceneT < 10) {
+        const softmaxT = clamp((connT - 3) / 2, 0, 1);
+        const barY = centerY + 100;
+        const barH = 60;
+        const barW = 600;
+        const barStartX = (W - barW) / 2;
+        
+        ctx.globalAlpha = softmaxT;
+        drawText('Softmax 归一化 → 注意力权重', W / 2, barY - 20, 16, COLORS.textDim, 'center', 400);
+        
+        // Draw bars
+        let curX = barStartX;
+        for (let i = 0; i < tokens.length; i++) {
+          const segW = barW * normWeights[i];
+          const maxH = barH * normWeights[i] * 3;
+          
+          ctx.fillStyle = COLORS.token[i % COLORS.token.length];
+          ctx.fillRect(curX, barY + barH - maxH, segW - 2, maxH);
+          
+          curX += segW;
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Show result for "它"
+    if (sceneT > 10) {
+      const resultT = sceneT - 10;
+      ctx.globalAlpha = easeOut(clamp(resultT / 1, 0, 1));
+      drawText('"它"的新表示 = 加权混合所有 Value', W / 2, H * 0.78, 20, COLORS.accent, 'center', 500);
+      drawText('最关注"小猫"（指代关系）', W / 2, H * 0.84, 18, COLORS.textDim, 'center', 400);
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  // Scene 6: Multi-head Attention
+  function drawMultiHead(t) {
+    const sceneT = t - 50;
+    const centerY = H * 0.38;
+    
+    drawText('多头注意力', W / 2, 60, 32, COLORS.title, 'center', 600);
+    
+    const heads = [
+      { name: '指代关系', pattern: [0.25, 0.1, 0.1, 0.05, 0.02, 0.08, 0.35, 0.03, 0.02] },
+      { name: '相邻词', pattern: [0.05, 0.35, 0.35, 0.1, 0.05, 0.03, 0.04, 0.02, 0.01] },
+      { name: '句法结构', pattern: [0.15, 0.1, 0.1, 0.15, 0.08, 0.02, 0.08, 0.25, 0.07] }
+    ];
+    
+    const headW = 320;
+    const headSpacing = 380;
+    const startX = (W - (heads.length - 1) * headSpacing) / 2;
+    
+    // Animate heads appearing
+    const visibleHeads = Math.min(3, Math.floor(sceneT / 2) + 1);
+    
+    for (let h = 0; h < visibleHeads; h++) {
+      const head = heads[h];
+      const headX = startX + h * headSpacing;
+      const headT = sceneT - h * 2;
+      
+      ctx.globalAlpha = 1;
+      
+      // Head box
+      drawRoundRect(headX - headW/2, 110, headW, 380, 8, COLORS.bgLight, rgba(COLORS.accent, 0.3));
+      
+      // Head title
+      drawText(`Head ${h + 1}`, headX, 135, 18, COLORS.accent, 'center', 600);
+      drawText(head.name, headX, 158, 14, COLORS.textDim, 'center', 400);
+      
+      // Mini tokens with attention
+      const tokenSpacing = 30;
+      const miniStartX = headX - (tokens.length - 1) * tokenSpacing / 2;
+      const miniY = 200;
+      
+      // Draw mini tokens
+      for (let i = 0; i < tokens.length; i++) {
+        const tx = miniStartX + i * tokenSpacing;
+        const weight = head.pattern[i];
+        
+        // Token circle
+        ctx.beginPath();
+        ctx.arc(tx, miniY, 12, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(COLORS.token[i % COLORS.token.length], 0.8);
+        ctx.fill();
+        
+        // Attention glow
+        if (headT > 1) {
+          const glowSize = 12 + weight * 30;
+          ctx.globalAlpha = weight * 2;
+          ctx.beginPath();
+          ctx.arc(tx, miniY, glowSize, 0, Math.PI * 2);
+          ctx.fillStyle = rgba(COLORS.highlight, 0.3);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+      
+      // Connection lines
+      if (headT > 1.5) {
+        ctx.globalAlpha = easeOut(clamp((headT - 1.5) / 1, 0, 1));
+        const focusIdx = 6;
+        const focusX = miniStartX + focusIdx * tokenSpacing;
+        
+        for (let i = 0; i < tokens.length; i++) {
+          if (i === focusIdx) continue;
+          const tx = miniStartX + i * tokenSpacing;
+          const weight = head.pattern[i];
+          
+          ctx.beginPath();
+          ctx.moveTo(focusX, miniY);
+          ctx.lineTo(tx, miniY);
+          ctx.strokeStyle = rgba(COLORS.accent, weight * 2);
+          ctx.lineWidth = weight * 8;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      
+      // Bar visualization
+      if (headT > 2) {
+        const barW = 200;
+        const barH = 100;
+        const barY = 320;
+        const barStartX = headX - barW / 2;
+        
+        ctx.globalAlpha = easeOut(clamp((headT - 2) / 1, 0, 1));
+        
+        let curX = barStartX;
+        for (let i = 0; i < tokens.length; i++) {
+          const segW = barW * head.pattern[i];
+          ctx.fillStyle = COLORS.token[i % COLORS.token.length];
+          ctx.fillRect(curX, barY + barH - barH * head.pattern[i] * 4, segW - 1, barH * head.pattern[i] * 4);
+          curX += segW;
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Concatenation animation
+    if (sceneT > 7) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 7) / 1, 0, 1));
+      
+      // Arrow down
+      ctx.beginPath();
+      ctx.moveTo(W / 2, H * 0.72);
+      ctx.lineTo(W / 2, H * 0.78);
+      ctx.strokeStyle = COLORS.accent;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 10, H * 0.76);
+      ctx.lineTo(W / 2, H * 0.78);
+      ctx.lineTo(W / 2 + 10, H * 0.76);
+      ctx.stroke();
+      
+      drawText('Concat → Linear → 输出', W / 2, H * 0.85, 20, COLORS.accent, 'center', 500);
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  // Scene 7: Transformer Layer
+  function drawLayer(t) {
+    const sceneT = t - 60;
+    const centerX = W / 2;
+    const boxW = 200;
+    const boxH = 50;
+    
+    drawText('一个 Transformer 层', W / 2, 50, 32, COLORS.title, 'center', 600);
+    
+    const layers = [
+      { name: '多头注意力', color: COLORS.query },
+      { name: 'Add & Norm', color: COLORS.key },
+      { name: '前馈网络', color: COLORS.value },
+      { name: 'Add & Norm', color: COLORS.key }
+    ];
+    
+    const startY = 120;
+    const layerSpacing = 70;
+    
+    for (let i = 0; i < layers.length; i++) {
+      const ly = startY + i * layerSpacing;
+      const appearT = sceneT - i * 0.8;
+      
+      if (appearT > 0) {
+        const p = easeOut(clamp(appearT / 0.6, 0, 1));
+        ctx.globalAlpha = p;
+        
+        // Layer box
+        const gradient = ctx.createLinearGradient(centerX - boxW/2, ly, centerX + boxW/2, ly);
+        gradient.addColorStop(0, rgba(layers[i].color, 0.3));
+        gradient.addColorStop(1, rgba(layers[i].color, 0.1));
+        
+        drawRoundRect(centerX - boxW/2, ly, boxW, boxH, 8, gradient, layers[i].color);
+        
+        // Layer name
+        drawText(layers[i].name, centerX, ly + boxH/2, 16, COLORS.text, 'center', 500);
+        
+        // Connection arrow
+        if (i < layers.length - 1 && appearT > 0.6) {
+          ctx.globalAlpha = easeOut(clamp((appearT - 0.6) / 0.3, 0, 1));
+          ctx.beginPath();
+          ctx.moveTo(centerX, ly + boxH);
+          ctx.lineTo(centerX, ly + layerSpacing);
+          ctx.strokeStyle = rgba(COLORS.text, 0.5);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          
+          // Arrow head
+          ctx.beginPath();
+          ctx.moveTo(centerX - 5, ly + layerSpacing - 8);
+          ctx.lineTo(centerX, ly + layerSpacing);
+          ctx.lineTo(centerX + 5, ly + layerSpacing - 8);
+          ctx.stroke();
+          ctx.globalAlpha = p;
+        }
+        
+        // Residual connection
+        if (i === 0 || i === 2) {
+          const residT = appearT - 0.8;
+          if (residT > 0) {
+            ctx.globalAlpha = p * easeOut(clamp(residT / 0.4, 0, 1));
+            ctx.beginPath();
+            ctx.strokeStyle = rgba(COLORS.highlight, 0.6);
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 3]);
+            
+            const skipTo = i === 0 ? 2 : 4;
+            ctx.moveTo(centerX + boxW/2 + 10, ly + boxH/2);
+            ctx.lineTo(centerX + boxW/2 + 30, ly + boxH/2);
+            ctx.lineTo(centerX + boxW/2 + 30, startY + (skipTo - 1) * layerSpacing + boxH/2);
+            ctx.lineTo(centerX + boxW/2 + 10, startY + (skipTo - 1) * layerSpacing + boxH/2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.globalAlpha = p;
+          }
+        }
+        
+        // Flowing dots
+        if (sceneT > 4 && sceneT < 9) {
+          const dotT = (sceneT - 4) * 1.5;
+          const dotY = startY + (dotT % (layers.length + 1)) * layerSpacing;
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(centerX, dotY - 10, 6, 0, Math.PI * 2);
+          ctx.fillStyle = COLORS.highlight;
+          ctx.shadowColor = COLORS.highlight;
+          ctx.shadowBlur = 15;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+        
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Stack visualization
+    if (sceneT > 8) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 8) / 1.5, 0, 1));
+      drawText('堆叠 N 层 →', centerX, 450, 22, COLORS.accent, 'center', 500);
+      
+      // Mini stack
+      for (let i = 0; i < 5; i++) {
+        const sx = centerX - 180 + i * 90;
+        drawRoundRect(sx - 30, 480, 60, 40, 4, rgba(COLORS.accent, 0.2 + i * 0.1), rgba(COLORS.accent, 0.5));
+        ctx.font = '400 12px -apple-system, sans-serif';
+        ctx.fillStyle = COLORS.text;
+        ctx.textAlign = 'center';
+        ctx.fillText(`L${i+1}`, sx, 502);
+      }
+      
+      drawText('逐步提炼语义', centerX, 560, 18, COLORS.textDim, 'center', 400);
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  // Scene 8: Prediction
+  function drawPredict(t) {
+    const sceneT = t - 72;
+    
+    drawText('预测下一个词', W / 2, 50, 32, COLORS.title, 'center', 600);
+    
+    // Input sentence
+    const sentY = 120;
+    const fullSent = '小猫 坐在 垫子 上，因为 它 累 了';
+    drawText(fullSent, W / 2, sentY, 24, COLORS.text, 'center', 400);
+    
+    // Output vector
+    if (sceneT > 1) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 1) / 0.8, 0, 1));
+      drawText('↓', W / 2, sentY + 30, 24, COLORS.accent, 'center', 400);
+      
+      // Linear + Softmax box
+      drawRoundRect(W/2 - 120, sentY + 50, 240, 60, 8, COLORS.bgLight, COLORS.accent);
+      drawText('Linear → Softmax', W / 2, sentY + 80, 20, COLORS.accent, 'center', 500);
+      ctx.globalAlpha = 1;
+    }
+    
+    // Probability bars
+    if (sceneT > 2.5) {
+      const barT = sceneT - 2.5;
+      const candidates = [
+        { word: '。', prob: 0.65 },
+        { word: '了', prob: 0.15 },
+        { word: '完', prob: 0.08 },
+        { word: '坏', prob: 0.05 },
+        { word: '好', prob: 0.03 }
+      ];
+      
+      const barAreaY = 250;
+      const barMaxH = 200;
+      const barW = 80;
+      const spacing = 140;
+      const startX = W / 2 - (candidates.length - 1) * spacing / 2;
+      
+      ctx.textAlign = 'center';
+      
+      for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
+        const x = startX + i * spacing;
+        const h = barMaxH * easeOut(clamp(barT / 1.5, 0, 1)) * c.prob;
+        
+        // Bar
+        const gradient = ctx.createLinearGradient(x - barW/2, barAreaY + barMaxH - h, x - barW/2, barAreaY + barMaxH);
+        gradient.addColorStop(0, c.word === '。' ? COLORS.accent : COLORS.key);
+        gradient.addColorStop(1, rgba(c.word === '。' ? COLORS.accent : COLORS.key, 0.3));
+        
+        ctx.globalAlpha = 0.9;
+        ctx.fillRect(x - barW/2, barAreaY + barMaxH - h, barW, h);
+        
+        // Word
+        ctx.globalAlpha = 1;
+        ctx.font = '500 28px -apple-system, sans-serif';
+        ctx.fillStyle = COLORS.text;
+        ctx.fillText(c.word, x, barAreaY + barMaxH + 35);
+        
+        // Probability
+        ctx.font = '400 16px -apple-system, sans-serif';
+        ctx.fillStyle = c.word === '。' ? COLORS.accent : COLORS.textDim;
+        ctx.fillText(`${(c.prob * 100).toFixed(0)}%`, x, barAreaY + barMaxH + 58);
+      }
+    }
+    
+    // Selected word
+    if (sceneT > 6) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 6) / 1, 0, 1));
+      
+      // Highlight selected
+      ctx.fillStyle = rgba(COLORS.accent, 0.2);
+      ctx.beginPath();
+      ctx.roundRect(W/2 - 40, 280, 80, 200, 8);
+      ctx.fill();
+      
+      drawText('选择概率最高的词', W / 2, 520, 20, COLORS.highlight, 'center', 600);
+      
+      // Arrow to append
+      ctx.strokeStyle = COLORS.accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + 60, 520);
+      ctx.lineTo(W / 2 + 150, 520);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + 145, 515);
+      ctx.lineTo(W / 2 + 150, 520);
+      ctx.lineTo(W / 2 + 145, 525);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    
+    // Autoregressive explanation
+    if (sceneT > 8) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 8) / 1, 0, 1));
+      drawText('自回归：生成词 → 追加到输入 → 继续生成', W / 2, 580, 18, COLORS.textDim, 'center', 400);
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  // Scene 9: Summary
+  function drawSummary(t) {
+    const sceneT = t - 84;
+    
+    drawText('总结', W / 2, 120, 40, COLORS.title, 'center', 700);
+    
+    const points = [
+      { icon: '①', text: '注意力让每个词看到全句', delay: 0.5 },
+      { icon: '②', text: '多层堆叠逐步提炼含义', delay: 2 },
+      { icon: '③', text: '一次预测一个词（自回归）', delay: 3.5 }
+    ];
+    
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const appearT = sceneT - p.delay;
+      
+      if (appearT > 0) {
+        const a = easeOut(clamp(appearT / 1, 0, 1));
+        ctx.globalAlpha = a;
+        
+        const y = 220 + i * 100;
+        
+        // Icon circle
+        ctx.beginPath();
+        ctx.arc(W / 2 - 200, y, 24, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(COLORS.accent, 0.8);
+        ctx.fill();
+        
+        // Icon number
+        ctx.font = 'bold 20px -apple-system, sans-serif';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.icon, W / 2 - 200, y);
+        
+        // Text
+        ctx.font = '500 28px -apple-system, sans-serif';
+        ctx.fillStyle = COLORS.text;
+        ctx.fillText(p.text, W / 2 + 30, y);
+        
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // Decorative neural pattern
+    if (sceneT > 5) {
+      ctx.globalAlpha = easeOut(clamp((sceneT - 5) / 1, 0, 1)) * 0.2;
+      for (let i = 0; i < 20; i++) {
+        const x = 100 + Math.random() * (W - 200);
+        const y = 500 + Math.random() * 100;
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + Math.random() * 3, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.accent;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  
+  function render(t) {
+    // Clear canvas
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, W, H);
+    
+    // Background pattern
+    ctx.globalAlpha = 0.03;
+    for (let i = 0; i < 50; i++) {
+      const x = (i * 83) % W;
+      const y = (i * 47) % H;
+      ctx.beginPath();
+      ctx.arc(x, y, 1, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS.accent;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    
+    // Call scene renderer
+    if (t < 6) drawIntro(t);
+    else if (t < 14) drawTask(t);
+    else if (t < 24) drawEmbedding(t);
+    else if (t < 32) drawPosition(t);
+    else if (t < 50) drawAttention(t);
+    else if (t < 60) drawMultiHead(t);
+    else if (t < 72) drawLayer(t);
+    else if (t < 84) drawPredict(t);
+    else drawSummary(t);
+    
+    // Draw subtitle
+    const sub = getCurrentSubtitle(t);
+    if (sub) drawSubtitle(sub);
+  }
+  
+  function updateUI() {
+    const scene = getCurrentScene(currentTime);
+    document.getElementById('chapterName').textContent = scene.title;
+    document.getElementById('progressBar').style.width = `${(currentTime / DURATION) * 100}%`;
+    
+    const playIcon = document.getElementById('playIcon');
+    if (playing) {
+      playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    } else {
+      playIcon.innerHTML = '<polygon points="8,5 19,12 8,19"/>';
+    }
+  }
+  
+  function tick(timestamp) {
+    if (playing) {
+      const dt = (timestamp - lastTimestamp) / 1000;
+      currentTime = Math.min(DURATION, currentTime + dt);
+      if (currentTime >= DURATION) {
+        playing = false;
+      }
+    }
+    lastTimestamp = timestamp;
+    
+    render(currentTime);
+    updateUI();
+    
+    requestAnimationFrame(tick);
+  }
+  
+  // Controls
+  document.getElementById('playBtn').addEventListener('click', () => {
+    if (currentTime >= DURATION) {
+      currentTime = 0;
+    }
+    playing = !playing;
+  });
+  
+  document.getElementById('progressWrap').addEventListener('click', (e) => {
+    const rect = e.target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const ratio = x / rect.width;
+    currentTime = ratio * DURATION;
+  });
+  
+  // Public API
+  window.explainer = {
+    DURATION,
+    scenes,
+    seek(t) {
+      currentTime = clamp(t, 0, DURATION);
+      render(currentTime);
+      updateUI();
+    },
+    play() { playing = true; },
+    pause() { playing = false; },
+    get time() { return currentTime; }
+  };
+  
+  // Start
+  lastTimestamp = performance.now();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

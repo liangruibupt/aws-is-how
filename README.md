@@ -427,6 +427,9 @@
   - [Amazon Ergo]
     - [Amazon Ergo-1.0 on Amazon Bedrock Example](ai-ml/chatgpt/OpenWeights/Amazon/ergo_bedrock.py) - Amazon 开放权重编码/Agent 模型（1.1T MoE，55B 激活，1M 上下文）：Chat Completions / Responses / Converse、工具调用、结构化输出、推理强度对比、输出预算 ≥8192 的原因、显式提示缓存、Web Search 服务端工具（含 us./global. 推理路由与数据驻留差异）
     - [用 Amazon Ergo-1.0 生成 Transformer 讲解视频](ai-ml/chatgpt/OpenWeights/Amazon/ergo_transformer_video.py) - 让 Ergo 一次生成 90 秒 SVG/JS 动画讲解页（分词→位置编码→自注意力 Q/K/V→多头→层→预测下一个词，带中文字幕），[record_video.py](ai-ml/chatgpt/OpenWeights/Amazon/record_video.py) 按帧渲染成 mp4；成品：[transformer_explainer.html](ai-ml/chatgpt/OpenWeights/Amazon/transformer_explainer.html) / [transformer_explainer.mp4](ai-ml/chatgpt/OpenWeights/Amazon/transformer_explainer.mp4)
+  - [Z.ai GLM]
+    - [GLM 5.x on Amazon Bedrock Example](ai-ml/chatgpt/OpenWeights/ZhipuAI/glm_bedrock.py) - GLM 5.4 / 5.3 / 5 一套脚本：账号能力探测、Chat Completions / Responses / Converse、工具调用、结构化输出、推理强度对比、显式提示缓存，以及制作视频与第一视角射击网页游戏两类生成案例
+    - [GLM 5.x 在 Bedrock 上的测试报告](ai-ml/chatgpt/OpenWeights/ZhipuAI/glm_bedrock_test_report.md) - GLM 5.4/5.3 内部账号无法调用的原因、GLM 5 实测、与 Ergo-1.0 / Kimi K3 同提示词对比
   - [Gemma]
     - [Google DeepMind’s DiffusionGemma for Local AI](https://blogs.nvidia.com/blog/rtx-ai-garage-local-gemma-diffusion/) ([Blog](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/))
   - [Grok]

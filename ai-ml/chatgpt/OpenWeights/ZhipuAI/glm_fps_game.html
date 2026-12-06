@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neonfps</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0a12; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+#gameCanvas { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+#uiLayer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.menuScreen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(180deg, #0a0a12 0%, #1a1a2e 50%, #0a0a12 100%); pointer-events: auto; }
+.menuScreen.hidden { display: none; }
+.gameTitle { font-size: 72px; font-weight: 900; color: #ff3366; text-shadow: 0 0 20px rgba(255,51,102,0.8), 0 4px 0 #991133; letter-spacing: 8px; margin-bottom: 20px; }
+.gameSubtitle { font-size: 18px; color: #667788; letter-spacing: 4px; margin-bottom: 60px; }
+.controlsBox { background: rgba(20,25,40,0.9); border: 1px solid #334455; border-radius: 8px; padding: 30px 50px; margin-bottom: 40px; }
+.controlsBox h3 { color: #ff3366; font-size: 16px; margin-bottom: 15px; letter-spacing: 2px; }
+.controlRow { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; color: #99aabb; font-size: 14px; }
+.controlRow span:first-child { margin-right: 40px; color: #aabbbb; }
+.controlKey { background: #1a1a2e; border: 1px solid #334455; border-radius: 4px; padding: 4px 10px; font-family: monospace; color: #ff6699; }
+.startBtn { background: linear-gradient(180deg, #ff3366 0%, #cc2255 100%); border: none; border-radius: 8px; padding: 18px 60px; font-size: 20px; font-weight: 700; color: #fff; cursor: pointer; letter-spacing: 2px; box-shadow: 0 4px 20px rgba(255,51,102,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+.startBtn:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(255,51,102,0.6); }
+.hud { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.hud.hidden { display: none; }
+.hpBar { position: absolute; bottom: 20px; left: 20px; width: 200px; }
+.hpLabel { font-size: 12px; color: #ff6699; margin-bottom: 5px; }
+.hpBarOuter { width: 100%; height: 16px; background: rgba(10,10,20,0.8); border: 1px solid #334455; border-radius: 4px; overflow: hidden; }
+.hpBarInner { height: 100%; background: linear-gradient(180deg, #ff6699 0%, #cc2255 100%); transition: width 0.3s; }
+.ammoDisplay { position: absolute; bottom: 20px; right: 20px; text-align: right; }
+.ammoCount { font-size: 48px; font-weight: 900; color: #ffaa33; text-shadow: 0 0 10px rgba(255,170,51,0.5); }
+.ammoMax { font-size: 24px; color: #667788; }
+.waveDisplay { position: absolute; top: 20px; left: 20px; }
+.waveLabel { font-size: 12px; color: #667788; }
+.waveNum { font-size: 32px; font-weight: 700; color: #33ff99; text-shadow: 0 0 10px rgba(51,255,153,0.5); }
+.killsDisplay { position: absolute; top: 20px; right: 120px; text-align: right; }
+.killsLabel { font-size: 12px; color: #667788; }
+.killsNum { font-size: 32px; font-weight: 700; color: #ff6699; }
+.miniMap { position: absolute; top: 20px; right: 20px; width: 120px; height: 120px; background: rgba(10,10,20,0.8); border: 1px solid #334455; border-radius: 4px; overflow: hidden; }
+.crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 24px; height: 24px; pointer-events: none; }
+.crosshair::before, .crosshair::after { content: ''; position: absolute; background: rgba(255,255,255,0.8); }
+.crosshair::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
+.crosshair::after { width: 100%; height: 2px; top: 50%; transform: translateY(-50%); }
+.pauseOverlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,18,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: auto; }
+.pauseOverlay.hidden { display: none; }
+.pauseText { font-size: 48px; font-weight: 900; color: #ff3366; margin-bottom: 20px; }
+.pauseHint { font-size: 16px; color: #667788; }
+.gameOverScreen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,10,18,0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: auto; }
+.gameOverScreen.hidden { display: none; }
+.gameOverTitle { font-size: 64px; font-weight: 900; margin-bottom: 20px; }
+.gameOverTitle.win { color: #33ff99; text-shadow: 0 0 30px rgba(51,255,153,0.6); }
+.gameOverTitle.lose { color: #ff3366; text-shadow: 0 0 30px rgba(255,51,102,0.6); }
+.finalScore { font-size: 24px; color: #ffaa33; margin-bottom: 40px; }
+.restartHint { font-size: 18px; color: #667788; }
+.muzzleFlash { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity 0.05s; }
+.muzzleFlash.active { opacity: 1; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<div id="uiLayer">
+<div id="menuScreen" class="menuScreen">
+<h1 class="gameTitle">NEONFPS</h1>
+<p class="gameSubtitle">TACTICAL SHOOTER</p>
+<div class="controlsBox">
+<h3>CONTROLS</h3>
+<div class="controlRow"><span>Move</span><span class="controlKey">W</span><span class="controlKey">A</span><span class="controlKey">S</span><span class="controlKey">D</span></div>
+<div class="controlRow"><span>Turn</span><span class="controlKey">Mouse</span> or <span class="controlKey">Arrow Keys</span></div>
+<div class="controlRow"><span>Fire</span><span class="controlKey">Left Click</span> or <span class="controlKey">Space</span></div>
+<div class="controlRow"><span>Reload</span><span class="controlKey">R</span></div>
+<div class="controlRow"><span>Pause</span><span class="controlKey">Esc</span></div>
+</div>
+<button class="startBtn" id="startBtn">CLICK TO START</button>
+</div>
+<div id="hud" class="hud hidden">
+<div class="crosshair"></div>
+<div class="hpBar"><div class="hpLabel">HEALTH</div><div class="hpBarOuter"><div class="hpBarInner" id="hpBarInner"></div></div></div>
+<div class="ammoDisplay"><div class="ammoCount" id="ammoCount">12</div><div class="ammoMax">/ 12</div></div>
+<div class="waveDisplay"><div class="waveLabel">WAVE</div><div class="waveNum" id="waveNum">1</div></div>
+<div class="killsDisplay"><div class="killsLabel">KILLS</div><div class="killsNum" id="killsNum">0</div></div>
+<canvas id="miniMap" class="miniMap"></canvas>
+</div>
+<div id="pauseOverlay" class="pauseOverlay hidden">
+<div class="pauseText">PAUSED</div>
+<div class="pauseHint">Press ESC to resume</div>
+</div>
+<div id="gameOverScreen" class="gameOverScreen hidden">
+<div class="gameOverTitle" id="gameOverTitle">GAME OVER</div>
+<div class="finalScore" id="finalScore">Final Kills: 0</div>
+<div class="restartHint">Press ENTER to restart</div>
+</div>
+</div>
+<script>
+(function() {
+'use strict';
+const TILE_SIZE = 64;
+const MAP_SIZE = 20;
+const FOV = Math.PI / 3;
+const HALF_FOV = FOV / 2;
+const MAX_DEPTH = 20;
+const WALL_HEIGHT = 1;
+const PLAYER_HEIGHT = 0.5;
+const MOVE_SPEED = 3;
+const TURN_SPEED = 2;
+const FIRE_RATE = 200;
+const RELOAD_TIME = 1000;
+const MAG_SIZE = 12;
+const ENEMY_SPEED = 1.5;
+const ENEMY_ATTACK_RANGE = 0.8;
+const ENEMY_ATTACK_DMG = 10;
+const ENEMY_ATTACK_CD = 1000;
+const ENEMY_HP = 30;
+const HIT_RANGE = 0.15;
+const TOTAL_WAVES = 3;
+const TEX_SIZE = 64;
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const miniMapCanvas = document.getElementById('miniMap');
+const miniCtx = miniMapCanvas.getContext('2d');
+const hpBarInner = document.getElementById('hpBarInner');
+const ammoCount = document.getElementById('ammoCount');
+const waveNum = document.getElementById('waveNum');
+const killsNum = document.getElementById('killsNum');
+const menuScreen = document.getElementById('menuScreen');
+const hud = document.getElementById('hud');
+const pauseOverlay = document.getElementById('pauseOverlay');
+const gameOverScreen = document.getElementById('gameOverScreen');
+const gameOverTitle = document.getElementById('gameOverTitle');
+const finalScore = document.getElementById('finalScore');
+const startBtn = document.getElementById('startBtn');
+let audioCtx = null;
+const game = {
+_mode: 'menu',
+_wave: 0,
+_hp: 100,
+_ammo: MAG_SIZE,
+_kills: 0,
+_player: { x: 1.5, y: 1.5, angle: 0 },
+_enemies: [],
+_map: [],
+_lastFire: 0,
+_reloading: false,
+_reloadStart: 0,
+_respawning: false,
+_spawnWaveTime: 0,
+_texWalls: [],
+_texFloor: null,
+_initialized: false,
+_input: { forward: false, back: false, left: false, right: false, turn: 0, fire: false },
+_mouseSens: 0.003,
+_pointerLocked: false,
+_aniFrame: 0,
+_weaponBob: 0,
+_weaponKick: 0,
+_muzzleFlash: false,
+_wallTexData: [],
+_genWallTex() {
+const data = new Uint8ClampedArray(TEX_SIZE * TEX_SIZE * 4);
+const col1 = [40, 35, 50];
+const col2 = [60, 55, 75];
+for (let y = 0; y < TEX_SIZE; y++) {
+for (let x = 0; x < TEX_SIZE; x++) {
+const idx = (y * TEX_SIZE + x) * 4;
+const brickH = Math.floor(y / 8);
+const brickW = Math.floor(x / 16);
+const isEdge = y % 8 < 2 || x % 16 < 2;
+const base = (brickH + brickW) % 2 === 0 ? col1 : col2;
+const noise = (Math.random() * 20 - 10);
+data[idx] = Math.max(0, Math.min(255, base[0] + noise));
+data[idx + 1] = Math.max(0, Math.min(255, base[1] + noise));
+data[idx + 2] = Math.max(0, Math.min(255, base[2] + noise));
+data[idx + 3] = 255;
+}
+}
+return data;
+},
+_GenWallTexDir(baseCol, darken) {
+const data = new Uint8ClampedArray(TEX_SIZE * TEX_SIZE * 4);
+for (let y = 0; y < TEX_SIZE; y++) {
+for (let x = 0; x < TEX_SIZE; x++) {
+const idx = (y * TEX_SIZE + x) * 4;
+const noise = (Math.random() * 30 - 15);
+const brickEdge = y % 16 < 2 ? -15 : 0;
+const mortar = x % 32 < 2 ? -20 : 0;
+const shade = noise + brickEdge + mortar + (darken ? -25 : 0);
+data[idx] = Math.max(0, Math.min(255, baseCol[0] + shade));
+data[idx + 1] = Math.max(0, Math.min(255, baseCol[1] + shade));
+data[idx + 2] = Math.max(0, Math.min(255, baseCol[2] + shade));
+data[idx + 3] = 255;
+}
+}
+return data;
+},
+_createTexFromData(data) {
+const imgData = new ImageData(data, TEX_SIZE, TEX_SIZE);
+const texCanvas = document.createElement('canvas');
+texCanvas.width = TEX_SIZE;
+texCanvas.height = TEX_SIZE;
+texCanvas.getContext('2d').putImageData(imgData, 0, 0);
+return texCanvas;
+},
+_initTex() {
+const baseCol = [45, 50, 65];
+this._wallTexData = [
+this._GenWallTexDir(baseCol, false),
+this._GenWallTexDir(baseCol, true),
+];
+this._texWalls = this._wallTexData.map(d => this._createTexFromData(d));
+},
+_generateMap() {
+this._map = [];
+for (let y = 0; y < MAP_SIZE; y++) {
+this._map[y] = [];
+for (let x = 0; x < MAP_SIZE; x++) {
+if (x === 0 || y === 0 || x === MAP_SIZE - 1 || y === MAP_SIZE - 1) {
+this._map[y][x] = 1;
+} else {
+this._map[y][x] = 0;
+}
+}
+}
+const maze = [];
+for (let y = 0; y < MAP_SIZE - 2; y++) {
+maze[y] = [];
+for (let x = 0; x < MAP_SIZE - 2; x++) {
+maze[y][x] = 1;
+}
+}
+function carve(x, y) {
+maze[y][x] = 0;
+const dirs = [[0, -2], [0, 2], [-2, 0], [2, 0]].sort(() => Math.random() - 0.5);
+for (const [dx, dy] of dirs) {
+const nx = x + dx;
+const ny = y + dy;
+if (nx > 0 && nx < MAP_SIZE - 3 && ny > 0 && ny < MAP_SIZE - 3 && maze[ny][nx] === 1) {
+maze[y + dy / 2][x + dx / 2] = 0;
+carve(nx, ny);
+}
+}
+}
+carve(1, 1);
+for (let y = 0; y < MAP_SIZE - 2; y++) {
+for (let x = 0; x < MAP_SIZE - 2; x++) {
+this._map[y + 1][x + 1] = maze[y][x];
+}
+}
+for (let i = 0; i < (MAP_SIZE * MAP_SIZE) / 8; i++) {
+const x = 1 + Math.floor(Math.random() * (MAP_SIZE - 2));
+const y = 1 + Math.floor(Math.random() * (MAP_SIZE - 2));
+if (this._map[y][x] === 1) {
+this._map[y][x] = 0;
+}
+}
+this._map[1][1] = 0;
+this._map[1][2] = 0;
+this._map[2][1] = 0;
+},
+_spawnEnemies(count) {
+const walls = [];
+for (let y = 0; y < MAP_SIZE; y++) {
+for (let x = 0; x < MAP_SIZE; x++) {
+if (this._map[y][x] === 0) {
+const dx = x + 0.5 - this._player.x;
+const dy = y + 0.5 - this._player.y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+if (dist > 4) {
+walls.push({ x: x + 0.5, y: y + 0.5, ox: 0, oy: 0, state: 'idle', hp: ENEMY_HP, lastAttack: 0, hitTime: 0, deathTime: 0, sprite: 0, flash: false, active: false });
+}
+}
+}
+}
+for (let i = 0; i < count && i < walls.length; i++) {
+const idx = Math.floor(Math.random() * walls.length);
+const en = walls.splice(idx, 1)[0];
+en.active = true;
+this._enemies.push(en);
+}
+},
+_initAudio() {
+if (audioCtx) return;
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+},
+_playSound(type) {
+if (!audioCtx) return;
+const now = audioCtx.currentTime;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+if (type === 'shoot') {
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(150, now);
+osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+gain.gain.setValueAtTime(0.3, now);
+gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+osc.start(now);
+osc.stop(now + 0.1);
+} else if (type === 'hit') {
+osc.type = 'square';
+osc.frequency.setValueAtTime(800, now);
+osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+gain.gain.setValueAtTime(0.2, now);
+gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+osc.start(now);
+osc.stop(now + 0.05);
+} else if (type === 'hurt') {
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(100, now);
+osc.frequency.exponentialRampToValueAtTime(50, now + 0.2);
+gain.gain.setValueAtTime(0.25, now);
+gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+osc.start(now);
+osc.stop(now + 0.2);
+} else if (type === 'reload') {
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(300, now);
+osc.frequency.setValueAtTime(400, now + 0.1);
+gain.gain.setValueAtTime(0.15, now);
+gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+osc.start(now);
+osc.stop(now + 0.2);
+} else if (type === 'death') {
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(200, now);
+osc.frequency.exponentialRampToValueAtTime(50, now + 0.3);
+gain.gain.setValueAtTime(0.2, now);
+gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+osc.start(now);
+osc.stop(now + 0.3);
+}
+},
+_isBlocked(x, y) {
+const mx = Math.floor(x);
+const my = Math.floor(y);
+if (mx < 0 || mx >= MAP_SIZE || my < 0 || my >= MAP_SIZE) return true;
+if (this._map[my][mx] !== 0) return true;
+const ox = x - mx;
+const oy = y - my;
+if (ox < 0.15 || ox > 0.85 || oy < 0.15 || oy > 0.85) {
+for (const en of this._enemies) {
+if (!en.active || en.state === 'dead') continue;
+const dx = x - en.x;
+const dy = y - en.y;
+if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) return true;
+}
+}
+return false;
+},
+_castRay(px, py, angle) {
+let dist = 0;
+const step = 0.02;
+let hx = px, hy = py;
+let lastWall = false;
+while (dist < MAX_DEPTH) {
+hx = px + Math.cos(angle) * dist;
+hy = py + Math.sin(angle) * dist;
+const mx = Math.floor(hx);
+const my = Math.floor(hy);
+if (mx < 0 || mx >= MAP_SIZE || my < 0 || my >= MAP_SIZE || this._map[my][mx] !== 0) {
+lastWall = true;
+break;
+}
+for (const en of this._enemies) {
+if (!en.active || en.state === 'dead') continue;
+const dx = hx - en.x;
+const dy = hy - en.y;
+if (Math.sqrt(dx * dx + dy * dy) < HIT_RANGE) {
+return { type: 'enemy', distance: dist, enemy: en };
+}
+}
+dist += step;
+}
+return { type: lastWall ? 'wall' : 'none', distance: dist };
+},
+_drawColumn(sx, sy, h, texX, tex) {
+if (h <= 0) return;
+const texW = tex.width;
+const texH = tex.height;
+const imgData = tex.getContext('2d').getImageData(0, 0, texW, texH).data;
+const texXFrac = Math.floor(texX * texW);
+const lineData = ctx.createImageData(1, h);
+let colR = 0, colG = 0, colB = 0;
+for (let y = 0; y < h; y++) {
+const row = sy + y;
+if (row < 0) continue;
+const ratio = y / h;
+const texYFrac = Math.floor(ratio * texH);
+const texIdx = (texYFrac * texW + texXFrac) * 4;
+colR = imgData[texIdx];
+colG = imgData[texIdx + 1];
+colB = imgData[texIdx + 2];
+const lineIdx = y * 4;
+lineData.data[lineIdx] = colR;
+lineData.data[lineIdx + 1] = colG;
+lineData.data[lineIdx + 2] = colB;
+lineData.data[lineIdx + 3] = 255;
+}
+ctx.putImageData(lineData, sx, sy);
+},
+_render() {
+const w = canvas.width;
+const h = canvas.height;
+ctx.fillStyle = '#0a0a12';
+ctx.fillRect(0, 0, w, h);
+const skyGrad = ctx.createLinearGradient(0, 0, 0, h / 2);
+skyGrad.addColorStop(0, '#1a1a2e');
+skyGrad.addColorStop(1, '#2a2a4e');
+ctx.fillStyle = skyGrad;
+ctx.fillRect(0, 0, w, h / 2);
+const floorGrad = ctx.createLinearGradient(0, h / 2, 0, h);
+floorGrad.addColorStop(0, '#2a2a4e');
+floorGrad.addColorStop(1, '#0a0a12');
+ctx.fillStyle = floorGrad;
+ctx.fillRect(0, h / 2, w, h / 2);
+const rayCount = w;
+const enemiesByDist = [];
+for (const en of this._enemies) {
+if (!en.active) continue;
+const dx = en.x - this._player.x;
+const dy = en.y - this._player.y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+const ang = Math.atan2(dy, dx);
+let relAng = ang - this._player.angle;
+while (relAng > Math.PI) relAng -= Math.PI * 2;
+while (relAng < -Math.PI) relAng += Math.PI * 2;
+if (Math.abs(relAng) < HALF_FOV + 0.5) {
+enemiesByDist.push({ enemy: en, distance: dist, angle: relAng });
+}
+}
+enemiesByDist.sort((a, b) => b.distance - a.distance);
+const wallCols = new Array(rayCount);
+for (let i = 0; i < rayCount; i++) {
+const rayAng = this._player.angle - HALF_FOV + (i / rayCount) * FOV;
+let dist = 0;
+const step = 0.02;
+let hitX = 0, hitY = 0;
+let side = 0;
+let hitWall = false;
+while (dist < MAX_DEPTH) {
+const cx = this._player.x + Math.cos(rayAng) * dist;
+const cy = this._player.y + Math.sin(rayAng) * dist;
+const mx = Math.floor(cx);
+const my = Math.floor(cy);
+if (mx < 0 || mx >= MAP_SIZE || my < 0 || my >= MAP_SIZE) {
+hitWall = true;
+hitX = cx;
+hitY = cy;
+break;
+}
+if (this._map[my][mx] !== 0) {
+hitWall = true;
+const dx = cx - mx;
+const dy = cy - my;
+if (dx < 0.05 || dx > 0.95) {
+side = 1;
+} else {
+side = 0;
+}
+hitX = cx;
+hitY = cy;
+break;
+}
+dist += step;
+}
+wallCols[i] = { distance: dist, wallX: hitX, wallY: hitY, side: side, hitWall: hitWall };
+}
+for (const enData of enemiesByDist) {
+const en = enData.enemy;
+const dist = enData.distance;
+const screenX = (0.5 - (enData.angle / FOV)) * w;
+const spriteHeight = Math.min(h * 0.8, h / dist);
+const spriteWidth = spriteHeight * 0.6;
+const spriteY = (h - spriteHeight) / 2;
+const spriteX = screenX - spriteWidth / 2;
+const flashMult = en.flash ? 1.5 : 1;
+let baseCol;
+if (en.state === 'dead') {
+baseCol = [80, 40, 40];
+} else if (en.state === 'attack') {
+baseCol = [255, 100, 100];
+} else {
+en.sprite = Math.sin(Date.now() / 150) * 0.5 + 0.5;
+baseCol = [200 + en.sprite * 50, 60, 80];
+}
+const col = [
+Math.min(255, baseCol[0] * flashMult * (1 - dist / MAX_DEPTH)),
+Math.min(255, baseCol[1] * flashMult * (1 - dist / MAX_DEPTH)),
+Math.min(255, baseCol[2] * flashMult * (1 - dist / MAX_DEPTH)),
+];
+if (en.state === 'dead') {
+const deadY = spriteY + spriteHeight * 0.7;
+const headR = spriteWidth * 0.25;
+const bodyW = spriteWidth * 0.4;
+const bodyH = spriteHeight * 0.3;
+ctx.fillStyle = `rgb(${Math.floor(col[0])},${Math.floor(col[1])},${Math.floor(col[2])})`;
+ctx.beginPath();
+ctx.ellipse(spriteX + spriteWidth / 2, deadY, bodyW, bodyH, 0, 0, Math.PI * 2);
+ctx.fill();
+ctx.beginPath();
+ctx.arc(spriteX + spriteWidth / 2 - spriteWidth * 0.15, deadY - bodyH, headR, 0, Math.PI * 2);
+ctx.fill();
+} else {
+const headR = spriteWidth * 0.25;
+ctx.fillStyle = `rgb(${Math.floor(col[0])},${Math.floor(col[1])},${Math.floor(col[2])})`;
+ctx.beginPath();
+ctx.arc(spriteX + spriteWidth / 2, spriteY + headR + 5, headR, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillRect(spriteX + spriteWidth / 2 - spriteWidth * 0.15, spriteY + headR * 2 + 10, spriteWidth * 0.3, spriteHeight * 0.4);
+if (en.state === 'attack') {
+ctx.fillStyle = '#ff6666';
+ctx.fillRect(spriteX + spriteWidth * 0.1, spriteY + headR + 5, spriteWidth * 0.8, 4);
+}
+}
+}
+for (let i = 0; i < rayCount; i++) {
+const colData = wallCols[i];
+if (!colData.hitWall) continue;
+let dist = colData.distance;
+if (dist < 0.05) dist = 0.05;
+const fog = Math.max(0, 1 - dist / MAX_DEPTH);
+const wallHeight = (h / dist) * WALL_HEIGHT;
+const wallTop = (h - wallHeight) / 2;
+if (wallTop >= h || wallHeight <= 0) continue;
+const texIdx = colData.side;
+const tex = this._texWalls[texIdx];
+const wallX = colData.wallX;
+const wallY = colData.wallY;
+let texU;
+if (colData.side === 0) {
+texU = wallX - Math.floor(wallX);
+} else {
+texU = wallY - Math.floor(wallY);
+}
+const texX = Math.floor(texU * TEX_SIZE);
+const texH = wallHeight;
+const imgData = tex.getContext('2d').getImageData(texX, 0, 1, TEX_SIZE).data;
+const columnData = ctx.createImageData(1, Math.floor(wallHeight));
+for (let ty = 0; ty < wallHeight; ty++) {
+const texY = Math.floor((ty / wallHeight) * TEX_SIZE);
+const srcIdx = texY * 4;
+const dstIdx = ty * 4;
+const shadeMult = fog;
+columnData.data[dstIdx] = Math.floor(imgData[srcIdx] * shadeMult);
+columnData.data[dstIdx + 1] = Math.floor(imgData[srcIdx + 1] * shadeMult);
+columnData.data[dstIdx + 2] = Math.floor(imgData[srcIdx + 2] * shadeMult);
+columnData.data[dstIdx + 3] = 255;
+}
+ctx.putImageData(columnData, i, Math.floor(wallTop));
+}
+this._drawWeapon(w, h);
+},
+_drawWeapon(w, h) {
+const bobX = Math.sin(this._weaponBob) * 5;
+const bobY = Math.abs(Math.cos(this._weaponBob)) * 8;
+const kickY = this._weaponKick * 30;
+const gunX = w / 2 - 40 + bobX;
+const gunY = h - 150 + bobY - kickY;
+const gradient = ctx.createLinearGradient(gunX, gunY, gunX + 80, gunY);
+gradient.addColorStop(0, '#2a2a3a');
+gradient.addColorStop(0.5, '#3a3a4a');
+gradient.addColorStop(1, '#1a1a2a');
+ctx.fillStyle = gradient;
+ctx.fillRect(gunX + 30, gunY, 20, 80);
+ctx.fillRect(gunX, gunY + 60, 80, 20);
+ctx.fillStyle = '#1a1a2a';
+ctx.fillRect(gunX + 10, gunY + 85, 25, 10);
+ctx.fillRect(gunX + 45, gunY + 85, 25, 10);
+ctx.fillStyle = '#111118';
+ctx.fillRect(gunX + 33, gunY - 5, 14, 10);
+if (this._muzzleFlash) {
+ctx.fillStyle = '#ffaa33';
+ctx.beginPath();
+ctx.arc(gunX + 40, gunY - 15, 15, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = 'rgba(255, 200, 100, 0.5)';
+ctx.beginPath();
+ctx.arc(gunX + 40, gunY - 15, 25, 0, Math.PI * 2);
+ctx.fill();
+}
+},
+_drawMiniMap() {
+const w = miniMapCanvas.width;
+const h = miniMapCanvas.height;
+miniCtx.fillStyle = '#0a0a12';
+miniCtx.fillRect(0, 0, w, h);
+const scale = Math.min(w, h) / MAP_SIZE;
+for (let y = 0; y < MAP_SIZE; y++) {
+for (let x = 0; x < MAP_SIZE; x++) {
+if (this._map[y][x] !== 0) {
+miniCtx.fillStyle = '#334455';
+miniCtx.fillRect(x * scale, y * scale, scale - 1, scale - 1);
+}
+}
+}
+for (const en of this._enemies) {
+if (!en.active) continue;
+miniCtx.fillStyle = en.state === 'dead' ? '#664444' : '#ff3366';
+miniCtx.beginPath();
+miniCtx.arc(en.x * scale, en.y * scale, 3, 0, Math.PI * 2);
+miniCtx.fill();
+}
+const px = this._player.x * scale;
+const py = this._player.y * scale;
+miniCtx.fillStyle = '#33ff99';
+miniCtx.beginPath();
+miniCtx.arc(px, py, 4, 0, Math.PI * 2);
+miniCtx.fill();
+miniCtx.strokeStyle = '#33ff99';
+miniCtx.lineWidth = 2;
+miniCtx.beginPath();
+miniCtx.moveTo(px, py);
+miniCtx.lineTo(px + Math.cos(this._player.angle) * 10, py + Math.sin(this._player.angle) * 10);
+miniCtx.stroke();
+},
+_updateHUD() {
+hpBarInner.style.width = `${this._hp}%`;
+ammoCount.textContent = this._ammo;
+waveNum.textContent = this._wave > 0 ? this._wave : '-';
+killsNum.textContent = this._kills;
+},
+_setMode(newMode) {
+this._mode = newMode;
+if (newMode === 'menu') {
+menuScreen.classList.remove('hidden');
+hud.classList.add('hidden');
+pauseOverlay.classList.add('hidden');
+gameOverScreen.classList.add('hidden');
+} else if (newMode === 'playing') {
+menuScreen.classList.add('hidden');
+hud.classList.remove('hidden');
+pauseOverlay.classList.add('hidden');
+gameOverScreen.classList.add('hidden');
+} else if (newMode === 'paused') {
+pauseOverlay.classList.remove('hidden');
+} else if (newMode === 'gameover') {
+hud.classList.add('hidden');
+gameOverScreen.classList.remove('hidden');
+gameOverTitle.textContent = this._wave > TOTAL_WAVES ? 'VICTORY' : 'GAME OVER';
+gameOverTitle.className = 'gameOverTitle ' + (this._wave > TOTAL_WAVES ? 'win' : 'lose');
+finalScore.textContent = `Final Kills: ${this._kills}`;
+}
+},
+_update(dt) {
+if (this._mode !== 'playing') return;
+if (this._input.forward) {
+const nx = this._player.x + Math.cos(this._player.angle) * MOVE_SPEED * dt;
+const ny = this._player.y + Math.sin(this._player.angle) * MOVE_SPEED * dt;
+if (!this._isBlocked(nx, this._player.y)) this._player.x = nx;
+if (!this._isBlocked(this._player.x, ny)) this._player.y = ny;
+}
+if (this._input.back) {
+const nx = this._player.x - Math.cos(this._player.angle) * MOVE_SPEED * dt;
+const ny = this._player.y - Math.sin(this._player.angle) * MOVE_SPEED * dt;
+if (!this._isBlocked(nx, this._player.y)) this._player.x = nx;
+if (!this._isBlocked(this._player.x, ny)) this._player.y = ny;
+}
+if (this._input.left) {
+const nx = this._player.x + Math.cos(this._player.angle - Math.PI / 2) * MOVE_SPEED * dt;
+const ny = this._player.y + Math.sin(this._player.angle - Math.PI / 2) * MOVE_SPEED * dt;
+if (!this._isBlocked(nx, this._player.y)) this._player.x = nx;
+if (!this._isBlocked(this._player.x, ny)) this._player.y = ny;
+}
+if (this._input.right) {
+const nx = this._player.x + Math.cos(this._player.angle + Math.PI / 2) * MOVE_SPEED * dt;
+const ny = this._player.y + Math.sin(this._player.angle + Math.PI / 2) * MOVE_SPEED * dt;
+if (!this._isBlocked(nx, this._player.y)) this._player.x = nx;
+if (!this._isBlocked(this._player.x, ny)) this._player.y = ny;
+}
+this._player.angle += this._input.turn * TURN_SPEED * dt;
+const moving = this._input.forward || this._input.back || this._input.left || this._input.right;
+if (moving) {
+this._weaponBob += 8 * dt;
+}
+this._weaponKick *= 0.85;
+if (this._muzzleFlash) {
+setTimeout(() => { this._muzzleFlash = false; }, 50);
+}
+const now = Date.now();
+if (this._reloading) {
+if (now - this._reloadStart >= RELOAD_TIME) {
+this._ammo = MAG_SIZE;
+this._reloading = false;
+}
+} else if (this._input.fire && this._ammo > 0 && now - this._lastFire >= FIRE_RATE) {
+this._fire();
+}
+if (this._wave === 0 && this._enemies.filter(e => e.active).length === 0) {
+this._wave++;
+this._spawnWaveTime = now;
+}
+if (this._wave > 0 && this._wave <= TOTAL_WAVES) {
+if (this._enemies.filter(e => e.active).length === 0 && (this._spawnWaveTime === 0 || now - this._spawnWaveTime > 1500)) {
+const waveEnemies = this._wave == 1 ? 4 : Math.min(15, this._wave * 3 + 4);
+this._spawnEnemies(waveEnemies);
+this._wave++;
+this._spawnWaveTime = now;
+}
+}
+for (const en of this._enemies) {
+if (!en.active || en.state === 'dead') continue;
+if (en.state === 'dead' && now - en.deathTime > 3000) {
+en.active = false;
+}
+if (en.flash && now - en.hitTime > 100) {
+en.flash = false;
+}
+const dx = this._player.x - en.x;
+const dy = this._player.y - en.y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+const ang = Math.atan2(dy, dx);
+let moveX = 0, moveY = 0;
+if (dist > ENEMY_ATTACK_RANGE) {
+en.state = 'move';
+const moveSpd = ENEMY_SPEED * dt;
+let mx = Math.cos(ang) * moveSpd;
+let my = Math.sin(ang) * moveSpd;
+if (!this._isBlocked(en.x + mx, en.y)) {
+en.x += mx;
+} else if (!this._isBlocked(en.x, en.y + my)) {
+en.y += my;
+} else {
+const altAng1 = ang + Math.PI / 3;
+const altAng2 = ang - Math.PI / 3;
+const altMx1 = Math.cos(altAng1) * moveSpd;
+const altMy1 = Math.sin(altAng1) * moveSpd;
+const altMx2 = Math.cos(altAng2) * moveSpd;
+const altMy2 = Math.sin(altAng2) * moveSpd;
+if (!this._isBlocked(en.x + altMx1, en.y + altMy1)) {
+en.x += altMx1;
+en.y += altMy1;
+} else if (!this._isBlocked(en.x + altMx2, en.y + altMy2)) {
+en.x += altMx2;
+en.y += altMy2;
+}
+}
+} else {
+en.state = 'attack';
+if (now - en.lastAttack >= ENEMY_ATTACK_CD) {
+this._hp -= ENEMY_ATTACK_DMG;
+this._playSound('hurt');
+en.lastAttack = now;
+if (this._hp <= 0) {
+this._hp = 0;
+this._setMode('gameover');
+}
+}
+}
+}
+},
+_fire() {
+this._ammo--;
+this._lastFire = Date.now();
+this._weaponKick = 1;
+this._muzzleFlash = true;
+this._playSound('shoot');
+const rayHit = this._castRay(this._player.x, this._player.y, this._player.angle);
+if (rayHit.type === 'enemy') {
+rayHit.enemy.hp -= 35;
+rayHit.enemy.hitTime = Date.now();
+rayHit.enemy.flash = true;
+this._playSound('hit');
+if (rayHit.enemy.hp <= 0) {
+rayHit.enemy.state = 'dead';
+rayHit.enemy.deathTime = Date.now();
+this._kills++;
+this._playSound('death');
+}
+}
+const px = this._player.x;
+const py = this._player.y;
+const mx = Math.floor(px);
+const my = Math.floor(py);
+if (my >= 0 && my < MAP_SIZE && mx >= 0 && mx < MAP_SIZE) {
+if (this._map[my][mx] === 0) {
+}
+}
+const fireDist = this.rayHit().distance;
+},
+_resize() {
+const container = document.body;
+const aspect = 16 / 9;
+let w = container.clientWidth;
+let h = container.clientHeight;
+if (w / h > aspect) {
+w = h * aspect;
+} else {
+h = w / aspect;
+}
+canvas.width = Math.min(1280, Math.floor(w));
+canvas.height = Math.min(720, Math.floor(h));
+miniMapCanvas.width = 120;
+miniMapCanvas.height = 120;
+},
+_reset() {
+this._wave = 0;
+this._hp = 100;
+this._ammo = MAG_SIZE;
+this._kills = 0;
+this._player = { x: 1.5, y: 1.5, angle: 0 };
+this._enemies = [];
+this._reloading = false;
+this._lastFire = 0;
+this._spawnWaveTime = 0;
+this._generateMap();
+this._setMode('playing');
+},
+_handleClick() {
+if (this._mode === 'menu') {
+this._initAudio();
+this.start();
+}
+},
+loop(now) {
+const dt = Math.min(0.05, (now - this._aniFrame) / 1000);
+this._aniFrame = now;
+if (this._mode === 'playing') {
+this._update(dt);
+this._render();
+this._drawMiniMap();
+this._updateHUD();
+}
+requestAnimationFrame((t) => this.loop(t));
+},
+state() {
+return {
+mode: this._mode,
+wave: this._wave,
+hp: this._hp,
+ammo: this._ammo,
+kills: this._kills,
+enemiesAlive: this._enemies.filter(e => e.active && e.state !== 'dead').length,
+player: { x: this._player.x, y: this._player.y, angle: this._player.angle }
+};
+},
+start() {
+if (!this._initialized) {
+this._generateMap();
+this._initTex();
+this._initialized = true;
+}
+this._reset();
+canvas.requestPointerLock = canvas.requestPointerLock || canvas.mozRequestPointerLock;
+canvas.requestPointerLock();
+},
+step(dt) {
+const prevMode = this._mode;
+this._update(dt);
+return dt;
+},
+setInput(inp) {
+if (inp.forward !== undefined) this._input.forward = inp.forward;
+if (inp.back !== undefined) this._input.back = inp.back;
+if (inp.left !== undefined) this._input.left = inp.left;
+if (inp.right !== undefined) this._input.right = inp.right;
+if (inp.turn !== undefined) this._input.turn = inp.turn;
+if (inp.fire !== undefined) {
+if (inp.fire && !this._input.fire) {
+if (this._mode === 'playing' && !this._reloading && this._ammo > 0) {
+this._fire();
+}
+}
+this._input.fire = inp.fire;
+}
+},
+teleport(x, y, angle) {
+this._player.x = x;
+this._player.y = y;
+this._player.angle = angle;
+},
+spawnEnemyAt(x, y) {
+const mx = Math.floor(x);
+const my = Math.floor(y);
+if (mx >= 0 && mx < MAP_SIZE && my >= 0 && my < MAP_SIZE && this._map[my][mx] === 0) {
+this._enemies.push({
+x: x, y: y,
+active: true,
+state: 'idle',
+hp: ENEMY_HP,
+lastAttack: 0,
+hitTime: 0,
+deathTime: 0,
+sprite: 0,
+flash: false
+});
+}
+},
+rayHit() {
+const result = this._castRay(this._player.x, this._player.y, this._player.angle);
+return { type: result.type, distance: result.distance, enemy: result.enemy };
+}
+};
+document.addEventListener('keydown', (e) => {
+if (game._mode === 'menu') return;
+if (game._mode === 'gameover' && e.code === 'Enter') {
+game.start();
+return;
+}
+if (e.code === 'Escape') {
+if (game._mode === 'playing') {
+game._setMode('paused');
+} else if (game._mode === 'paused') {
+game._setMode('playing');
+}
+return;
+}
+if (game._mode === 'paused') return;
+if (e.code === 'KeyW') game._input.forward = true;
+if (e.code === 'KeyS') game._input.back = true;
+if (e.code === 'KeyA') game._input.left = true;
+if (e.code === 'KeyD') game._input.right = true;
+if (e.code === 'ArrowLeft') game._input.turn = -1;
+if (e.code === 'ArrowRight') game._input.turn = 1;
+if (e.code === 'Space') game._input.fire = true;
+if (e.code === 'KeyR' && !game._reloading && game._ammo < MAG_SIZE) {
+game._reloading = true;
+game._reloadStart = Date.now();
+game._playSound('reload');
+}
+});
+document.addEventListener('keyup', (e) => {
+if (e.code === 'KeyW') game._input.forward = false;
+if (e.code === 'KeyS') game._input.back = false;
+if (e.code === 'KeyA') game._input.left = false;
+if (e.code === 'KeyD') game._input.right = false;
+if (e.code === 'ArrowLeft' && game._input.turn < 0) game._input.turn = 0;
+if (e.code === 'ArrowRight' && game._input.turn > 0) game._input.turn = 0;
+if (e.code === 'Space') game._input.fire = false;
+});
+document.addEventListener('mousemove', (e) => {
+if (game._mode !== 'playing' || !game._pointerLocked) return;
+game._player.angle += e.movementX * game._mouseSens;
+});
+document.addEventListener('mousedown', (e) => {
+if (e.button === 0) {
+if (!game._pointerLocked && game._mode === 'playing') {
+canvas.requestPointerLock();
+}
+game._input.fire = true;
+}
+});
+document.addEventListener('mouseup', (e) => {
+if (e.button === 0) game._input.fire = false;
+});
+document.addEventListener('pointerlockchange', () => {
+game._pointerLocked = document.pointerLockElement === canvas;
+});
+startBtn.addEventListener('click', () => game._handleClick());
+window.addEventListener('resize', () => game._resize());
+game._resize();
+window.game = game;
+game._setMode('menu');
+requestAnimationFrame((t) => {
+game._aniFrame = t;
+game.loop(t);
+});
+})();
+</script>
+</body>
+</html>

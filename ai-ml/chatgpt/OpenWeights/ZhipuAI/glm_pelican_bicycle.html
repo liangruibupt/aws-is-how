@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鹈鹕骑自行车 - 10秒动画</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a1a2e}
+#container{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#canvas{background:linear-gradient(180deg,#87CEEB 0%,#B0E0E6 40%,#90EE90 85%,#228B22 100%)}
+#info{position:fixed;bottom:20px;left:20px;color:#fff;font-family:monospace;font-size:12px;background:rgba(0,0,0,0.6);padding:10px;border-radius:5px}
+#controls{position:fixed;top:20px;right:20px;color:#fff;font-family:monospace;font-size:11px;background:rgba(0,0,0,0.7);padding:12px;border-radius:8px}
+button{background:#4a9eff;border:none;color:#fff;padding:5px 12px;margin:2px;border-radius:4px;cursor:pointer;font-size:11px}
+button:hover{background:#3a8eef}
+</style>
+</head>
+<body>
+<div id="container"><canvas id="canvas"></canvas></div>
+<div id="info">场景: <span id="sceneInfo">侧面</span> | 时间: <span id="timeInfo">0.00</span>s</div>
+<div id="controls">
+  <button onclick="window.explainer.play()">▶ 播放</button>
+  <button onclick="window.explainer.pause()">⏸ 暂停</button>
+  <button onclick="window.explainer.seek(0)">⏮ 重置</button>
+</div>
+<script>
+(function(){
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const W=1280,H=720;
+const DURATION=10;
+
+// 动画常数
+const GEAR_RADIUS=26,CARRIER_LEN=13;
+const WHEEL_RADIUS=42,GROUND_Y=600;
+const BIKE_LEN=140,BIKE_H=55;
+
+// 预定义场景区间
+const scenes=[
+ {id:'side',title:'侧面骑行',start:0,end:4},
+ {id:'front',title:'前视角S形',start:4,end:10}
+];
+
+// 纯函数状态计算
+function state(t){
+ t=Math.max(0,Math.min(DURATION,t))%DURATION;
+ const EPS=0.08,crad=EPS*GEAR_RADIUS/CARRIER_LEN;
+ const cpsi=Math.cos(crad),spsi=Math.sin(crad);
+ 
+ // 曲柄累计转角
+ const crankRpm=85,crankDeg=crankRpm/60*t*360;
+ const theta=crankDeg*Math.PI/180;
+ const cth=Math.cos(theta),sth=Math.sin(theta);
+ 
+ // 镜头切换
+ const pan=0.4*W;
+ let camX=0,camY=0,isSide=true;
+ if(t<1){
+  camX=pan*(t/1);
+  isSide=true;
+ }else if(t<4){
+  camX=pan;
+  isSide=true;
+ }else if(t<4.25){
+  const p=(t-4)/0.25;
+  camX=pan*(1-p);
+  camY=p*80;
+  isSide=true;
+ }else if(t<5.0){
+  const p=(t-4.25)/0.75;
+  camY=80+p*180;
+  isSide=false;
+ }else{
+  camY=260;
+  isSide=false;
+ }
+ 
+ // S形路径
+ const gndX=!isSide?(19+(t-4.15)*52)*(t>=4.15?1:0):pan;
+ const frnCo=640+(t-4)*8;
+ 
+ // S弯参数
+ const sStart=4.5,sFreq=0.42;
+ const sDelta=(t>=sStart?18*(t-sStart)*sFreq:0);
+ const sp=Tmap=>Math.sin(Tmap*sFreq*Math.PI*2*63+sDelta);
+ 
+ // 车把转向
+ let hbar=0,fwhlSteer=0;
+ if(t>sStart){
+  hbar=28*sp(t);
+  fwhlSteer=hbar*0.6;
+ }
+ 
+ // 身体晃动
+ const bodySway=!isSide?3.5*Math.sin(t*6):0;
+ 
+ // 车轮转动
+ const fwhlDeg=crankDeg*(GEAR_RADIUS/WHEEL_RADIUS)*2;
+ const rwhlDeg=fwhlDeg;
+ 
+ // 踏板位置
+ const plx=GEAR_RADIUS*cth,ply=GEAR_RADIUS*sth;
+ const prx=GEAR_RADIUS*(-cth),pry=GEAR_RADIUS*(-sth);
+ 
+ // 离合校验
+ const dlx=plx-CARRIER_LEN*(plx>=0?cpsi:-cpsi);
+ const dly=ply+CARRIER_LEN*(plx>=0?spsi:-spsi);
+ const drx=prx-CARRIER_LEN*(prx>=0?cpsi:-cpsi);
+ const dry=pry+CARRIER_LEN*(prx>=0?spsi:-spsi);
+ 
+ return{
+  t,scene:isSide?'side':'front',
+  camX,camY,crankDeg,fwhlDeg,rwhlDeg,
+  hbar,fwhlSteer,bodySway,
+  pedalL:{x:plx,y:ply},pedalR:{x:prx,y:pry},
+  footL:{x:dlx,y:dly},footR:{x:drx,y:dry},
+  gndX,frnCo
+ };
+}
+
+// 绘图函数
+function draw(t){
+ ctx.clearRect(0,0,W,H);
+ const s=state(t);
+ 
+ // 背景
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,'#6BB3D9');sky.addColorStop(0.5,'#A8D8EA');
+ sky.addColorStop(0.6,'#E8F5E9');sky.addColorStop(1,'#228B22');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ 
+ // 地面
+ ctx.fillStyle='#4CAF50';
+ ctx.fillRect(0,GROUND_Y+18,W,138);
+ ctx.fillStyle='#81C784';
+ for(let i=-1;i<25;i++)ctx.fillRect(i*65,GROUND_Y+18,55,4);
+ 
+ // 云
+ ctx.fillStyle='rgba(255,255,255,0.85)';
+ drawCloud(100-s.camX*0.02,72);drawCloud(380-s.camX*0.025,55);
+ drawCloud(620-s.camX*0.02,92);drawCloud(900-s.camX*0.03,68);
+ drawCloud(1100-s.camX*0.025,80);
+ 
+ if(s.scene!=='front'){
+  // 侧面视图
+  const bx=320+s.camX,by=GROUND_Y;
+  ctx.save();ctx.translate(bx,by);
+  drawBike(s.scene,s,ctx);
+  ctx.translate(70,-12);
+  drawPelicanS(s,ctx);
+  ctx.restore();
+ }else{
+  // 前视角
+  const fx=s.frnCo,fs=1+s.camY/H*0.35;
+  ctx.save();ctx.translate(fx,50+s.camY);ctx.scale(fs,fs);
+  drawBikeFront(s,ctx);
+  drawPelicanF(s,ctx);
+  ctx.restore();
+ }
+ 
+ // UI
+ document.getElementById('sceneInfo').textContent=s.scene==='side'?'侧面骑行':'前视角S形';
+ document.getElementById('timeInfo').textContent=t.toFixed(2);
+}
+
+function drawCloud(x,y){
+ ctx.beginPath();ctx.ellipse(x,y,38,24,0,0,6.28);ctx.fill();
+ ctx.beginPath();ctx.ellipse(x-38,y+10,28,20,0,0,6.28);ctx.fill();
+ ctx.beginPath();ctx.ellipse(x+38,y+10,30,22,0,0,6.28);ctx.fill();
+}
+
+function drawBike(view,s,ctx){
+ const rgb=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+ 
+ // 后轮
+ ctx.save();ctx.translate(-68,3);ctx.rotate(s.rwhlDeg*Math.PI/180);
+ drawWheel(WHEEL_RADIUS,rgb([50,50,50],1),ctx);ctx.restore();
+ 
+ // 前轮
+ ctx.save();ctx.translate(68,3);ctx.rotate(s.fwhlDeg*Math.PI/180);
+ drawWheel(WHEEL_RADIUS,rgb([50,50,50],1),ctx);ctx.restore();
+ 
+ // 车架
+ ctx.strokeStyle='#C62828';ctx.lineWidth=6;ctx.lineCap='round';
+ ctx.beginPath();
+ ctx.moveTo(-68,3);ctx.lineTo(-26,-26);ctx.lineTo(18,-26);
+ ctx.lineTo(32,3);ctx.moveTo(-26,-26);ctx.lineTo(-38,3);
+ ctx.lineTo(32,3);ctx.lineTo(68,3);ctx.moveTo(18,-26);ctx.lineTo(68,-32);
+ ctx.stroke();
+ 
+ // 车把
+ ctx.strokeStyle='#455A64';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(68,-32);ctx.lineTo(68,-54);
+ ctx.moveTo(50,-54);ctx.lineTo(86,-54);ctx.stroke();
+ 
+ // 座椅
+ ctx.fillStyle='#37474F';
+ ctx.beginPath();ctx.ellipse(-22,-36,20,6,0,0,6.28);ctx.fill();
+ 
+ // 曲柄-踏板系统
+ ctx.save();
+ ctx.strokeStyle='#FFD600';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(s.pedalL.x,s.pedalL.y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(s.pedalR.x,s.pedalR.y);ctx.stroke();
+ 
+ // 踏板
+ ctx.fillStyle='#555';ctx.strokeStyle='#333';ctx.lineWidth=1;
+ [-1,1].forEach(sd=>{
+   const pd=sd===-1?s.pedalL:s.pedalR;
+   ctx.save();ctx.translate(pd.x,pd.y);ctx.rotate(-sd+s.hbar*0.008);
+   ctx.fillRect(-7,-2.5,14,5);ctx.strokeRect(-7,-2.5,14,5);ctx.restore();
+ });
+ 
+ // 链轮
+ ctx.strokeStyle='#FFD600';ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(0,0,GEAR_RADIUS,0,6.28);ctx.stroke();
+ ctx.restore();
+}
+
+function drawWheel(r,clr,ctx){
+ ctx.strokeStyle=clr;ctx.lineWidth=4;
+ ctx.beginPath();ctx.arc(0,0,r,0,6.28);ctx.stroke();
+ // 内圈
+ ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r-8,0,6.28);ctx.stroke();
+ // 辐条
+ ctx.lineWidth=1.5;ctx.strokeStyle='rgba(100,100,100,0.6)';
+ for(let i=0;i<14;i++){const a=i*Math.PI/7;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r*0.88,Math.sin(a)*r*0.88);ctx.stroke();}
+ // 轮毂
+ ctx.fillStyle='#555';ctx.beginPath();ctx.arc(0,0,7,0,6.28);ctx.fill();
+}
+
+function drawPelicanS(s,ctx){
+ const th=s.crankDeg*Math.PI/180,sw=Math.sin(th*0.5)*2.5;
+ 
+ ctx.save();ctx.rotate(sw*0.015);
+ 
+ // 尾羽
+ ctx.fillStyle='#F5F5F5';ctx.translate(-42,14);
+ for(let i=0;i<5;i++){
+   ctx.beginPath();
+   const bw=12-i*2,bh=45-i*6,bx=-i*8;
+   ctx.ellipse(bx,bh/2,bw/2,bh/2,-0.4-i*0.08,0,6.28);
+   ctx.fill();
+ }
+ ctx.restore();ctx.save();ctx.rotate(sw*0.015);
+ 
+ // 身体
+ ctx.fillStyle='#FAFAFA';
+ ctx.beginPath();ctx.ellipse(0,-6,38,22,0,0,6.28);ctx.fill();
+ 
+ // 翅膀
+ ctx.fillStyle='#E0E0E0';
+ const wof=Math.sin(th*2.5)*4;
+ ctx.beginPath();ctx.ellipse(6,-18,18,8,-0.4+wof*0.01,0,6.28);ctx.fill();
+ 
+ // 腿(侧面)
+ ctx.strokeStyle='#FF8C00';ctx.lineWidth=3;ctx.lineCap='round';
+ const ay=14;
+ // 左腿
+ ctx.beginPath();
+ ctx.moveTo(-10,0);ctx.lineTo(s.footL.x+40,ay+s.footL.y-14);ctx.stroke();
+ // 右腿
+ ctx.beginPath();
+ ctx.moveTo(12,0);ctx.lineTo(s.footR.x+40,ay+s.footR.y-14);ctx.stroke();
+ 
+ // 颈部
+ ctx.fillStyle='#FAFAFA';
+ ctx.beginPath();
+ ctx.moveTo(28,-18);ctx.bezierCurveTo(52,-50,58,-80,48,-118);ctx.stroke();
+ ctx.bezierCurveTo(44,-95,22,-82,26,-52);ctx.closePath();
+ ctx.fill();ctx.stroke();
+ 
+ // 头
+ ctx.beginPath();
+ ctx.ellipse(44,-124,15,12,-0.25,0,6.28);ctx.fill();
+ ctx.stroke();
+ 
+ // 嘴
+ ctx.fillStyle='#FF7043';
+ // 上嘴
+ ctx.beginPath();
+ ctx.moveTo(56,-126);
+ ctx.lineTo(116,-122);ctx.lineTo(58,-116);ctx.closePath();ctx.fill();
+ // 下嘴
+ ctx.beginPath();
+ ctx.moveTo(54,-118);
+ ctx.lineTo(108,-115);ctx.lineTo(54,-111);ctx.closePath();ctx.fill();
+ // 嘴尖
+ ctx.fillStyle='#E64A19';
+ ctx.beginPath();ctx.moveTo(108,-118);ctx.lineTo(116,-119);ctx.lineTo(108,-115);ctx.fill();
+ 
+ // 袋子
+ ctx.fillStyle='#FFAB91';
+ ctx.beginPath();
+ ctx.moveTo(54,-118);ctx.quadraticCurveTo(72,-102,54,-94);
+ ctx.lineTo(50,-100);ctx.quadraticCurveTo(60,-98,56,-105);
+ ctx.closePath();ctx.fill();
+ 
+ // 眼
+ ctx.fillStyle='#212121';
+ ctx.beginPath();ctx.arc(53,-128,3.5,0,6.28);ctx.fill();
+ ctx.fillStyle='#FFF';ctx.beginPath();ctx.arc(51.5,-129,1.2,0,6.28);ctx.fill();
+ 
+ ctx.restore();
+}
+
+function drawBikeFront(s,ctx){
+ const rgb=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+ const fs=1.55;
+ 
+ // 前轮
+ ctx.save();
+ ctx.rotate(s.fwhlSteer*Math.PI/180);
+ ctx.fillStyle='rgba(40,40,40,0.9)';
+ ctx.beginPath();ctx.ellipse(0,72*fs,WHEEL_RADIUS*1.5,WHEEL_RADIUS*3,0,0,6.28);ctx.fill();
+ ctx.strokeStyle='rgba(60,60,60,1)';ctx.lineWidth=7;
+ ctx.beginPath();ctx.ellipse(0,72*fs,WHEEL_RADIUS*1.5,WHEEL_RADIUS*3,0,0,6.28);ctx.stroke();
+ ctx.restore();
+ 
+ // 车架前方
+ ctx.strokeStyle='#C62828';ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(0,-92);ctx.stroke();
+ 
+ // 车把
+ ctx.save();ctx.translate(0,-92);ctx.rotate(s.hbar*Math.PI/180);
+ ctx.strokeStyle='#455A64';ctx.lineWidth=6;
+ ctx.beginPath();ctx.moveTo(-52,0);ctx.lineTo(52,0);ctx.stroke();
+ ctx.fillStyle='#455A64';
+ ctx.beginPath();ctx.arc(-52,0,5,0,6.28);ctx.fill();
+ ctx.beginPath();ctx.arc(52,0,5,0,6.28);ctx.fill();
+ ctx.restore();
+ 
+ // 座椅
+ ctx.fillStyle='#263238';
+ ctx.beginPath();ctx.ellipse(0,-16,26,7,0,0,6.28);ctx.fill();
+}
+
+function drawPelicanF(s,ctx){
+ const th=s.crankDeg*Math.PI/180,sw=s.bodySway;
+ 
+ ctx.save();ctx.rotate(sw*Math.PI/180);
+ 
+ // 身体
+ ctx.fillStyle='#F5F5F5';
+ ctx.beginPath();ctx.ellipse(0,-62,42,28,0,0,6.28);ctx.fill();
+ 
+ // 翅膀
+ ctx.fillStyle='#BDBDBD';
+ const wof=s.crankDeg/57.3;
+ ctx.beginPath();
+ const wv=6*Math.sin(wof*4);
+ ctx.ellipse(-42,3,12,38,(v=vof=>0.4+wv*0.008)(),0,6.28);ctx.fill();
+ ctx.beginPath();
+ ctx.ellipse(42,3,12,38,-0.4-wv*0.008,0,6.28);ctx.fill();
+ 
+ // 腿(前视角)
+ ctx.strokeStyle='#FF8C00';ctx.lineWidth=4;ctx.lineCap='round';
+ // 髋关节到膝到踏板
+ const ly1=1.8,ly2=36,ay=88;
+ const pdl=s.pedalL,pdr=s.pedalR;
+ const lx=10+pdl.x,rx=-10+pdr.x;
+ ctx.beginPath();ctx.moveTo(-14,1);ctx.lineTo(lx,ly2);ctx.lineTo(lx,ay+pdl.y);
+ ctx.moveTo(14,1);ctx.lineTo(rx,ly2);ctx.lineTo(rx,ay+pdr.y);
+ ctx.stroke();
+ 
+ // 颈
+ ctx.fillStyle='#F5F5F5';
+ ctx.beginPath();ctx.moveTo(-14,-68);ctx.lineTo(-14,-126);ctx.lineTo(14,-126);ctx.lineTo(14,-68);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.ellipse(0,-64,16,4,0,0,6.28);ctx.fill();
+ 
+ // 头
+ ctx.beginPath();ctx.ellipse(0,-138,18,15,0,0,6.28);ctx.fill();
+ 
+ // 嘴(前视角 - 大鸟嘴)
+ ctx.fillStyle='#FF7043';
+ // 上嘴
+ ctx.beginPath();
+ ctx.moveTo(12,-144);ctx.lineTo(50,-155);ctx.lineTo(50,-145);ctx.lineTo(12,-136);
+ ctx.closePath();ctx.fill();
+ // 下嘴
+ ctx.beginPath();
+ ctx.moveTo(12,-132);ctx.lineTo(50,-140);ctx.lineTo(50,-134);ctx.lineTo(12,-128);
+ ctx.closePath();ctx.fill();
+ 
+ // 袋子
+ ctx.fillStyle='#FFAB91';
+ ctx.beginPath();
+ ctx.moveTo(-14,-132);ctx.quadraticCurveTo(0,-118,-14,-108);
+ ctx.lineTo(0,-106);ctx.quadraticCurveTo(18,-116,0,-124);
+ ctx.closePath();ctx.fill();
+ 
+ // 眼睛
+ ctx.fillStyle='#1A1A1A';
+ ctx.beginPath();ctx.ellipse(-6,-142,4.5,5.5,0,0,6.28);ctx.fill();
+ ctx.beginPath();ctx.ellipse(6,-142,4.5,5.5,0,0,6.28);ctx.fill();
+ ctx.fillStyle='#FFF';
+ ctx.beginPath();ctx.ellipse(-7,-144,1.8,2.2,0,0,6.28);ctx.fill();
+ ctx.beginPath();ctx.ellipse(5,-144,1.8,2.2,0,0,6.28);ctx.fill();
+ 
+ ctx.restore();
+}
+
+// 主循环
+let playing=true,startT=performance.now()/1000;
+function loop(){
+ if(!playing)return;
+ const t=(performance.now()/1000-startT)%DURATION;
+ draw(t);
+ requestAnimationFrame(loop);
+}
+
+// API
+window.explainer={
+ DURATION,scenes,
+ seek(t){startT=performance.now()/1000-t;draw(t%DURATION);},
+ play(){if(!playing){playing=true;startT=performance.now()/1000-window.explainer.time;loop();}},
+ pause(){playing=false;},
+ get time(){return(performance.now()/1000-startT)%DURATION}
+};
+window.pelican={sample:state};
+
+canvas.width=W;canvas.height=H;
+canvas.style.width='100%';canvas.style.height='auto';
+const container=document.getElementById('container');
+function fit(){canvas.style.maxWidth=container.clientWidth+'px';canvas.style.maxHeight=container.clientHeight+'px';}
+window.addEventListener('resize',fit);fit();
+
+draw(0);
+loop();
+})();
+</script>
+</body>
+</html>
