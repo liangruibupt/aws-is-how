@@ -61,7 +61,7 @@
     - [Agent Harness Provider](#agent-harness-provider)
     - [OpenClaw](#openclaw)
     - [Digital Human Agent](#digital-human-agent)
-  - [GPU](#gpu)
+  - [GPU and Acceleration Chips](#gpu-and-acceleration-chips)
     - [GPU 上线部署](#gpu-上线部署)
     - [G 系列 GPU](#g-系列-gpu)
     - [P 系列 GPU](#p-系列-gpu)
@@ -69,6 +69,7 @@
       - [推理加速 Inference Accleration](#推理加速-inference-accleration)
     - [GPU 网络](#gpu-网络)
     - [GPU 虚拟化](#gpu-虚拟化)
+    - [Trainium](#trainium)
   - [Cost](#cost)
     - [Cost analysis and pricing](#cost-analysis-and-pricing)
     - [Network cost](#network-cost)
@@ -102,7 +103,9 @@
     - [AIOT](#aiot)
   - [Security](#security)
     - [Security For AI and AI For Security](#security-for-ai-and-ai-for-security)
-    - [Encryption - KMS](#encryption---kms)
+    - [Encryption](#encryption)
+      - [KMS](#kms)
+      - [Cryptography](#cryptography)
     - [Credential - Secret Manager](#credential---secret-manager)
     - [Certificate - Certificate Manager](#certificate---certificate-manager)
     - [Asset Management and Compliance](#asset-management-and-compliance)
@@ -409,14 +412,17 @@
     - [和 Nova Forge 是否有结合，或者两者如何进行定位? 这里提的是指轻量的微调，不是那种有数据混合的, 数据混合的还是采用 Nova Forge]
 #### Deepseek
   - [Deepseek on AWS deployment](https://aws.amazon.com/cn/blogs/aws/deepseek-r1-models-now-available-on-aws/)
-    - [deploy-deepseek-r1-distilled-llama-models-with-amazon-bedrock-custom-model-import](https://aws.amazon.com/blogs/machine-learning/deploy-deepseek-r1-distilled-llama-models-with-amazon-bedrock-custom-model-import/)
-    - [轻松部署DeepSeek-R1 671B动态量化模型](https://github.com/aws-samples/llm_deploy_gcr/blob/main/sagemaker/DeepSeek-R1-671b_dynamic-quants/deploy_and_test.ipynb)
-    - [Graviton4 Run Deepseek](https://community.aws/content/2rhRJI6cxBa1Ib5f3TjsfPadpXs/deploying-deepseek-r1-distill-llama-70b-for-batch-inference-on-aws-graviton4)
-    - [Build agentic AI solutions with DeepSeek-R1, CrewAI, and Amazon SageMaker AI](https://aws.amazon.com/cn/blogs/machine-learning/build-agentic-ai-solutions-with-deepseek-r1-crewai-and-amazon-sagemaker-ai/)
-    - [使用亚马逊云科技自研芯片 Inferentia2 部署 DeepSeek R1 Distillation 模型（一）](https://aws.amazon.com/cn/blogs/china/deploying-the-deepseek-r1-distillation-model-using-amazon-inferentia2/)
-    - [使用亚马逊云科技自研芯片 Inferentia2 部署 DeepSeek R1 Distillation 模型（二）](https://aws.amazon.com/cn/blogs/china/deploying-the-deepseek-r1-distillation-model-using-amazon-inferentia2-part-two/)
-    - [本地 671B DeepSeek-Coder-V3/R1: 仅使用 14GB 显存和 382GB 内存运行其 Q4_K_M 版本](https://github.com/kvcache-ai/ktransformers/blob/main/doc/zh/DeepseekR1_V3_tutorial_zh.md)
-    - [Hosting DeepSeek-R1 on Amazon EKS](https://github.com/aws-samples/deepseek-using-vllm-on-eks)
+    - [DeepSeek R1]
+      - [deploy-deepseek-r1-distilled-llama-models-with-amazon-bedrock-custom-model-import](https://aws.amazon.com/blogs/machine-learning/deploy-deepseek-r1-distilled-llama-models-with-amazon-bedrock-custom-model-import/)
+      - [轻松部署DeepSeek-R1 671B动态量化模型](https://github.com/aws-samples/llm_deploy_gcr/blob/main/sagemaker/DeepSeek-R1-671b_dynamic-quants/deploy_and_test.ipynb)
+      - [Graviton4 Run Deepseek](https://community.aws/content/2rhRJI6cxBa1Ib5f3TjsfPadpXs/deploying-deepseek-r1-distill-llama-70b-for-batch-inference-on-aws-graviton4)
+      - [Build agentic AI solutions with DeepSeek-R1, CrewAI, and Amazon SageMaker AI](https://aws.amazon.com/cn/blogs/machine-learning/build-agentic-ai-solutions-with-deepseek-r1-crewai-and-amazon-sagemaker-ai/)
+      - [使用亚马逊云科技自研芯片 Inferentia2 部署 DeepSeek R1 Distillation 模型（一）](https://aws.amazon.com/cn/blogs/china/deploying-the-deepseek-r1-distillation-model-using-amazon-inferentia2/)
+      - [使用亚马逊云科技自研芯片 Inferentia2 部署 DeepSeek R1 Distillation 模型（二）](https://aws.amazon.com/cn/blogs/china/deploying-the-deepseek-r1-distillation-model-using-amazon-inferentia2-part-two/)
+      - [本地 671B DeepSeek-Coder-V3/R1: 仅使用 14GB 显存和 382GB 内存运行其 Q4_K_M 版本](https://github.com/kvcache-ai/ktransformers/blob/main/doc/zh/DeepseekR1_V3_tutorial_zh.md)
+      - [Hosting DeepSeek-R1 on Amazon EKS](https://github.com/aws-samples/deepseek-using-vllm-on-eks)
+    - [DeepSeek V4.1 Flash]
+      - [self-hosting-deepseek-v41-flash on EKS H200 with vLLM](https://builder.aws.com/content/3M9tijVjTbId4Gphwf9goaIqTBn/self-hosting-deepseek-v41-flash-and-gpt-oss-120b-on-amazon-eks-with-vllm-a-practical-guide)
 #### China Other LLMs
   - [Baichuan on Sagemaker](ai-ml/chatgpt/OpenWeights/baichuan/baichuan-7b-cn.ipynb)
   - [ChatGLM on SageMaker](ai-ml/chatgpt/OpenWeights/chatglm/sagemaker-inference-chatglm.ipynb)
@@ -872,7 +878,7 @@
     - [qoderwake](https://qoder.cn/qoderwake)
   - [Ontoplogy on AI Coding]
     - [GitNexus: The Zero-Server Code Intelligence Engine - GitNexus is a client-side knowledge graph creator that runs entirely in your browser.](https://github.com/abhigyanpatwari/GitNexus)
-    - [CodeKB is code intelligence for your repositories — search, trace, and reason about any codebase](https://w.amazon.com/bin/viewrev/CodeKB/WebHome?rev=123.1)
+    - [CodeKB is code intelligence for your brown field repositories — search, trace, and reason about any codebase](https://w.amazon.com/bin/viewrev/CodeKB/WebHome?rev=123.1)
   - [Refactor existed code]
     - [Understand Anything](https://github.com/Egonex-AI/Understand-Anything)
     - [AI-Ready-Repo Engine — Making Any Codebase Agent-Ready AND Human-Signable](https://github.com/xg-gh-25/SwarmAI/blob/main/docs/AI-Ready-Repo-Engine-Design.md)
@@ -964,9 +970,9 @@
     - [introducing-openai-frontier](https://openai.com/index/introducing-openai-frontier/)
   - [Multica]
     - [Introduce Maltica](https://github.com/multica-ai/multica/blob/main/README.zh.md)
-    - [Running the full development lifecycle on the Multica collaboration platform](https://catalog.us-east-1.prod.workshops.aws/workshops/fbe8bbf3-cb44-4da1-b8a1-6f8fbd82a584/en-US)
+    - [Running the full development lifecycle AIDLC 2.0 on the Multica collaboration platform](https://catalog.us-east-1.prod.workshops.aws/workshops/fbe8bbf3-cb44-4da1-b8a1-6f8fbd82a584/en-US)
 
-## GPU
+## GPU and Acceleration Chips
 ### GPU 上线部署
   - [GPU Onboarding 知识中枢](https://tiny.amazon.com/18klxjenl/GPUKnowledgeHub)
   - [GPU on EKS](https://github.com/aws-samples/sample-eks-enterprise-quickstart)
@@ -999,6 +1005,8 @@
   - [Project-HAMi - Heterogeneous AI Computing Virtualization Middleware](https://github.com/Project-HAMi/HAMi)
     - [Virtualizing Any GPU on AWS with HAMi: Free Memory Isolation](https://dynamia.ai/blog/aws)
 
+### Trainium
+  - [Trainium3SR](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)
   
 ## Cost
 本地笔记按类型整理在 [cost](cost/README.md)：cost-analysis / pricing。
@@ -1422,6 +1430,7 @@
 
 ### Security For AI and AI For Security
   - [AI 时代的网络安全新范式：从边界防御走向持续验证、最小授权与智能体治理](security/ai_security/02_AI_Cybersecurity.pdf) - 金融科技高管研讨会 AI 安全 Session 回顾：AI 让攻防速度不对称，安全工作从定期扫描转向持续验证、最小授权和智能体治理
+  - [Cyber recovery on AWS: A reference approach for recovering from ransomware and destructive events](https://aws.amazon.com/blogs/architecture/cyber-resilience-on-aws-a-reference-approach-for-recovery-from-ransomware-and-destructive-events/)
   - [AWS Continuum - Security Agent Workshop](https://workshop-eval.gcr.aws.dev/events/aiforsecurity-workshop-20260918)
     - [Security Agent Workshop 总结](security/secure-development/security-agent/AWS-Security-Agent-实验总结.md)
   - [Break It to Secure It: A Hands-on Agent Governance Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/bf8d9c7e-b59e-4093-bacd-0a473f5ef137/en-US)
@@ -1433,12 +1442,16 @@
     - [cyberstrike](https://cyberstrike.io/zh/)
   - [Security Radar](https://github.com/aws-samples/sample-security-radar)
     - The trigger for AWS Security Agent and AWS Continuum: a security headline from the outside world → the exact line in your code → a validated patch delivered as a pull / merge request — and, until that patch ships, a virtual patch at the edge with AWS WAF and Route 53 Resolver DNS Firewall.
-### Encryption - KMS
-- [Share-CMK-across-multiple-AWS-accounts](security/data-protection/kms/Share-CMK-across-multiple-AWS-accounts.md)
-- [Using-SM-Key-Algorithm-in-China](security/data-protection/kms/Using-SM-Key-Algorithm-in-China.md)
-- [Demystifying KMS keys operations, bring your own key (BYOK), custom key store, and ciphertext portability](https://aws.amazon.com/blogs/security/demystifying-kms-keys-operations-bring-your-own-key-byok-custom-key-store-and-ciphertext-portability/)
-- [bring your own key to AWS KMS](https://aws.amazon.com/blogs/security/how-to-byok-bring-your-own-key-to-aws-kms-for-less-than-15-00-a-year-using-aws-cloudhsm/)
-- [Multi-Region keys in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
+### Encryption
+#### KMS
+  - [Share-CMK-across-multiple-AWS-accounts](security/data-protection/kms/Share-CMK-across-multiple-AWS-accounts.md)
+  - [Using-SM-Key-Algorithm-in-China](security/data-protection/kms/Using-SM-Key-Algorithm-in-China.md)
+  - [Demystifying KMS keys operations, bring your own key (BYOK), custom key store, and ciphertext portability](https://aws.amazon.com/blogs/security/demystifying-kms-keys-operations-bring-your-own-key-byok-custom-key-store-and-ciphertext-portability/)
+  - [bring your own key to AWS KMS](https://aws.amazon.com/blogs/security/how-to-byok-bring-your-own-key-to-aws-kms-for-less-than-15-00-a-year-using-aws-cloudhsm/)
+  - [Multi-Region keys in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html)
+#### Cryptography
+  - [post-quantum cryptography - PQC]
+    - [AWS post-quantum cryptography migration plan](https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/)
 
 ### Credential - Secret Manager
 - [Secret Manager quick start demo](security/data-protection/secret-mgr/README.md)
@@ -1900,9 +1913,11 @@ S3 本地笔记按类型整理在 [storage/S3](storage/S3/README.md)：data-tran
   
 - [RDS common questions](database/rds/RDS_common_questions.md)
 
-- [Use Proxysql for RDS for MySQL or Aurora databases connection pool and Read/Write Split](database/rds/proxysql/serverless-proxysql.md)
+- [AWS helps agents do more with your data](https://aws.amazon.com/cn/blogs/aws/aws-helps-agents-do-more-with-your-data/)
   
-- [Proxy for PostgreSQL](database/rds/proxysql/proxy-for-postgeSQL.md)
+- [DB Proxy]
+  - [Use Proxysql for RDS for MySQL or Aurora databases connection pool and Read/Write Split](database/rds/proxysql/serverless-proxysql.md)
+  - [Proxy for PostgreSQL](database/rds/proxysql/proxy-for-postgeSQL.md)
 
 - [AWS Bookstore Demo App - Purpose-built databases enable you to create scalable, high-performing, and functional backend infrastructures to power your applications](https://github.com/aws-samples/aws-bookstore-demo-app)
 
@@ -2374,8 +2389,6 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
   - [Zonal Autoshift 在上述资源支持的基础上，还必须配置 Practice Run（演练）]
   - [Using zonal shift with Amazon EC2 Auto Scaling](https://aws.amazon.com/blogs/compute/using-zonal-shift-with-amazon-ec2-auto-scaling/)
 - [基于 Amazon Q Developer CLI 进行智能混沌工程实验](https://aws.amazon.com/cn/blogs/china/conducting-intelligent-chaos-engineering-experiments-with-the-amazon-q-developer-cli/)
-
-- [Cyber recovery on AWS: A reference approach for recovering from ransomware and destructive events](https://aws.amazon.com/blogs/architecture/cyber-resilience-on-aws-a-reference-approach-for-recovery-from-ransomware-and-destructive-events/)
   
 ## Game
 ### GameLift
