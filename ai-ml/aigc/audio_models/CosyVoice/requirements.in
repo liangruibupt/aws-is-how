@@ -28,3 +28,5 @@ setuptools>=84.1.0
 # Transitive (librosa, cachecontrol); floor for GHSA msgpack strict_map_key memory leak.
 msgpack>=1.2.3
 wheel>=0.46
+# Transitive (torch, huggingface-hub, diffusers, cachecontrol); floor for GHSA filelock ReadWriteLock dir removal and SoftFileLock double-holder.
+filelock>=4.3.0
