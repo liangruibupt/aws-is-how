@@ -923,6 +923,7 @@
       - 高并发且上下文独立：多个任务需要并行处理，且每个任务只需要一个用完即弃的全新上下文窗口。
       - 工具过载或指令冲突：单个 Agent 难以在海量工具中做出正确选择，或者系统提示词中的指令开始相互打架。
     - [pstack - skill for ship high quality code and fearless parallelism](https://github.com/cursor/plugins/tree/main/pstack)
+    - [mattpocock SKILL - real engineering - not vibe coding](https://github.com/mattpocock/skills)
   - [Codex and Cursor]
     - [在智能体优先的世界中利用 Codex](https://openai.com/zh-Hans-CN/index/harness-engineering/)
   - [Remote agent runner]
@@ -2537,6 +2538,7 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
   - [Amazon’s new AI-powered shopping feature ‘Help Me Decide’ makes it easy to quickly pick the right product](https://www.aboutamazon.com/news/retail/amazon-things-to-buy-help-me-decide-gen-ai)
   - [Introducing Amazon Lens Live: Instant scanning, real-time product matches, and insights from Amazon's AI Shopping Assistant](https://www.aboutamazon.com/news/retail/search-image-amazon-lens-live-shopping-rufus)
   - [Introducing seven new features of the Agentic Shopping Assistant on AWS](https://aws.amazon.com/blogs/industries/introducing-seven-new-features-of-the-agentic-shopping-assistant-on-aws/)
+  - [EBD - intelligent recommendation practice](https://aws.amazon.com/cn/blogs/china/recommendation-eyebuydirect-ai-intelligent-practice/)
 - [Visa Intelligent Commerce on AWS: Enabling agentic commerce with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/introducing-visa-intelligent-commerce-on-aws-enabling-agentic-commerce-with-amazon-bedrock-agentcore/)
 
 ### GEO 生成式引擎优化
