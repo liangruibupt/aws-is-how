@@ -875,7 +875,9 @@
     - [Domain Knowledge (Brain) Driven Autonomous Flow](ai-ml/aicoding/AIDLC-AgentDLC/2026-11-05-brain-driven-autonomous-flow.html)（[合并版](ai-ml/aicoding/AIDLC-AgentDLC/2026-11-05-autonomous-flow-combined.html)）
     - [ai-for-software-engineering-on-aws](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws)
     - [AI DevFlow × AIDLC：AI 写代码之后，企业交付怎么真正变快](ai-ml/aicoding/AIDLC-AgentDLC/devflow_sharing_20261109.pptx) - 从 AI-DLC V1/V2 讲起，用 DORA 定位交付耗时，再看一次真实 MR 上的 AI 评审（commit → review → CI → release → deploy）
-    - [qoderwake](https://qoder.cn/qoderwake)
+    - [嵌入式 AI-DLC 参考框架](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws/tree/main/samples/embedded-development)
+      - [embedded-sdlc-using-zephyr-and-kiro-cli](https://github.com/aws-samples/sample-sdlc-using-kiro-and-zephyr-on-edh)
+      - [AI-DLC 在嵌入式开发中的实践：普维云以 AI 驱动软硬协同研发](https://aws.amazon.com/cn/blogs/china/ai-dlc-embedding-development/)
   - [Ontoplogy on AI Coding]
     - [GitNexus: The Zero-Server Code Intelligence Engine - GitNexus is a client-side knowledge graph creator that runs entirely in your browser.](https://github.com/abhigyanpatwari/GitNexus)
     - [CodeKB is code intelligence for your brown field repositories — search, trace, and reason about any codebase](https://w.amazon.com/bin/viewrev/CodeKB/WebHome?rev=123.1)
@@ -972,7 +974,7 @@
   - [Multica]
     - [Introduce Maltica](https://github.com/multica-ai/multica/blob/main/README.zh.md)
     - [Running the full development lifecycle AIDLC 2.0 on the Multica collaboration platform](https://catalog.us-east-1.prod.workshops.aws/workshops/fbe8bbf3-cb44-4da1-b8a1-6f8fbd82a584/en-US)
-
+  - [qoderwake](https://qoder.cn/qoderwake)
 ## GPU and Acceleration Chips
 ### GPU 上线部署
   - [GPU Onboarding 知识中枢](https://tiny.amazon.com/18klxjenl/GPUKnowledgeHub)
