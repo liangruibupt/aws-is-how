@@ -591,6 +591,7 @@
     - [CV Labeling: VOTT](https://github.com/microsoft/VoTT/releases)
 
 ### Knowledge Base
+  - [AWS Context 与 Knowledge Base 的差异和集成](ai-ml/context/AWS-Context-and-KnowledgeBase.md) - 两者的定位与选型（"跑鞋挤脚能不能退"该走哪条路）、退货 Agent 参考架构、退货场景本体（实体 / 关系 / 本体关系图 / Turtle / SHACL 规则 / 一次问答的图遍历），以及可运行的 Demo：本体推理脚本、Strands Agent 版、接入 Bedrock KB（metadata filter 精确取条款原文）、AgentCore Runtime 部署
 #### RAG - retrieval-augmented generation
   - [Smart Search 基于智能搜索的大语言模型增强方案](https://catalog.us-east-1.prod.workshops.aws/workshops/486e5ddd-b414-4e7f-9bfd-3884a89353e3/zh-CN)
   - [Smart Search V2 基于智能搜索的大语言模型增强方案2](https://catalog.us-east-1.prod.workshops.aws/workshops/3973557a-0853-41f6-9678-00ae171ba1f6/zh-CN/03cdkinstall/30preinstall)
