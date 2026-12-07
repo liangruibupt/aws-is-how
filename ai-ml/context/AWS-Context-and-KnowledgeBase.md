@@ -52,16 +52,16 @@
 ## 四、退货 Agent 参考架构
 这张参考架构图对应退货问答场景，主线是 AWS Context 统一入口，下面挂接 KB 和业务数据：
 
-**一次调用拿到"结论 + 政策原文 + 订单事实"：Agent 只对接 AWS Context**
+**Agent 只对接 AWS Context，一次调用拿到"结论 + 政策原文 + 订单事实"**
 
-![退货 Agent 参考架构：渠道、Agent 层、上下文层（AWS Context）、数据源（Bedrock Managed KB、订单 / 物流、商品 & 会员主数据、OMS）](media/return-agent-reference-architecture.svg)
+![退货 Agent 参考架构：渠道（用户 / 客服、身份）、Agent 层（退货 Agent、AgentCore Gateway、Guardrails · Memory）、上下文层（AWS Context）、数据源（Bedrock Managed KB、订单 / 物流数据、商品 & 会员主数据、OMS / 退款系统）](media/return-agent-reference-architecture.svg)
 
-紫色＝问答实时路径；灰色＝数据同步 / 治理路径。
+紫色＝问答实时路径；灰色＝数据同步 / 治理 / 执行路径。
 
-- **① 提问 → 判断**：Agent 带上用户身份，通过 MCP 调 AWS Context；Context 结合本体规则与订单事实，判断"挤脚＝尺码不符·非质量"，校验时限、商品状态和会员权益。
-- **② 依据可追溯**：政策原文经 KB 回读，并在查询时再次校验 ACL；答复里附政策条款引用。
+- **① 提问 → 判断**：Agent 带上用户身份，通过 MCP 调 AWS Context。Context 结合本体规则和订单事实，判断"挤脚＝尺码不符·非质量"，再校验时限、商品状态和会员权益。
+- **② 依据可追溯**：KB 每次同步时把内容推给 Context；查询时 Context 回读 KB 原文，并再次校验 ACL。答复里附上政策条款引用。
 - **③ 执行**：用户确认后，Agent 通过 Gateway 调用 OMS 创建退货单。高风险动作建议加人工审批。
-- **简化版**：只做政策 FAQ 时，去掉 Context，Agent 经 Gateway 的 KB connector 直接走 RAG 即可。
+- **简化版**：只做政策 FAQ 时，可以去掉 Context，Agent 通过 Gateway 的 KB connector 直接走 RAG。
 
 图里的产品状态和约束：
 - KB 和 AWS Context 必须**在同一个 Region**。
@@ -107,17 +107,17 @@ ReturnRequest ──evaluatedBy──▶ ReturnPolicy
 
 ### 5.3 退货本体关系图
 
-**"挤脚能退吗"在图上走 5 跳：原因 → 订单 → 品类 → 政策 → 条款原文**
+**"挤脚能退吗"沿紫色路径走到条款原文：原因 → 订单行 → 品类 → 政策 → 条款**
 
-![退货本体关系图：Customer、MemberTier、Order、OrderLine、Product、Category、Shipment、ReturnRequest、ReturnPolicy、PolicyClause 之间的关系，紫色为一次问答的遍历路径](media/return-ontology-graph.svg)
+![退货本体关系图：Customer、MemberTier、Order、Shipment、OrderLine、Product、Category（跑鞋 / 鞋类）、ReturnRequest、ReturnReason、ReturnPolicy、PolicyClause 之间的关系，紫色为一次问答的遍历路径](media/return-ontology-graph.svg)
 
-实体 11 类。图例：紫色实线＝问答遍历路径；灰色实线＝其他关系；虚线框＝来自 KB 文档抽取的实体。
+11 类实体。图例：紫色实线＝问答遍历路径；灰色实线＝其他关系；紫色虚线框＝来自 KB 文档抽取的实体。
 
-1. **归一原因**："挤脚" 经同义词匹配到 ReturnReason=SizeMismatch（isQualityIssue=false）。
-2. **定位订单行**：用户身份 → Customer → placed → Order#88123 → hasLine → Line#1。
+1. **归一原因**：ReturnRequest 里的"挤脚"沿 hasReason 匹配到 SizeMismatch（isQualityIssue=false）。
+2. **定位订单行**：先按用户身份校验 Customer → placed → Order#88123 → hasLine → Line#1，ReturnRequest 再通过 forLine 指向这一行。
 3. **找政策**：ofProduct → 跑鞋 → subCategoryOf* → 鞋类 → governedBy → 非质量政策（30 天）。
-4. **叠加权益与时限**：Gold 会员 +15 天 → 12/1 签收，截止 1/15；今天 12/7，在时限内。
-5. **回溯条款**：hasClause → §3.2 → docUri 回读 KB 原文并校验 ACL → 结论：可退（需未穿着外出）。
+4. **叠加权益与时限**：Gold 会员 +15 天；Order 通过 fulfilledBy 查到 12/1 签收，截止 1/15，今天 12/7，在时限内。
+5. **回溯条款**：hasClause → §3.2 → docUri 回读 KB 原文并校验 ACL；ReturnRequest 通过 evaluatedBy 记录这次判断用的是哪条政策。结论：可退（需未穿着外出）。
 
 ### 5.4 Turtle 样例
 
@@ -363,7 +363,7 @@ python return_agent_strands_kb.py
 
 | 文件 | 作用 |
 |---|---|
-| `app.py`（未包含在本目录） | Runtime 入口。每个 session 复用同一个 Agent，所以支持多轮对话 |
+| [app.py](src/app.py) | Runtime 入口。每个 session 复用同一个 Agent，所以支持多轮对话 |
 | return_agent_strands_kb.py / return_ontology_demo.py | 上一版的 Agent 和规则引擎，直接复制过来，没有改 |
 | requirements.txt | 依赖：bedrock-agentcore、strands-agents、boto3、mcp |
 | kb_model_policy.json | 执行角色需要追加的权限：InvokeModel 和 KB Retrieve |

@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510">
 <style>
 text{font-family:"Amazon Ember","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif}
 .n{fill:#fff;stroke:#d1d5db;stroke-width:1}
 .np{fill:#e8e6ff;stroke:#4200db;stroke-width:1.6}
-.nk{fill:#fff;stroke:#656871;stroke-width:1;stroke-dasharray:4 3}
+.kb{stroke-dasharray:5 3}
 .t{font-size:13px;font-weight:600;fill:#131920}
 .s{font-size:10.5px;fill:#5e5e5e}
-.src{font-size:10px;fill:#656871}
-.e{stroke:#656871;stroke-width:1.2;fill:none;marker-end:url(#g)}
+.e{stroke:#656871;stroke-width:1.3;fill:none;marker-end:url(#g)}
 .ep{stroke:#4200db;stroke-width:2.2;fill:none;marker-end:url(#p)}
 .l{font-size:10.5px;fill:#5e5e5e}
 .lp{font-size:10.5px;fill:#4200db;font-weight:600}
-.step{font-size:10px;font-weight:700;fill:#fff}
 </style>
 <rect width="100%" height="100%" fill="#faf9fc"/>
 <defs>
@@ -20,45 +18,37 @@ text{font-family:"Amazon Ember","PingFang SC","Hiragino Sans GB","Microsoft YaHe
 <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4200db"></path></marker>
 </defs>
 
-<!-- edges (grey) -->
-<path class="e" d="M130,95 V178"></path><text class="l" x="136" y="140">hasTier</text>
-<path class="e" d="M450,250 V318"></path><text class="l" x="456" y="290">fulfilledBy</text>
-<path class="e" d="M300,420 C380,420 400,300 488,268"></path><text class="l" x="330" y="398">forLine</text>
+<!-- edges first (under nodes) -->
+<path class="ep" d="M200,65 H298"></path><text class="lp" x="226" y="57">placed</text>
+<path class="e" d="M120,90 V168"></path><text class="l" x="126" y="134">hasTier</text>
+<path class="ep" d="M460,65 H558"></path><text class="lp" x="486" y="57">hasLine</text>
+<path class="e" d="M380,90 V168"></path><text class="l" x="386" y="134">fulfilledBy</text>
+<path class="ep" d="M640,90 V168"></path><text class="lp" x="646" y="134">ofProduct</text>
+<path class="ep" d="M720,195 H798"></path><text class="lp" x="728" y="187">inCategory</text>
+<path class="ep" d="M880,220 V298"></path><text class="lp" x="886" y="264">subCategoryOf*</text>
+<path class="ep" d="M800,325 H722"></path><text class="lp" x="732" y="317">governedBy</text>
+<path class="ep" d="M640,350 V428"></path><text class="lp" x="646" y="394">hasClause</text>
+<path class="ep" d="M300,325 H202"></path><text class="lp" x="216" y="317">hasReason</text>
+<path class="ep" d="M430,300 L578,92"></path><text class="lp" x="508" y="244">forLine</text>
+<path class="e" d="M460,335 H558"></path><text class="l" x="472" y="352">evaluatedBy</text>
 
-<!-- edges (purple path) -->
-<path class="ep" d="M200,70 H378"></path><text class="lp" x="262" y="62">placed</text>
-<path class="ep" d="M300,445 V470 H120 V122"></path><text class="lp" x="40" y="300">hasReason</text>
-<path class="ep" d="M520,70 H608"></path><text class="lp" x="540" y="62">hasLine</text>
-<path class="ep" d="M680,95 V178"></path><text class="lp" x="686" y="140">ofProduct</text>
-<path class="ep" d="M750,205 H808"></path><text class="lp" x="755" y="197">inCategory</text>
-<path class="ep" d="M870,230 V318"></path><text class="lp" x="876" y="270">subCategoryOf*</text>
-<path class="ep" d="M800,345 H708"></path><text class="lp" x="726" y="337">governedBy</text>
-<path class="ep" d="M630,370 V418"></path><text class="lp" x="636" y="400">hasClause</text>
-<path class="e" d="M560,345 H332 V395"></path><text class="l" x="400" y="337">evaluatedBy</text>
+<!-- row 1 -->
+<rect class="np" x="40" y="40" width="160" height="50" rx="8"></rect><text class="t" x="54" y="62">Customer</text><text class="s" x="54" y="79">alice · email 用于 ACL</text>
+<rect class="np" x="300" y="40" width="160" height="50" rx="8"></rect><text class="t" x="314" y="62">Order</text><text class="s" x="314" y="79">#88123 · 11/29 下单</text>
+<rect class="np" x="560" y="40" width="160" height="50" rx="8"></rect><text class="t" x="574" y="62">OrderLine</text><text class="s" x="574" y="79">Line#1 · 非促销</text>
 
-<!-- nodes -->
-<rect class="n" x="60" y="45" width="140" height="50" rx="8"></rect><text class="t" x="74" y="67">Customer</text><text class="s" x="74" y="84">customerId · email</text>
-<rect class="n" x="60" y="180" width="140" height="50" rx="8"></rect><text class="t" x="74" y="202">MemberTier</text><text class="s" x="74" y="219">Gold：+15 天</text>
+<!-- row 2 -->
+<rect class="n" x="40" y="170" width="160" height="50" rx="8"></rect><text class="t" x="54" y="192">MemberTier</text><text class="s" x="54" y="209">Gold：+15 天</text>
+<rect class="n" x="300" y="170" width="160" height="50" rx="8"></rect><text class="t" x="314" y="192">Shipment</text><text class="s" x="314" y="209">签收 12/1</text>
+<rect class="np" x="560" y="170" width="160" height="50" rx="8"></rect><text class="t" x="574" y="192">Product</text><text class="s" x="574" y="209">跑鞋 42码 · 非定制</text>
+<rect class="np" x="800" y="170" width="160" height="50" rx="8"></rect><text class="t" x="814" y="192">Category</text><text class="s" x="814" y="209">跑鞋</text>
 
-<rect class="np" x="380" y="45" width="140" height="50" rx="8"></rect><text class="t" x="394" y="67">Order</text><text class="s" x="394" y="84">#88123 · 11/29 下单</text>
-<rect class="np" x="610" y="45" width="140" height="50" rx="8"></rect><text class="t" x="624" y="67">OrderLine</text><text class="s" x="624" y="84">Line#1 · 非促销</text>
-<rect class="n" x="380" y="320" width="0" height="0"></rect>
-<rect class="n" x="380" y="200" width="140" height="50" rx="8"></rect><text class="t" x="394" y="222">Shipment</text><text class="s" x="394" y="239">签收 12/1</text>
-<path class="e" d="M450,95 V198"></path>
+<!-- row 3 -->
+<rect class="np" x="40" y="300" width="160" height="50" rx="8"></rect><text class="t" x="54" y="322">ReturnReason</text><text class="s" x="54" y="339">SizeMismatch · 非质量</text>
+<rect class="np" x="300" y="300" width="160" height="50" rx="8"></rect><text class="t" x="314" y="322">ReturnRequest</text><text class="s" x="314" y="339">12/7 申请 · "挤脚"</text>
+<rect class="np kb" x="560" y="300" width="160" height="50" rx="8"></rect><text class="t" x="574" y="322">ReturnPolicy</text><text class="s" x="574" y="339">鞋类非质量 · 30 天</text>
+<rect class="np" x="800" y="300" width="160" height="50" rx="8"></rect><text class="t" x="814" y="322">Category</text><text class="s" x="814" y="339">鞋类（父品类）</text>
 
-<rect class="np" x="610" y="180" width="140" height="50" rx="8"></rect><text class="t" x="624" y="202">Product</text><text class="s" x="624" y="219">跑鞋 42码 · 非定制</text>
-<rect class="np" x="810" y="180" width="130" height="50" rx="8"></rect><text class="t" x="824" y="202">Category</text><text class="s" x="824" y="219">跑鞋</text>
-<rect class="np" x="800" y="320" width="140" height="50" rx="8"></rect><text class="t" x="814" y="342">Category</text><text class="s" x="814" y="359">鞋类（父品类）</text>
-
-<rect class="nk" x="560" y="320" width="146" height="50" rx="8"></rect><rect class="np" x="560" y="320" width="146" height="50" rx="8" style="stroke-dasharray:4 3"></rect>
-<text class="t" x="574" y="342">ReturnPolicy</text><text class="s" x="574" y="359">鞋类非质量 · 30 天</text>
-<rect class="np" x="560" y="420" width="190" height="58" rx="8" style="stroke-dasharray:4 3"></rect>
-<text class="t" x="574" y="442">PolicyClause §3.2</text><text class="s" x="574" y="458">未穿着·吊牌鞋盒完好</text><text class="src" x="574" y="472">docUri → KB 原文</text>
-
-<rect class="n" x="220" y="395" width="150" height="50" rx="8"></rect><text class="t" x="234" y="417">ReturnRequest</text><text class="s" x="234" y="434">12/7 申请 · 未穿着</text>
-<rect class="np" x="50" y="20" width="0" height="0"></rect>
-<rect class="np" x="30" y="250" width="0" height="0"></rect>
-
-<!-- ReturnReason -->
-<rect class="np" x="40" y="300" width="0" height="0"></rect>
+<!-- row 4 -->
+<rect class="np kb" x="560" y="430" width="200" height="58" rx="8"></rect><text class="t" x="574" y="452">PolicyClause §3.2</text><text class="s" x="574" y="468">未穿着 · 吊牌鞋盒完好</text><text class="s" x="574" y="482">docUri → KB 原文</text>
 </svg>
