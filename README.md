@@ -2540,6 +2540,7 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
   - [Introducing seven new features of the Agentic Shopping Assistant on AWS](https://aws.amazon.com/blogs/industries/introducing-seven-new-features-of-the-agentic-shopping-assistant-on-aws/)
   - [EBD - intelligent recommendation practice](https://aws.amazon.com/cn/blogs/china/recommendation-eyebuydirect-ai-intelligent-practice/)
 - [Visa Intelligent Commerce on AWS: Enabling agentic commerce with Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/introducing-visa-intelligent-commerce-on-aws-enabling-agentic-commerce-with-amazon-bedrock-agentcore/)
+- [零售退换货 Agent · POC 架构与运行解析](rch/refund-exchange-demo.html) - 退换货售后智能体 POC：架构、AWS Context 本体与 Glue 数据湖订单表、退款风险判断与运行过程演示
 
 ### GEO 生成式引擎优化
 - [GEO 运营方案总结](rch/GEO-summary.md) - 让品牌在 ChatGPT / Claude / Gemini / Perplexity 等 AI 回答中被准确理解、可信引用、适时推荐：品牌档案 / 知识资产 / 行为日志三类运营基础，问题集规划 → 可见性扫描 → 营销内容生成 → 持续监控 → 效果归因 → 策略校准六步闭环，以及基于 CloudFront、ECS Fargate、Bedrock AgentCore、Step Functions 的 AWS 技术架构
