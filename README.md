@@ -887,6 +887,11 @@
   - [Software Factory]
     - [CodeKB - Code understanding for the world of autonomous software factories for brownfield projects](https://github.com/awslabs/codekb)
     - [How we built a software factory with Kiro Crew to merge 1000 PRs in a week](https://kiro.dev/blog/software-factory-1000-prs/)
+  - [Vibe Coding 作品与提示词库]
+    - [Fable List](https://fablelist.000ooo.ooo/) - 用 Claude Fable 5.2（2026-11-09 发布）做出的可直接打开的作品索引：游戏、3D 世界、网页工具、代码驱动的动画短片，以及视频演示，每条链接人工打开核验、每 12 小时更新（截至 2026-12-04：286 个在线作品、165 个视频演示、279 位作者）。38 位作者公开了自己的提示词，其余作品由站方从代码或视频反推出 210 条提示词，打包成一个 Claude Skill；创作者自报成本从约 $30（1 小时 18 分，一句提示词做出火箭游戏）到约 $2,618（通宵构建《Rome, AD 320》）。姊妹站 Opus List 收录 Claude Opus 5.5 的作品
+    - [VibeFather](https://vibefather.ai/) - 1,240 个在线网站模板，每个都附上生成它的完整提示词，并标注所用模型与工具（MiniMax M4、GLM-5.4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、Gemini 4 Carbon、Opus 5.5、GPT-6.1 Sol 等）；同一提示词由不同模型构建的并排对比页，以及 10 个前沿模型的「鹈鹕骑自行车」SVG 视觉基准。每个模板配 DESIGN.md 设计系统文件，可通过 Skill、MCP 或 `npx vibefather add <slug>` 在 Claude Code / Codex / Cursor 等工具里直接取用；个人非商用免费（CC BY-NC 4.0），商用与源码需 Pro
+    - [桜幻想 · Sakura Fantasy](https://sakura.billpwchan.art/)（[源码](https://github.com/billpwchan/sakura-fantasy)）- AI coding 做出的 three.js 实时渲染网站：乘舟穿行日本河谷的七个场景（朝雾之濑、樱并木、朱色太鼓桥、五重塔、竹林峡、千本鸟居、御神木之湖），可切换四季、时辰与晴 / 雾 / 雨 / 暴风 / 雪天气，提供跟随、乘客、电影三种镜头，以及音效、拍照与分享
+    - [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) - 从真实品牌网站（Claude、OpenAI、Cursor、Hugging Face、Midjourney 等）提炼出的 DESIGN.md 合集。DESIGN.md 是给设计与编码 Agent 读的纯 Markdown 设计系统文档（颜色、字体、间距、组件、动效规则），与描述「怎么构建」的 AGENTS.md 互补；放进项目根目录后，让 Agent「照这个风格做一页」即可生成视觉一致的 UI
 
 ### Agent Harness Provider
   - [Kiro]
