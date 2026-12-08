@@ -279,6 +279,7 @@
 - **[REA Capability Demos](https://github.com/liangruibupt/rea-capability-demo)**（private repo）— REA 6.7.0 的两条可复现 demo：从 Electron 发布包（ASAR）恢复自写样本里的客户端 key、secret 和 HMAC 签名协议，两条请求 6/6 个 header 逐字节匹配；不看源码拆解开源番茄钟 Pomotroid v0.13.0 的计时状态机并 clean-room 复刻，再打开原作者源码评分，8/8 命中。附 88 秒中文讲解视频。
 - **[OSS Image Models Lab](https://github.com/liangruibupt/oss-image-models-lab)** — 在按需启停的 g6e.xlarge（L40S 48 GB）上评测开源生图模型：Qwen-Image 2.1 与 Z-Image 同 prompt、同 seed 的 8 场景 64 张横向对比（L40S 实测约 6.4 s/张 vs 13.3 s/张，附许可证与选型表），以及 Hi3D v1.0 图像 → 3D 几何细化（48 GB 的 L40S 即可跑满 1536³，峰值显存约 15 GB，不需要官方建议的 96 GB）。ComfyUI 一键安装和 launch → gen → teardown 脚本，一次会话约 $2–4。
 - **[Remote Agent Runner](https://github.com/liangruibupt/remote-agent-runner)**（private repo）— 在 EC2 上跑持久化的 Codex / Claude Code 任务：Mac 经 IAM 认证的 Lambda 提交任务后即可断开，DynamoDB 存状态与租约、SQS 唤醒 systemd worker（2 个槽，每个任务一个资源受限的 Docker 容器），产物和日志进私有 S3 并给 15 分钟下载链接；MCP 工具和 Slack 机器人在手机上查状态、取消、取产物。没有公网端口和入站 SSH，运维走 SSM。v0.1 是实现起点，含 CloudFormation 和本地测试路径。
+- **[Hermes Daily Digest Skills · 每日情报摘要](ai-ml/chatgpt/agent/hermes_skills/)** — 两个在 [Hermes Agent](https://hermes-agent.nousresearch.com/docs) 上每天定时运行的 skill：**AWS What's New 每日中文摘要**（官方 RSS 去重，每条「解决的问题 / 具体功能 / 客户收益」三句，no_agent cron 直连 Bedrock Runtime 每批 4 条生成）与 **模型厂商 Research & Practice 每日中文摘要**（OpenAI、Anthropic、Google、DeepSeek、Kimi、Z.ai、Qwen、Seed 八家一方原文；agent 只采集并核实原文日期，finalizer 每批 2 篇调 Bedrock 生成摘要并渲染）。SES 发信、飞书文档自动轮转或按月归档并回读校验；只有邮件拿到 MessageId、飞书回读校验通过后才提交状态。附八家官方入口的日期陷阱清单（如 sitemap lastmod、RSS 滞后、JS shell、Qwen 空壳页），以及为什么要「模型只写摘要、脚本负责整份报告」来解决输出截断。
 
 ## AI/ML
 
