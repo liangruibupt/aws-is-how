@@ -2567,6 +2567,9 @@ aws ssm get-parameters-by-path --path /aws/service/global-infrastructure/regions
 - [Agentic Backtesting for Quants by Bedrock AgentCore and Strands Agents](https://catalog.us-east-1.prod.workshops.aws/workshops/dcf31eb4-6479-48ed-acc5-e58fe1f53656/en-US)
 	- [backtrader - A feature-rich Python framework for backtesting and trading](https://www.backtrader.com/)
 	- 
+- [量化学堂]
+  - [Day 26 因子拥挤：为什么"好用的招式"用多了就失效](fsi/06_Quant-factor-crowding.md) - 因子拥挤的定义与发现期 / 扩散期 / 拥挤期三阶段、2007 年 8 月"量化海啸"与 2024 年 A 股小盘股流动性危机、量化机构的应对；技术方案：流式实时拥挤度计算、因子 IC 衰减监控、策略相关性分析；客户场景：九坤投资的"因子工厂"
+  - [Day 153 LLM 与量化的"化学反应"](fsi/07_Quant-llm-quant-agent-fusion.md) - LLM 进入量化的三个阶段（查询工具 → Alpha 挖掘加速器 → 自主研究员 Agent）、三大坑（幻觉、过拟合、成本）、Two Sigma 公开案例与客户沟通点、中国量化机构 LLM 落地现状；客户场景：宽德投资的 AI 实验室
 ### Payment
 - [支付行业基础知识](fsi/payment_industry_fundamentals.pptx) - 从商业模式和收入驱动理解支付行业：行业分类、八大业务领域、一笔卡支付经过的机构、六阶段交易生命周期、行业趋势
 - [Agents that transact: Introducing Amazon Bedrock AgentCore payments, built with Coinbase and Stripe](https://aws.amazon.com/blogs/machine-learning/agents-that-transact-introducing-amazon-bedrock-agentcore-payments-built-with-coinbase-and-stripe/)
