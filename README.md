@@ -360,7 +360,7 @@
   - [图解AI三大核心技术：RAG、大模型、智能体](https://mp.weixin.qq.com/s/pe2Rn6O_1KyqfFbCtMpqiw)
   - [红杉 AI Ascent 2026 主题演讲全文译](https://mp.weixin.qq.com/s/rUdF81Reofw7ZbojM0zZwg?scene=334), [2026红杉美国年度分享：AGI已经到来，重新定义AI革命](https://mp.weixin.qq.com/s/kZ-9O-tGMcgoCXEZ897o4Q?scene=334)
   - [An update from Amazon engineering leadership on the role of the developer in the age of AI](https://www.aboutamazon.com/news/company-news/amazon-software-engineer-role-guideline-ai)
-  - [从 AI 工具到自进化组织](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-1201.html) - 从工具、数字员工到 AI Native 组织再到自进化：以工作轨迹蒸馏专家经验，数字员工上岗前备好知识、权限、评测、审计四项底座，以 DRI 为支点组织 Agent，分层放权
+  - [从 AI 工具到自进化组织](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-1208.html) - 从工具、数字员工到 AI Native 组织再到自进化：以工作轨迹蒸馏专家经验，数字员工上岗前备好知识、权限、评测、审计四项底座，以 DRI 为支点组织 Agent，分层放权；1208 版新增试点任务选择与模型升级重测、Eval 作为 AI 时代的 PRD、Kimi MIRA 多 Agent 协作案例与记忆能力评估（[1201 版](ai-ml/ai-native/ai-tool-to-self-evolving-org-deck-1201.html)）
 
 ### Prompt Engineering
   - [Prompt engineering techniques and best practices with Claude3](https://aws.amazon.com/blogs/machine-learning/prompt-engineering-techniques-and-best-practices-learn-by-doing-with-anthropics-claude-3-on-amazon-bedrock/)
