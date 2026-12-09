@@ -895,6 +895,7 @@
     - [嵌入式 AI-DLC 参考框架](https://github.com/aws-samples/sample-ai-for-software-engineering-on-aws/tree/main/samples/embedded-development)
       - [embedded-sdlc-using-zephyr-and-kiro-cli](https://github.com/aws-samples/sample-sdlc-using-kiro-and-zephyr-on-edh)
       - [AI-DLC 在嵌入式开发中的实践：普维云以 AI 驱动软硬协同研发](https://aws.amazon.com/cn/blogs/china/ai-dlc-embedding-development/)
+    - [从“只念对 12.6%”到可回归验证：运用 AI-DLC 方法论，用 Kiro 构建 Web 无障碍工程闭环](https://aws.amazon.com/cn/blogs/china/validation-ai-dlc-kiro-build-web-engineering/) - RelayOps 案例：axe + Playwright + VoiceOver 实测，用 Kiro Requirements/Steering 把 a11y 问题沉淀为需求、修复与 CI 回归门禁（24 用例 20 失败 → 24/24 通过）
   - [Ontoplogy on AI Coding]
     - [GitNexus: The Zero-Server Code Intelligence Engine - GitNexus is a client-side knowledge graph creator that runs entirely in your browser.](https://github.com/abhigyanpatwari/GitNexus)
     - [CodeKB is code intelligence for your brown field repositories — search, trace, and reason about any codebase](https://w.amazon.com/bin/viewrev/CodeKB/WebHome?rev=123.1)
