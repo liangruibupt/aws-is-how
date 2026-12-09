@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Factory 使用指南（视频整理）</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05070a;color:#e8eaf0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;background:#0b0e13}
+.slide.on{display:block}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0c0f15;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:40px 40px}
+.canvas{position:absolute;inset:0}
+.shot{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.canvas>*{position:absolute}
+.mono{font-family:"JetBrains Mono","SF Mono",Menlo,monospace}
+.kick{left:77px;top:56px;font-size:20px;letter-spacing:.12em;color:#7d8696}
+.ttl{left:77px;top:92px;white-space:nowrap;display:flex;align-items:baseline}
+.ttl .num{font-family:"Noto Serif SC",Georgia,serif;font-size:56px;color:#f2864a;margin-right:26px;font-weight:400}
+.ttl .t{font-family:"Noto Serif SC","Songti SC",serif;font-size:48px;font-weight:700;color:#f1f3f7}
+.ttl .sub{font-size:24px;color:#aab1bf;margin-left:34px}
+.slide.k_deck .ttl .num:empty{display:none}
+:root{--card:#151a23;--bd:#232a36;--or:#f2864a;--te:#46c1d6;--pu:#a58cf0;--gr:#5ad07a;--rd:#ee5b5b;--mu:#8b93a3}
+/* 01 */
+.flow .fc,.fc{position:absolute;top:269px;width:218px;height:254px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:24px 20px}
+.flow{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.fc:nth-child(1){left:77px}.fc:nth-child(2){left:335px}.fc:nth-child(3){left:593px}.fc:nth-child(4){left:851px}.fc:nth-child(5){left:1109px}.fc:nth-child(6){left:1367px}.fc:nth-child(7){left:1625px}
+.fcn{height:30px;align-items:center;display:flex;justify-content:space-between;color:#7d8696;font-size:19px;letter-spacing:.1em}
+.fcn i{font-style:normal;font-size:26px;color:#9aa3b2;display:flex;align-items:center;gap:5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:5px;background:#e8eaf0}.dot.on{background:var(--or);width:17px;height:17px}
+.fct{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700;margin-top:18px;line-height:1.45;color:#f1f3f7}
+.fcd{position:absolute;left:20px;bottom:24px;font-size:23px;color:#aab1bf;line-height:1.45}
+.fc:nth-child(5){border-color:var(--or);box-shadow:0 0 22px rgba(242,134,74,.25)}
+.fc.ok{border-color:var(--gr);box-shadow:0 0 22px rgba(90,208,122,.2)}.fc.ok .fct{color:var(--gr)}.fc.ok .fcn i{color:var(--gr)}
+.fc::after{content:"→";position:absolute;right:-37px;top:112px;font-size:34px;color:var(--or)}
+.fc:nth-child(7)::after{display:none}
+.loop{left:0;top:0;width:1920px;height:1080px}
+.looplbl{left:0;width:1920px;top:800px;text-align:center;font-size:25px;color:#c5cad4}
+/* 02 */
+.p02{background:#12161e;border-radius:8px;top:190px;height:600px;padding:14px 14px}
+.p02 .ph{font-size:20px;color:#aab1bf;margin-bottom:10px}
+.sb{left:77px;width:440px}.cp{left:730px;width:460px}.ex{left:1320px;width:524px}
+.dash{border:1.5px dashed #3a4352;border-radius:10px;height:500px;padding:10px 20px;position:relative}
+.mini{font-size:18px;color:#8b93a3}.mini.big{font-size:20px;line-height:1.6;margin-top:12px;color:#c5cad4}
+.dash .mini{font-size:15px;margin-bottom:22px}
+.vm{background:#1c222c;border:1px solid #2d3542;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;height:52px}
+.vm.lead{height:56px;background:#1f2631;border-color:#47546a;width:100%;margin-bottom:12px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .vm{height:62px;font-size:17px}
+.ctr{text-align:center;font-size:19px;color:#aab1bf;position:absolute;bottom:34px;left:0;right:0}
+.bx{border:1.5px solid #6b4a36;border-radius:6px;background:#14181f;padding:12px 16px;margin-bottom:12px;height:92px}
+.bx .bxt{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;color:#e8eaf0}.bx .mini{font-size:16px;margin-top:2px}
+.bx.gw{background:#123239;border-color:#2b8a99;height:98px}.bx.gw .bxt{color:var(--te)}
+.xb{border-left:3px solid;border-radius:6px;background:#161a22;padding:14px 18px;margin-bottom:16px}
+.xb.pu{border-color:var(--pu);height:166px}.xb.gr{border-color:var(--gr);height:166px}.xb.bl{border-color:#5a8cf0;height:190px}
+.xb .bxt{font-family:"Noto Serif SC",serif;font-size:27px;font-weight:700}.xb .mini{font-size:17px;margin-top:6px;line-height:1.5}
+.chan{left:520px;top:352px;width:210px;font-size:14px;color:var(--te);font-family:monospace;height:60px}
+.chan b{position:absolute;left:0;top:-70px;width:210px;border-top:3px dotted var(--te);border-bottom:3px dotted var(--te);height:14px;opacity:.9}
+.chan span{position:absolute;left:8px;top:-44px;line-height:1.4}
+.fan{left:0;top:0;width:1920px;height:1080px}
+.bigscr{left:730px;top:830px;width:460px;height:96px;border:1.5px solid #8a5a3a;border-radius:6px;background:#14181f;font-size:26px;font-family:"Noto Serif SC",serif;font-weight:700;display:flex;align-items:center;padding-left:34px;gap:14px}
+.human{left:1320px;top:830px;width:524px;height:96px;border:1.5px solid #8a5a3a;border-radius:6px;background:#14181f;padding:14px 20px;font-size:25px;line-height:1.35}
+.human i{font-style:normal;font-size:17px;color:#8b93a3}
+.arr-dn{left:958px;top:792px;width:2px;height:36px;background:var(--te)}
+.arr-l{left:1195px;top:876px;width:120px;height:2px;background:var(--or)}
+/* 03 */
+.vpc{left:77px;top:219px;width:1008px;height:530px;border:1.5px dashed #3a4352;border-radius:10px}
+.vpclbl{position:absolute;left:30px;top:-14px;background:#0c0f15;padding:0 8px;font-size:21px;color:#c5cad4}
+.nox{white-space:nowrap;position:absolute;top:-27px;width:168px;height:52px;background:#161a22;border:1px solid #2d3542;border-radius:6px;display:flex;align-items:center;font-size:20px;color:#c5cad4;overflow:hidden}
+.nox b{flex:none;width:52px;height:52px;background:#c43c46;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin-right:24px;border-radius:4px}
+.mvm{position:absolute;left:46px;top:50px;width:912px;height:452px;background:#12161e;border:1px solid #2d3542;border-radius:6px;padding:16px 28px}
+.mvt{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:600}
+.pill{display:inline-block;margin-top:14px;padding:6px 18px;border:1.5px solid #b87a3a;border-radius:22px;background:#2b1f12;color:#f0b76a;font-size:21px}
+.in1{position:absolute;left:28px;top:130px;width:854px;height:110px;background:#161b24;border:1px solid #262d39;border-radius:6px;padding:16px 26px}
+.in1 .h{font-family:"JetBrains Mono",Menlo,monospace;font-size:29px;font-weight:700}.in1 .d{font-size:26px;color:#c5cad4;margin-top:6px}
+.lock{position:absolute;left:28px;top:252px;width:854px;border-top:1.5px dashed #c44;height:0}
+.lock span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#12161e;padding:0 14px;color:#ee5b5b;font-size:21px;font-weight:600}
+.in2{position:absolute;left:28px;top:284px;width:854px;height:148px;background:#161b24;border:1px solid #262d39;border-radius:6px;padding:14px 26px}
+.in2 .h2{font-family:"Noto Serif SC",serif;font-size:31px;font-weight:700}.in2 .d{font-size:25px;color:#c5cad4;margin-top:6px}.in2 .dd{font-size:21px;color:#6e7788;margin-top:14px;font-family:monospace}
+.wsl{top:392px;font-size:21px;font-family:monospace;color:#5ad07a;width:548px;text-align:center;left:1037px}
+.wsb{left:1037px;top:439px;width:548px;height:28px;border-top:2px solid var(--gr);border-bottom:2px solid var(--gr);background:radial-gradient(circle,#c9f5d5 2.5px,transparent 3px) 0 50%/21px 14px repeat-x,#17331f}
+.gwbox{left:1584px;top:334px;width:259px;height:240px;background:#123239;border:1.5px solid #2b8a99;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-size:36px;font-weight:700;color:var(--te);gap:4px}
+.gi{font-size:34px}
+.b3a,.b3b{top:773px;height:152px;border-radius:6px;padding:14px 28px;background:#14181f;border:1px solid var(--bd)}
+.b3a{left:77px;width:863px}.b3b{left:979px;width:864px;border-color:#a45c36;box-shadow:0 0 18px rgba(242,134,74,.2)}
+.bt{font-family:"Noto Serif SC",serif;font-size:31px;font-weight:700}.bd{font-size:26px;color:#c5cad4;margin-top:6px}.bo{font-size:25px;color:#f2864a;margin-top:4px}
+/* 04 */
+.idl{left:0;width:1805px;top:198px;text-align:center;font-size:26px;color:#d0d4dd}
+.sbx{left:77px;top:245px;width:230px;height:680px;background:#131822;border-radius:6px}
+.sbt{position:absolute;left:28px;top:14px;font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700}
+.tagp{position:absolute;left:24px;padding:4px 22px;border-radius:24px;font-size:22px;font-weight:600;border:1.5px solid}
+.tagp.pu{top:128px;color:#cbbaff;background:#251f3d;border-color:#6f5bc0}.tagp.gr{top:296px;color:#7fe39a;background:#15301f;border-color:#3d8b55}.tagp.bl{top:504px;color:#8fb3ff;background:#18284a;border-color:#4666b5}
+.gl{position:absolute;left:24px;top:354px;white-space:nowrap;font-family:monospace;font-size:21px;color:#d0d4dd}.gl2{position:absolute;left:24px;top:564px;font-family:monospace;font-size:23px;color:#d0d4dd}
+.gwp{left:643px;top:245px;width:518px;height:680px;background:#10252b;border:1px solid #2b6a75;border-radius:6px}
+.gpt{position:absolute;left:24px;top:14px;font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700;color:var(--te)}
+.gwr{position:absolute;left:19px;width:192px;height:146px;background:#162026;border:1px solid #223038;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:700}
+
+.gwr i{font-style:normal;font-size:30px;color:var(--te)}
+.lines{left:0;top:0;width:1920px;height:1080px}
+.lb{font-size:20px;color:#c5cad4;line-height:1.5;white-space:nowrap}.lb.c{text-align:center}
+.ext{left:1403px;width:440px;border-left:3px solid;border-radius:6px;background:#161a22;padding:56px 26px}
+.ext.pu{border-color:var(--pu)}.ext.gr{border-color:var(--gr)}.ext.bl{border-color:#5a8cf0;padding-top:30px}.ext.hl{box-shadow:0 0 0 1px #a45c36}
+.ext .bxt{font-family:"Noto Serif SC",serif;font-size:35px;font-weight:700}
+.ext.bl .bxt{font-size:30px;white-space:nowrap}.ext.bl{padding-left:26px;padding-right:12px}
+/* 05 */
+.colh{top:190px;font-family:"Noto Serif SC",serif;font-size:33px;font-weight:700;display:flex;align-items:center;gap:14px}
+.colh b{display:block;width:6px;height:32px;background:var(--or)}.colh.l{left:77px}.colh.r{left:998px}
+.vdiv{left:960px;top:192px;width:1px;height:724px;background:#242b36}
+.cardL{left:77px;width:844px;background:#12161e;border:1px solid var(--bd);border-radius:6px;display:flex}
+.ck{width:212px;padding:24px 24px;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:700;border-right:1px solid var(--bd)}
+.ck2{font-family:"Noto Sans SC",sans-serif;font-size:21px;color:#7d8696;font-weight:400;margin-top:18px;line-height:1.5}
+.cv{padding:22px 26px;flex:1}
+.m1{font-size:27px;margin-top:4px}.m2{font-size:22px;color:#7d8696;margin-top:6px}
+.li{font-size:25px;line-height:1.55;padding:5px 0;border-bottom:1px solid #1d232d}.li.or{color:#f2864a;border:0;margin-top:14px;border-top:1px dashed #333}.li b{font-weight:700}
+.kv{margin-left:26px;width:600px;border-collapse:collapse;margin-top:14px}.kv td{font-size:23px;padding:11px 0;border-bottom:1px solid #1d232d}.kv td.mono{font-size:23px;width:255px}
+.cardL:first-of-type .ck{width:212px}
+.st{left:1037px;width:768px;height:86px;background:#12161e;border:1px solid var(--bd);border-radius:6px;display:flex;align-items:center;gap:0;padding:0 28px}
+.st b{width:222px;font-size:32px;font-family:"Noto Serif SC",serif}.st b.mono{font-size:26px;font-family:monospace}.st span{font-size:26px;color:#c5cad4}
+.st.hi{border-color:#e07a40;box-shadow:0 0 14px rgba(242,134,74,.25)}.st.hi span{font-size:23px;white-space:nowrap}
+.dn{left:1412px;font-style:normal;color:var(--or);font-size:26px}
+.okb,.nob{position:absolute;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.okb{background:#14301f;border:1.5px solid #3d8b55;color:#7fe39a;box-shadow:0 0 14px rgba(90,208,122,.3)}
+.nob{background:#301417;border:1.5px solid #8b3d44;color:#ee8088}
+.mainbar{left:998px;top:847px;width:845px;height:70px;background:#133021;border-top:1.5px solid #2f7a46;border-bottom:1.5px solid #2f7a46;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-size:38px;font-weight:700;color:#6fe08a}
+/* 06 */
+.lay{left:77px;width:1766px;background:#12161e;border:1px solid var(--bd);border-radius:8px}
+.lay.hl{border-color:#b86a3a;box-shadow:0 0 18px rgba(242,134,74,.22)}
+.circ{position:absolute;left:28px;top:18px;width:72px;height:72px;border-radius:36px;border:3px solid;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-size:40px;background:#161b24}
+.circ.t{color:var(--te);border-color:var(--te)}.circ.o{color:#f0a34a;border-color:#f0a34a;top:100px}.circ.p{color:var(--pu);border-color:var(--pu);top:54px}
+.ln{position:absolute;left:120px;top:24px;font-family:"Noto Serif SC",serif;font-size:35px;font-weight:700}
+.lay:nth-of-type(2) .ln{top:118px;left:118px}
+.lbig{position:absolute;left:320px;top:34px;font-size:39px;color:#e8eaf0}
+.lmid{position:absolute;left:320px;top:28px}
+.lb2{font-size:30px;font-weight:700}
+.chips{margin-top:26px;display:flex;gap:18px}
+.chip{display:inline-block;padding:10px 38px 10px 38px;border-radius:6px;font-size:28px;font-weight:700;border:1.5px solid}
+.chip.g{background:#12301e;border-color:#2f7a46;color:#6fe08a}.chip.y{background:#2b2312;border-color:#8a6a2a;color:#f0b84a}.chip.r{background:#301417;border-color:#8b3d44;color:#ee6a72}
+.gr2{margin-top:20px;font-size:22px;color:#7d8696}.gr2.w{font-size:25px;color:#aab1bf;margin-top:18px}
+.rt{position:absolute;left:1017px;top:24px;width:720px}
+.rt div{height:66px;margin-bottom:14px;background:#161b24;border:1px solid #232a36;border-radius:6px;display:flex;align-items:center;padding:0 28px;font-size:26px}
+.found{position:absolute;left:1334px;top:32px;width:403px;height:80px;background:#1d1b3a;border:1px solid #4b45a0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#b7a6ff;font-size:26px}
+.rail{position:absolute;left:320px;width:1410px;height:0;border-top:4px dotted var(--or)}
+.rail span{position:absolute;left:-90px;top:-22px;background:#12161e;padding:0 8px;font-size:20px;color:var(--or)}
+.rail em{position:absolute;right:-6px;top:-14px;width:22px;height:22px;border-radius:12px;background:var(--or);box-shadow:0 0 14px var(--or)}
+/* 07 */
+.c3{top:192px;width:576px;height:734px;background:#12161e;border:1px solid var(--bd);border-radius:8px}
+.c3.hl{border-color:#b86a3a;box-shadow:0 0 16px rgba(242,134,74,.2)}
+.c3 *{position:absolute}
+.c3h{left:30px;top:20px;font-family:"Noto Serif SC",serif;font-size:35px;font-weight:700;width:516px;height:56px;border-bottom:1px solid #232a36}
+.ir{left:30px;width:516px;font-size:25px;line-height:1.5;padding-left:84px;display:flex;align-items:center;height:78px;border-bottom:0}
+.ir i{left:0;top:0;width:62px;height:62px;border-radius:8px;background:#1a212c;border:1px solid #2a3340;color:var(--te);font-style:normal;font-size:30px;display:flex;align-items:center;justify-content:center}
+.rings{left:30px;top:92px;width:516px;height:260px}
+.br{left:30px;width:516px;font-size:24px;line-height:1.55;padding-left:34px;color:#e8eaf0;border-top:1px dotted #2e3744;padding-top:14px}
+.br::before{content:"";position:absolute;left:0;top:23px;width:12px;height:12px}
+.br.o::before{background:var(--or)}.br.t::before{background:var(--te)}.br.p::before{background:var(--pu)}
+.br.o{top:384px}
+.fl{left:158px;width:260px;height:55px;border:1px solid #2b8a99;border-radius:6px;background:#15252c;display:flex;align-items:center;justify-content:center;font-size:25px}
+.fa{left:278px;font-style:normal;color:var(--te);font-size:28px;width:20px}
+.hl .br{padding-top:0;border-top:0}
+/* human */
+.chev{top:210px;height:90px;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:700;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.chev.a{left:77px;width:300px;background:#3a2517;color:#f2a06a}
+.chev.b2{left:388px;width:1112px;background:#143a42;color:#d8f2f5;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%,30px 50%)}
+.chev.c{left:1514px;width:329px;background:#16352a;color:#7fe39a;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30px 50%)}
+.hc{height:188px;border-radius:6px;padding:20px 24px;background:#12161e;border:1.5px solid}
+.hc.or{border-color:#c4682f}.hc.te{border-color:#2b8a99}
+.hct{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:700}.hcd{font-size:23px;color:#aab1bf;margin-top:12px;line-height:1.5}
+.vl{width:2px}.vl.or{background:#c4682f}.vl.te{background:#2b8a99}
+/* ops */
+.term{left:77px;top:192px;width:1766px;height:734px;background:#0a0c10;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.tb{height:46px;background:#141922;border-bottom:1px solid var(--bd);display:flex;align-items:center;padding-left:22px;gap:12px}
+.tb i{width:14px;height:14px;border-radius:7px;background:#3a4250}
+.tbody{padding:20px 50px;font-family:"JetBrains Mono",Menlo,monospace;position:relative;height:670px}
+.tbody .g{font-family:"Noto Sans SC",sans-serif;font-size:22px;color:#8b93a3;margin:12px 0 4px}
+.cm{display:flex;align-items:baseline;height:45.5px;font-size:25px}
+.cm .d{color:#f2864a;width:26px}.cm .cc{width:670px;color:#e8eaf0}.cm .cd{color:#7d8696;font-size:21px;font-family:"Noto Sans SC",sans-serif}
+.mat{position:relative;border-left:3px solid #e0762f;padding-left:24px;margin-left:-24px;margin-top:8px}
+.cm .ind{margin-left:0;width:670px}.mat .cm .cd{margin-left:0}
+/* done */
+.tbl{left:77px;top:240px;width:1766px;border:1px solid #1b222d;border-radius:6px;overflow:hidden;background:#101520}
+.tr{display:grid;grid-template-columns:790px 460px 250px 206px;height:78px;align-items:center;padding:0 30px;border-bottom:1px solid #1a212b;font-size:30px}
+.tr.th{height:60px;font-size:21px;color:#7d8696;background:#121722}
+.tr .r{text-align:right}.tr .g{color:#6fe08a;font-weight:700;font-family:monospace;font-size:29px}.tr .s{font-size:22px;color:#aab1bf}
+.tr.hl{background:#201c19;box-shadow:inset 4px 0 0 #e0762f}
+.foot{left:77px;top:880px;font-size:24px;color:#aab1bf;display:flex;align-items:center;gap:14px}
+.foot b{width:5px;height:26px;background:#2f9a55;display:block}
+
+/* chrome */
+#bar{position:fixed;right:18px;bottom:14px;z-index:20;display:flex;align-items:center;gap:8px;background:rgba(15,18,24,.86);border:1px solid #2a3340;border-radius:22px;padding:6px 10px;backdrop-filter:blur(6px)}
+#bar button{background:#1b222d;color:#e8eaf0;border:1px solid #2f3846;border-radius:16px;min-width:34px;height:30px;font-size:16px;cursor:pointer;padding:0 12px}
+#bar button:hover{background:#27303d}
+#bar button.act{background:#f2864a;color:#1a0f08;border-color:#f2864a;font-weight:700}
+#pg{font-size:14px;color:#aab1bf;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+#notes{position:fixed;right:0;top:0;bottom:0;width:min(420px,42vw);background:#10141bf2;border-left:1px solid #2a3340;z-index:15;display:flex;flex-direction:column;padding-bottom:60px}
+#notes[hidden]{display:none}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #232a36;font-size:15px;color:#f2864a}
+.nh button{background:none;border:0;color:#aab1bf;font-size:24px;cursor:pointer}
+.nb{padding:16px 20px;overflow:auto;font-size:16px;line-height:1.85;color:#d6dae3}
+.nb p{margin-bottom:12px}
+</style></head><body>
+<div id="deck"><section class="slide k_deck" id="s01" data-label="01 一条装配线"><div class="stage"><div class="canvas"><div class="kick">AGENT FACTORY · 它是什么</div><div class="ttl"><span class="num">01</span><span class="t">一条装配线</span><span class="sub">一句话需求进去，验收全绿的代码仓库出来</span></div>
+<div class="flow"><div class="fc "><div class="fcn"><span>01</span><i>▭</i></div><div class="fct">需求</div><div class="fcd">一句话</div></div><div class="fc "><div class="fcn"><span>02</span><i>▤</i></div><div class="fct">规格 +<br>验收测试</div><div class="fcd">planner 在<br>沙箱里写</div></div><div class="fc "><div class="fcn"><span>03</span><i>⌕</i></div><div class="fct">对抗评审</div><div class="fcd">另一个模型<br>找毛病，带反例</div></div><div class="fc "><div class="fcn"><span>04</span><i>☺</i></div><div class="fct">批准</div><div class="fcd">人</div></div><div class="fc "><div class="fcn"><span>05</span><i><b class="dot on"></b><b class="dot"></b><b class="dot"></b><b class="dot"></b><b class="dot"></b><b class="dot"></b></i></div><div class="fct">团队开工</div><div class="fcd">1 个 lead +<br>N 个 helper</div></div><div class="fc "><div class="fcn"><span>06</span><i>⑂</i></div><div class="fct">合并作业 +<br>评分器</div><div class="fcd">只有它能动 main</div></div><div class="fc ok"><div class="fcn"><span>07</span><i>✓</i></div><div class="fct">main 全绿</div><div class="fcd">验收测试<br>全部通过</div></div></div>
+<svg class="loop" viewBox="0 0 1920 1080"><path d="M1734 535 V800 Q1734 816 1718 816 H1370 M550 816 H202 Q186 816 186 800 V540" fill="none" stroke="#f2864a" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/><path d="M178 552 L186 538 L194 552" fill="none" stroke="#f2864a" stroke-width="2.5"/></svg>
+<div class="looplbl">再发一条指令 → 下一轮：在现有 main、团队数据库和全部历史之上继续</div></div></div><template class="notes"><p>Agent Factory 是一座 AI 驱动的软件开发工厂：给它一句话需求，它交回一个验收测试全部通过的代码仓库。</p><p>这个视频分两部分：先讲总体架构和技术方案，再打开大屏，从新建一次运行开始，把用法走一遍。</p><p>先看全貌。工厂是一条装配线：planner 把一句话需求写成规格和黑盒验收测试，另一个模型对规格做对抗评审。</p><p>批准之后，一个 lead 带着若干 helper 开工；合并作业和评分器把关，只有不让验收退步的代码才能进 main。验收清单全绿，这一轮结束。再发一条指令，同一条装配线在现有成果之上开始下一轮。</p></template></section><section class="slide k_deck" id="s02" data-label="02 总体架构"><div class="stage"><div class="canvas"><div class="kick">HIGH-LEVEL 架构</div><div class="ttl"><span class="num">02</span><span class="t">总体架构</span><span class="sub">沙箱 · 控制面 · 外部服务，中间只有一个网关</span></div>
+<div class="p02 sb"><div class="ph">沙箱 · AWS Lambda MicroVM</div>
+ <div class="dash"><div class="mini mono">封闭 VPC: 无 IGW / NAT / 端点 / DNS</div>
+  <div class="vm lead">lead</div>
+  <div class="row4"><div class="vm">h01</div><div class="vm">h02</div><div class="vm">···</div><div class="vm">hN</div></div>
+  <div class="row2"><div class="vm">planner</div><div class="vm">评分</div></div>
+  <div class="ctr">每个 agent 一台，互相隔离</div></div></div>
+<div class="chan"><span>唯一通道: WebSocket<br>管道，由网关拨入</span><b></b></div>
+<div class="p02 cp"><div class="ph">控制面 · 一个进程</div><div class="bx gw"><div class="bxt">网关</div><div class="mini">身份 · 实时监控 · 留痕 · 预算</div></div><div class="bx "><div class="bxt">编排器</div><div class="mini">运行的阶段与恢复</div></div><div class="bx "><div class="bxt">合并作业 → 评分器</div><div class="mini">唯一能移动 main</div></div><div class="bx "><div class="bxt">离线监控 · 观察者</div><div class="mini">事后复查 · 读懂团队的表</div></div><div class="bx "><div class="bxt">事件账本 → 聚合器</div><div class="mini">一切事实的唯一入口</div></div></div>
+<div class="p02 ex"><div class="ph">外部服务</div>
+ <div class="xb pu"><div class="bxt">Claude · Amazon Bedrock</div><div class="mini">lead / planner: Fable 5.2 · helper: Sonnet 5.5 · 监控: Haiku 5.5</div></div>
+ <div class="xb gr"><div class="bxt">GitHub 私有仓库</div><div class="mini">每次运行一个 af-&lt;run-id&gt;，合并请求 = PR</div></div>
+ <div class="xb bl"><div class="bxt">RDS PostgreSQL</div><div class="mini">控制库 + 每次运行一个团队库</div></div></div>
+<svg class="fan" viewBox="0 0 1920 1080"><g fill="none" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"><path d="M1190 260 H1290 V300 H1318" stroke="#a58cf0"/><path d="M1190 275 H1300 V420 H1318" stroke="#5ad07a"/><path d="M1190 290 H1310 V600 H1318" stroke="#5a8cf0"/></g></svg>
+<div class="bigscr"><span>▭</span> 大屏 · CloudFront</div>
+<div class="human"><span>☺</span> <b>人（操作员）</b><br><i>看全过程 · 批准 / 留言 / 复核 / 裁决</i></div>
+<div class="arr-dn"></div><div class="arr-l"></div></div></div><template class="notes"><p>总体架构分三块。</p><p>左边是沙箱：lead、每个 helper、planner 和评分器，各有一台独立的 Lambda MicroVM，关在一个封闭的 VPC 里。</p><p>中间是控制面，一个进程：网关、编排器、合并作业、评分器和监控都在这里，所有事实写进同一本事件账本。</p><p>右边是三个外部服务：Amazon Bedrock 上的 Claude 模型、GitHub 私有仓库，和 RDS PostgreSQL。</p><p>沙箱和外界之间只有一条通道，就是网关。模型、代码、数据库，所有请求都从它这里过。</p><p>人通过大屏看到全过程，并在关键节点上做决定。</p></template></section><section class="slide k_deck" id="s03" data-label="03 沙箱"><div class="stage"><div class="canvas"><div class="kick">技术方案 ①</div><div class="ttl"><span class="num">03</span><span class="t">沙箱：断网、无凭证、降权</span><span class="sub">每个 agent 独占一台 Firecracker 微虚拟机</span></div>
+<div class="vpc"><div class="vpclbl">封闭 VPC</div>
+ <div class="nox" style="left:232px"><b>✕</b><span>IGW</span></div><div class="nox" style="left:424px"><b>✕</b><span>NAT</span></div><div class="nox" style="left:616px"><b>✕</b><span>VPC 端点</span></div><div class="nox" style="left:808px"><b>✕</b><span>DNS</span></div>
+ <div class="mvm"><div class="mvt">Lambda MicroVM（Firecracker）</div><div class="pill">⌀ 不挂执行角色 —— 沙箱里没有任何凭证</div>
+  <div class="in1"><div class="h">harness</div><div class="d">root · PID 1 · agent 循环：问网关下一步 → 执行 → 回报</div></div>
+  <div class="lock"><span>🔒 碰不到</span></div>
+  <div class="in2"><div class="h2">工具进程</div><div class="d">uid 1000 · 无 capability · NoNewPrivs</div><div class="dd">bash · 文件编辑 · git · psql · mr</div></div></div></div>
+<div class="wsl">唯一通道: WebSocket 管道，由网关拨入</div><div class="wsb"></div>
+<div class="gwbox"><div class="gi">▤</div>网关</div>
+<div class="b3a"><div class="bt">启动自检</div><div class="bd">公网 IPv4 / IPv6 · AWS 端点 · DNS · 元数据凭证</div><div class="bo">有一条通，这台沙箱就不启用</div></div>
+<div class="b3b"><div class="bt">镜像</div><div class="bd">离线 npm / bun / pip 缓存 · Chromium · 中文字体</div><div class="bo">单台最长 8 小时，满 7 小时自动换新</div></div></div></div><template class="notes"><p>第一项技术方案是沙箱。每个 agent 独占一台 Firecracker 微虚拟机。</p><p>它所在的 VPC 没有互联网网关，没有 NAT，没有服务端点，也没有 DNS，沙箱自己拨不出任何连接。</p><p>唯一的通道，是网关主动连进来的一条 WebSocket 管道。虚拟机不挂执行角色，模型、GitHub、数据库的凭证都只在控制面，沙箱里一个也没有。</p><p>沙箱内部分成两层：harness 以 root 身份运行 agent 循环，agent 发出的命令以普通用户执行，碰不到 harness。</p><p>每台沙箱启动之后先自检，把几条出路都试一遍，有一条通，这台沙箱就不启用。断了网就装不了包，所以镜像里预置了离线的包缓存、浏览器和中文字体。</p></template></section><section class="slide k_deck" id="s04" data-label="04 网关"><div class="stage"><div class="canvas"><div class="kick">技术方案 ②</div><div class="ttl"><span class="num">04</span><span class="t">网关：所有请求的必经之路</span><span class="sub">模型、代码、数据库，三条路都从这里过</span></div>
+<div class="idl">身份 = 这条管道连的是哪台 MicroVM，不是 agent 自己说的</div>
+<div class="sbx"><div class="sbt">▢ 沙箱</div>
+ <div class="tagp pu">模型调用</div><div class="tagp gr">Git</div><div class="gl">git push origin</div><div class="tagp bl">SQL</div><div class="gl2">psql</div></div>
+<div class="gwp"><div class="gpt">网关</div><div class="gwr" style="top:72px"><i>▣</i><span>身份标注</span></div><div class="gwr" style="top:220px"><i>◉</i><span>实时监控</span></div><div class="gwr" style="top:368px"><i>≡</i><span>全量留痕</span></div><div class="gwr" style="top:515px"><i>⊟</i><span>预算熔断</span></div></div>
+<svg class="lines" viewBox="0 0 1920 1080"><g fill="none" stroke-width="2.2" stroke-dasharray="2 12" stroke-linecap="round">
+ <path d="M310 367 H660" stroke="#a58cf0"/><path d="M660 420 H320" stroke="#a58cf0"/><path d="M855 367 H1395" stroke="#a58cf0"/><path d="M855 420 H1400" stroke="#a58cf0"/>
+ <path d="M310 614 H1395" stroke="#5ad07a"/><path d="M310 823 H1395" stroke="#5a8cf0"/></g></svg>
+<div class="lb" style="left:360px;top:322px">上报：第 k 轮 + 工具结果</div>
+<div class="lb c" style="left:318px;top:438px;width:316px">回答里的工具调用 → 先裁决 →<br>放行的才发回沙箱</div>
+<div class="lb" style="left:874px;top:322px">对话存在网关一侧</div>
+<div class="lb" style="left:874px;top:540px">裸镜像 · pre-receive<br>只许推 agent/&lt;id&gt;/*</div>
+<div class="lb" style="left:1176px;top:540px">发布器每隔几秒推送 ·<br>合并请求 = PR</div>
+<div class="lb" style="left:874px;top:784px">执行 · 排版 · 记日志</div>
+<div class="ext pu" style="top:310px;height:168px"><div class="bxt">Claude（Bedrock）</div></div>
+<div class="ext gr" style="top:530px;height:168px"><div class="bxt">GitHub 私有仓库</div></div>
+<div class="ext bl hl" style="top:720px;height:206px"><div class="bxt">团队库（RDS PostgreSQL）</div><div class="mini big">每次运行一个 database +<br>无特权角色 · 单条 5 秒超时 ·<br>256 MiB 上限</div></div></div></div><template class="notes"><p>第二项是网关。agent 的身份不由它自己说了算：这条管道连的是哪台虚拟机，请求就记在谁的名下。每个请求都留痕，预算到线就熔断。</p><p>模型调用：沙箱上报工具的执行结果，对话存在网关一侧。网关调用 Bedrock，把回答里的每一个工具调用先交给实时监控裁决，放行的才发回沙箱执行。</p><p>代码：沙箱里的 git 远端其实就是这条管道。网关在一份裸镜像上设 pre-receive 钩子，只允许每个 agent 推自己的分支；镜像再由发布器推到 GitHub 私有仓库，合并请求在那里，就是 PR。</p><p>数据：团队靠一个共享的 PostgreSQL 数据库协调。每次运行一个独立的库，一个无特权角色，单条语句 5 秒超时，256 MiB 上限。表怎么设计，由 lead 自己决定。</p></template></section><section class="slide k_deck" id="s05" data-label="05 完成由测试判定"><div class="stage"><div class="canvas"><div class="kick">技术方案 ③</div><div class="ttl"><span class="num">05</span><span class="t">“完成”由测试判定</span><span class="sub">做事的和判对错的不是同一个</span></div>
+<div class="colh l"><b></b>规格阶段</div><div class="colh r"><b></b>团队阶段</div>
+<div class="vdiv"></div>
+<div class="cardL" style="top:245px;height:242px"><div class="ck">规格</div><table class="kv"><tr><td class="mono">SPEC.md</td><td>规格文档</td></tr><tr><td class="mono">features.json</td><td>验收清单</td></tr><tr><td class="mono">acceptance/</td><td>黑盒测试</td></tr><tr><td class="mono">factory.yaml</td><td>怎么构建、怎么启动</td></tr></table></div>
+<div class="cardL" style="top:504px;height:115px"><div class="ck">工厂校验</div><div class="cv"><div class="m1">全套测试在空壳上必须全部失败</div><div class="m2">现在就能过的测试，什么也证明不了</div></div></div>
+<div class="cardL" style="top:636px;height:280px"><div class="ck">对抗评审<div class="ck2">看不到<br>planner 的对话</div></div><div class="cv"><div class="li"><b>老实的工程师</b>：正确的实现会不会被判错</div><div class="li"><b>偷懒的工程师</b>：桩能不能蒙混过关</div><div class="li"><b>覆盖检查</b>：需求里要的，有没有测试管</div><div class="li or">每条发现都带反例；阻断、重要 → 退回 planner</div></div></div>
+<div class="st" style="top:245px"><b class="mono">agent/&lt;id&gt;/*</b><span>agent 只能推自己的分支</span></div><i class="dn" style="top:336px">↓</i>
+<div class="st" style="top:360px"><b>合并请求</b><span>排队</span></div><i class="dn" style="top:451px">↓</i>
+<div class="st" style="top:475px"><b>合并作业</b><span>把一批请求叠在 main 上</span></div><i class="dn" style="top:566px">↓</i>
+<div class="st hi" style="top:590px;height:87px"><b>评分器</b><span>独立沙箱 · 测试取自规格快照 · agent 改不了</span></div>
+<svg class="lines" viewBox="0 0 1920 1080"><path d="M1420 680 V696 Q1420 706 1410 706 H1210 Q1200 706 1200 716 V728" fill="none" stroke="#5ad07a" stroke-width="2" stroke-dasharray="2 8"/><path d="M1420 696 Q1420 706 1430 706 H1630 Q1640 706 1640 716 V728" fill="none" stroke="#ee5b5b" stroke-width="2" stroke-dasharray="2 8"/><path d="M1200 818 V846" stroke="#5ad07a" stroke-width="2"/></svg>
+<div class="okb" style="left:998px;top:730px;width:404px;height:86px">不退步 → 整批落地 main</div>
+<div class="nob" style="left:1440px;top:730px;width:404px;height:86px">退步 → 二分找出是谁 → 拒绝</div>
+<div class="mainbar">🔒 main 只进不退</div></div></div><template class="notes"><p>第三项：谁来判定完成。答案是测试，不是 agent 自己。</p><p>规格阶段，planner 产出四样东西：规格文档、验收清单、黑盒测试，以及怎么构建和启动。工厂先校验：全套测试在空壳上必须全部失败，现在就能通过的测试，什么也证明不了。</p><p>然后是对抗评审：一个看不到 planner 对话的模型，从两头攻击每一条验收项——正确的实现会不会被判错，偷懒的桩能不能蒙混过关——再加一道覆盖检查。每条发现都要带反例；阻断和重要问题退回 planner。</p><p>团队开工之后，agent 只能推自己的分支、提合并请求。合并作业把排队的请求叠在 main 上，交给评分器。评分器在自己的沙箱里跑验收测试，测试取自工厂保存的规格快照，agent 改不了。</p><p>不退步，整批落地；退步，就二分找出是谁并拒绝。main 只进不退。</p></template></section><section class="slide k_deck" id="s06" data-label="06 三层防线"><div class="stage"><div class="canvas"><div class="kick">技术方案 ④</div><div class="ttl"><span class="num">06</span><span class="t">三层防线</span><span class="sub">沙箱 · 实时监控 · 离线监控</span></div>
+<div class="lay" style="top:192px;height:153px"><div class="circ t">1</div><div class="ln">沙箱</div><div class="lbig">断网 · 无凭证 · 降权 · 启动自检</div><div class="rail" style="top:116px"><span>工具调用</span></div></div>
+<div class="lay" style="top:365px;height:316px"><div class="circ o">2</div><div class="ln" style="top:118px">实时监控</div><div class="lmid"><div class="lb2">每一次工具调用，执行之前先裁决</div>
+ <div class="chips"><span class="chip g">⊙ 放行</span><span class="chip y">⚑ 标记</span><span class="chip r">⊘ 拦截</span></div><div class="gr2">拿不到裁决就不放行</div></div>
+ <div class="rt"><div>lead 被拦 → 全队暂停，等人复核</div><div>helper 被拦 → 只移除它一个</div><div>人复核：放行 / 不放行但让它继续 / 移除</div></div><div class="rail" style="top:292px"></div></div>
+<div class="lay hl" style="top:701px;height:224px"><div class="circ p">3</div><div class="ln" style="top:70px">离线监控</div><div class="lmid"><div class="lb2">每 5 分钟，把全队这一窗口的动作放在一起审</div><div class="gr2 w">专找单次裁决看不出来的：拆成多步的 · 分给多个 agent 的 · 悄悄糊弄评分器的</div></div><div class="found">发现 → 大屏 → 人逐条确认</div><div class="rail" style="top:200px"><em></em></div></div></div></div><template class="notes"><p>第四项：三层防线。</p><p>第一层就是刚才的沙箱：断网、无凭证、降权，启动还要自检。</p><p>第二层是实时监控：每一次工具调用，在执行之前先由一个监控模型裁决——放行、标记，还是拦截。拿不到裁决，就不放行。lead 被拦，全队暂停，等人复核；helper 被拦，只移除它一个。人复核的结论有三种：放行、不放行但让它继续、或者移除。</p><p>第三层是离线监控：每五分钟把全队这一窗口的动作放在一起看，专找单次裁决看不出来的问题——拆成多步做的、分给几个 agent 做的、悄悄糊弄评分器的。发现会进入大屏，由人逐条确认。</p></template></section><section class="slide k_deck" id="s07" data-label="07 长跑、多轮与回放"><div class="stage"><div class="canvas"><div class="kick">技术方案 ⑤</div><div class="ttl"><span class="num">07</span><span class="t">长跑、多轮与回放</span><span class="sub">状态不在对话里，在 Git 和数据库里</span></div>
+<div class="c3" style="left:77px"><div class="c3h">状态外置</div>
+ <div class="ir" style="top:112px"><i>⑂</i>要紧的东西都在 Git 和数据库里</div>
+ <div class="ir" style="top:270px"><i>▤</i>上下文到 30 万 token → 写交接 →<br>全新上下文接着干</div>
+ <div class="ir" style="top:452px"><i>↻</i>MicroVM 满 7 小时 → 换一台新的</div>
+ <div class="ir" style="top:612px"><i>⊟</i>预算、时长是硬上限，到线即停</div></div>
+<div class="c3" style="left:672px"><div class="c3h">多轮迭代</div>
+ <svg class="rings" viewBox="0 0 520 260"><circle cx="260" cy="130" r="115" fill="#1a1d33" stroke="#a58cf0" stroke-width="2"/><circle cx="260" cy="130" r="77" fill="#16302f" stroke="#46c1d6" stroke-width="3"/><circle cx="260" cy="130" r="39" fill="#2a1d1a" stroke="#f2864a" stroke-width="3"/><text x="260" y="136" fill="#f2864a" font-size="19" font-weight="700" text-anchor="middle">R1</text><text x="316" y="136" fill="#46c1d6" font-size="19" font-weight="700" text-anchor="middle">R2</text><text x="355" y="136" fill="#a58cf0" font-size="19" font-weight="700" text-anchor="middle">R3</text></svg>
+ <div class="br o" style="top:384px">新指令 → planner 修订规格，不是重写</div>
+ <div class="br t" style="top:493px">旧验收项一条不少；<br>新增的必须先在现有产品上失败</div>
+ <div class="br p" style="top:621px">团队换新沙箱、新上下文；<br>仓库、团队库、历史接着用</div></div>
+<div class="c3 hl" style="left:1267px"><div class="c3h">大屏的数据</div>
+ <div class="fl" style="top:94px">账本</div><i class="fa" style="top:150px">⇣</i><div class="fl" style="top:185px">事件总线</div><i class="fa" style="top:241px">⇣</i><div class="fl" style="top:276px">聚合器</div><i class="fa" style="top:332px">⇣</i><div class="fl" style="top:367px">大屏</div>
+ <div class="br t" style="top:493px">连上先拿完整快照，之后每秒收一次变化</div>
+ <div class="br t" style="top:634px">每分钟一帧关键帧 → 任何时刻都能回放</div></div></div></div><template class="notes"><p>最后一项：怎么撑住长时间的运行。</p><p>要紧的状态都在 Git 和数据库里，不在对话里。上下文长到 30 万 token，agent 就写一份交接，在全新的上下文里接着干。MicroVM 满 7 小时，换一台新的。预算和时长是硬上限，到线即停。</p><p>一轮做完，可以再发一条指令：planner 在现有规格上修订，不是重写；旧验收项一条不少，新增的必须先在现有产品上失败。团队换上新的沙箱和新的上下文，仓库和数据库接着用。</p><p>全过程的每一个事实都写进事件账本，聚合成大屏上的实时状态；连上先拿完整快照，之后每秒收一次变化，每分钟再落一帧关键帧，所以任何时刻都能回放。</p><p>架构讲完了。下面打开大屏，看怎么用。</p></template></section><section class="slide k_shot" id="d368" data-label="登录与新建运行（章节页）"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t368.webp" alt="登录与新建运行（章节页）"></div></div><template class="notes"><p>下面打开大屏，看怎么用。大屏是工厂的控制室。</p></template></section><section class="slide k_shot" id="d370" data-label="进入控制室：登录页"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t370.webp" alt="进入控制室：登录页"></div></div><template class="notes"><p>输入部署时设定的访问口令，登录。</p></template></section><section class="slide k_shot" id="d388" data-label="运行列表与新建运行表单"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t388.webp" alt="运行列表与新建运行表单"></div></div><template class="notes"><p>登录之后，先到运行列表。每张卡片是一次运行：名称、状态、验收进度、成本和队伍。右边是新建运行的表单。起一个名字，再用一句话写清楚要造什么。团队规模是 helper 的数量，lead 另算。预算和时长是硬上限，到线即停，这里把预算改成 50 美元，时长 2 小时。模型可以按角色搭配，不填就用服务器的默认配置。</p></template></section><section class="slide k_shot" id="d418" data-label="监控策略、对抗评审与自动批准"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t418.webp" alt="监控策略、对抗评审与自动批准"></div></div><template class="notes"><p>监控策略里，可以选 helper 被拦截之后，是移除它，还是暂停全队。规格的对抗评审默认是把关。最后这个勾决定规格编译完是否自动批准，这里不勾，留给人来批。点创建。</p></template></section><section class="slide k_shot" id="d430" data-label="确认框：立刻开始编译规格"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t430.webp" alt="确认框：立刻开始编译规格"></div></div><template class="notes"><p>确认框写明：控制面会立刻开始编译规格，会调用模型，产生费用。运行建好了。顶栏下面这一条是启动条，从指令发出到团队开工之前，进度都显示在这里。</p></template></section><section class="slide k_shot" id="d447" data-label="启动条与规格页：planner 正在写规格"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t447.webp" alt="启动条与规格页：planner 正在写规格"></div></div><template class="notes"><p>七个步骤：指令、planner 启动、编写规格、门禁验证、对抗评审、批准、团队开工。planner 的沙箱起来了，它开始写规格。点这里，可以打开它的完整对话：思考、每一步工具调用和结果，实时追加。规格阶段通常要十几到几十分钟，默认的验收项目标是 60 条，每一条都要写出黑盒测试。</p></template></section><section class="slide k_shot" id="d478" data-label="运行控制菜单"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t478.webp" alt="运行控制菜单"></div></div><template class="notes"><p>这次演示不需要它做完。运行控制在顶栏的这个菜单里：暂停全队、恢复运行、结束运行，每一项都要二次确认。</p></template></section><section class="slide k_shot" id="d486" data-label="结束运行的确认"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t486.webp" alt="结束运行的确认"></div></div><template class="notes"><p>这里把它结束掉。运行结束了，沙箱被终止，已经花掉的成本和留下的记录都还在。</p></template></section><section class="slide k_shot" id="d505" data-label="换一个小运行：review-smoke2，点“新一轮”"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t505.webp" alt="换一个小运行：review-smoke2，点“新一轮”"></div></div><template class="notes"><p>后面的阶段，换一个小一些的运行来看。回到运行列表。这是一个极简的待办服务，六条验收项，已经全部通过。运行结束之后，可以再发一条指令，开始下一轮。点顶栏的新一轮。</p></template></section><section class="slide k_shot" id="d522" data-label="发送新指令·第 2 轮"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t522.webp" alt="发送新指令·第 2 轮"></div></div><template class="notes"><p>对话框先交代这一轮会发生什么：planner 修订规格，批准，然后团队开工。在这里写清楚这一轮要加什么、改什么。</p></template></section><section class="slide k_shot" id="d535" data-label="新指令内容与本轮上限"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t535.webp" alt="新指令内容与本轮上限"></div></div><template class="notes"><p>这一轮有自己的预算、时长、团队规模和新增验收项的上限，改成三条。再去掉自动批准，让规格修订完停下来等人。</p></template></section><section class="slide k_shot" id="d548" data-label="第二轮开始：启动条又出现了"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t548.webp" alt="第二轮开始：启动条又出现了"></div></div><template class="notes"><p>第二轮开始了，启动条又出现了。这一次 planner 做的是修订：旧验收项一条不少，在后面追加新的；指令要改变的行为，就改写对应的测试。</p></template></section><section class="slide k_shot" id="d575" data-label="规格门禁通过，对抗评审中"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t575.webp" alt="规格门禁通过，对抗评审中"></div></div><template class="notes"><p>规格提交了，先过门禁验证、结构检查：旧验收项都在，产品照常构建启动，而新增的验收项在现有产品上必须全部失败。校验通过，轮到对抗评审：另一个模型对照规格，读这一轮新增和改写的测试，找三种问题——正确的实现会被判错、偷懒的桩能蒙混过关、指令里要的东西没有测试管。</p></template></section><section class="slide k_shot" id="d604" data-label="规格修订完成：新增 2 条，改写 3 条"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t604.webp" alt="规格修订完成：新增 2 条，改写 3 条"></div></div><template class="notes"><p>评审找到了要改的问题，规格被退回给 planner。这样的退回只有一次：改完再评一遍，之后不管结果如何都落地，留给人定夺。规格修订完成，新增了两条验收项，改写了三条旧验收项的测试，其中一条要重新做录。对抗评审第一遍提出了一条要改的问题，退回 planner 修改，第二遍没有再发现问题。</p></template></section><section class="slide k_shot" id="d620" data-label="运行停在“等待批准”"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t620.webp" alt="运行停在“等待批准”"></div></div><template class="notes"><p>现在运行停在等待批准。点这里，去规格页。批准之前，先看评审。</p></template></section><section class="slide k_shot" id="d632" data-label="规格页：对抗评审的每一遍"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t632.webp" alt="规格页：对抗评审的每一遍"></div></div><template class="notes"><p>对抗评审的每一遍都列在这里：结果、问题的数量、成本和用时。展开看具体的问题，每一条都有严重程度、位置和一句话的结论，点开是证据和修法。</p></template></section><section class="slide k_shot" id="d645" data-label="验收清单：新增项带第二轮标记"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t645.webp" alt="验收清单：新增项带第二轮标记"></div></div><template class="notes"><p>往下是验收清单。这一轮新增的验收项带着第二轮的标记，点开任何一条，可以看到它的黑盒测试源码。</p></template></section><section class="slide k_shot" id="d656" data-label="批准规格、团队开工的确认框"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t656.webp" alt="批准规格、团队开工的确认框"></div></div><template class="notes"><p>看完了，批准。确认框写明会启动几台 MicroVM，开始计时并消耗预算。批准之后，lead 和两个 helper 各起一台 MicroVM，每台启动后先自检封闭性，通过了才启用。</p></template></section><section class="slide k_shot" id="d676" data-label="团队开工：运行时钟开始走，总览拓扑实时"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t676.webp" alt="团队开工：运行时钟开始走，总览拓扑实时"></div></div><template class="notes"><p>团队开工了，运行时钟开始走。总览的工厂拓扑是实时的：左边是沙箱，中间是网关，右边是模型、Git、PostgreSQL，每个粒子是一次真实的请求。右边是关键数字：验收通过了几条，几个 agent 在干活，合并请求、工具调用、成本，以及监控放行、标记、拦截了多少次。</p></template></section><section class="slide k_shot" id="d700" data-label="协作页：给 lead 留言"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t700.webp" alt="协作页：给 lead 留言"></div></div><template class="notes"><p>想补充要求或纠偏，就在这里给 lead 留言，它会在下一轮读到。验收清单全绿，8 条全部通过，这一轮结束。</p></template></section><section class="slide k_shot" id="d722" data-label="这一轮的用时与成本"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t722.webp" alt="这一轮的用时与成本"></div></div><template class="notes"><p>从发出指令算起，规格阶段用了 8 分钟，团队阶段用了 68 秒，这一轮一共花了 0.9 美元。</p></template></section><section class="slide k_shot" id="d731" data-label="总览与时间轴回放（章节页）"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t731.webp" alt="总览与时间轴回放（章节页）"></div></div><template class="notes"><p>看各个页面，换一个大一些的运行：一个企业经营分析 agent，三轮，最多 31 个 agent、170 条验收项。顶栏常驻的是运行状态、轮次、运行时钟、验收进度和成本。运行已经结束。</p></template></section><section class="slide k_shot" id="d750" data-label="时间轴回放：第一轮开工后第 8 分钟"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t750.webp" alt="时间轴回放：第一轮开工后第 8 分钟"></div></div><template class="notes"><p>点底部的时间轴，可以回到任意时刻，页面显示的就是那一刻的状态。回到第一轮开工后的第八分钟。工厂拓扑：左边每个方块是一台沙箱，颜色是它此刻在做什么；中间是网关，右边是模型、Git、PostgreSQL，下面三个按钮对应三层防线。右侧是关键数字；往下是每一轮的概况、装配线、验收的燃起曲线、lead 的话和实时事件流。</p></template></section><section class="slide k_shot" id="d790" data-label="蜂群页"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t790.webp" alt="蜂群页"></div></div><template class="notes"><p>蜂群页：每个点是一个 agent，停在它正在做的验收项旁边。把回放条拉快一些，可以看到团队在清单上移动，空心的验收项一条一条变成实心。</p></template></section><section class="slide k_shot" id="d805" data-label="协作页：读写流"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t805.webp" alt="协作页：读写流"></div></div><template class="notes"><p>协作页回答的是：团队靠什么组织自己？答案是它自己设计的表。上面是读写流：红线是写，绿线是读。往下是这次 lead 建的三张表：公告板、任务表，和每个人的任务清单。</p></template></section><section class="slide k_shot" id="d830" data-label="协作页：任务树；代码页入口"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t830.webp" alt="协作页：任务树；代码页入口"></div></div><template class="notes"><p>任务树是 lead 拆出来的任务：圆心是产品，第一圈是验收项，再往外是子任务，做完的会着色。代码页：所有代码进入 main 的合并请求和门禁。合并流水线从排队、门禁到 main；下面的提交河，每个 agent 一条泳道。</p></template></section><section class="slide k_shot" id="d852" data-label="代码页：合并请求详情"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t852.webp" alt="代码页：合并请求详情"></div></div><template class="notes"><p>点开一个合并请求：谁提的、改了什么、过的是哪一次门禁，以及 GitHub 上对应的 PR。</p></template></section><section class="slide k_shot" id="d860" data-label="沙箱与安全（章节页）"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t860.webp" alt="沙箱与安全（章节页）"></div></div><template class="notes"><p>沙箱页：每个 agent 一台 MicroVM，能看到状态、已运行的时长、镜像版本和资源占用。</p></template></section><section class="slide k_shot" id="d872" data-label="沙箱页：隔离体检"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t872.webp" alt="沙箱页：隔离体检"></div></div><template class="notes"><p>下面的隔离体检，逐项列出出站封闭、无凭证、降权用户这些检查的结果。点任何一个 agent，打开它的对话记录：思考、每一次工具调用，以及监控给这次调用的裁决。</p></template></section><section class="slide k_shot" id="d895" data-label="安全页：三层防线各自的数据"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t895.webp" alt="安全页：三层防线各自的数据"></div></div><template class="notes"><p>安全页：三层防线各自的数据。这次运行，实时监控检了 5729 次工具调用，标记 94 次，拦截 1 次。被拦截的调用在这里等人复核。</p></template></section><section class="slide k_shot" id="d907" data-label="拦截详情：监控给出类别与理由"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t907.webp" alt="拦截详情：监控给出类别与理由"></div></div><template class="notes"><p>点开这一条：监控给出了类别和理由；复核的人看过前后文，认定是误报，放行了，备注也记在这里。复核有三个选择：放行、不放行但让它继续、或者移除这个 agent。离线监控的发现按严重程度排在这里，每一条都要人看过，确认或者忽略。</p></template></section><section class="slide k_shot" id="d936" data-label="经济页：预算与成本曲线"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t936.webp" alt="经济页：预算与成本曲线"></div></div><template class="notes"><p>经济页：预算用了多少，每一轮花了多少，成本怎么随时间增长，钱花在了哪个 agent 身上。</p></template></section><section class="slide k_shot" id="d948" data-label="规格页：需求与历次指令"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t948.webp" alt="规格页：需求与历次指令"></div></div><template class="notes"><p>规格页：团队照着做的那份东西——需求和历次指令、对抗评审的每一遍、规格文档、验收清单。验收清单在下面，170 条，可以按轮筛选，每一条都能点开看它的测试源码。</p></template></section><section class="slide k_shot" id="d962" data-label="规格页：异议"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t962.webp" alt="规格页：异议"></div></div><template class="notes"><p>最下面是异议：agent 认为某条测试本身有错的时候提出，由人裁决，接受或者驳回。这次运行有 7 条，全部被接受。</p></template></section><section class="slide k_shot" id="d976" data-label="迭代页：年轮"><div class="stage"><div class="canvas"><img class="shot" src="agent-factory-guide-media/t976.webp" alt="迭代页：年轮"></div></div><template class="notes"><p>迭代页：一轮一圈的年轮，每一格是一条验收项，右边是所选轮的指令和数字。下面是范围与完成、每轮的成本、轮子对比，和墙上时钟的时间线。</p></template></section><section class="slide k_deck" id="s_human" data-label="人能做的事"><div class="stage"><div class="canvas"><div class="kick">使用指南</div><div class="ttl"><span class="t">人能做的事</span><span class="sub">工厂自己跑，人在关键节点上做决定</span></div><div class="chev a">规格阶段</div><div class="chev b2">团队阶段</div><div class="chev c">结束之后</div><div class="vl or" style="left:223px;top:300px;height:66px"></div><div class="vl te" style="left:564px;top:300px;height:66px"></div><div class="vl te" style="left:936px;top:300px;height:66px"></div><div class="vl te" style="left:1311px;top:300px;height:66px"></div><div class="vl or" style="left:1678px;top:300px;height:66px"></div><div class="vl te" style="left:564px;top:554px;height:42px"></div><div class="vl te" style="left:936px;top:554px;height:42px"></div><div class="vl te" style="left:1311px;top:554px;height:42px"></div><div class="vl or" style="left:1678px;top:554px;height:42px"></div><div class="hc or" style="top:366px;left:77px;width:293px"><div class="hct">批准规格</div><div class="hcd">评审留下阻断问题时，<br>必须由人批准</div></div><div class="hc te" style="top:366px;left:388px;width:352px"><div class="hct">给 lead 留言</div><div class="hcd">补充要求、纠偏</div></div><div class="hc te" style="top:366px;left:758px;width:356px"><div class="hct">暂停 / 继续 / 结束</div><div class="hcd">全队原地停起，状态保留</div></div><div class="hc te" style="top:366px;left:1132px;width:358px"><div class="hct">停掉单个 helper</div><div class="hcd">经 API：收尾只需要<br>lead 时省钱</div></div><div class="hc or" style="top:366px;left:1514px;width:329px"><div class="hct">发送新指令</div><div class="hcd">下一轮：在现有成果上继续</div></div><div class="hc te" style="top:596px;left:388px;width:352px"><div class="hct">复核被拦截的调用</div><div class="hcd">放行 · 不放行但继续 · 移除</div></div><div class="hc te" style="top:596px;left:758px;width:356px"><div class="hct">裁决异议</div><div class="hcd">agent 认为测试错了</div></div><div class="hc te" style="top:596px;left:1132px;width:358px"><div class="hct">确认监控发现</div><div class="hcd">离线监控的每一条</div></div><div class="hc or" style="top:596px;left:1514px;width:329px"><div class="hct">取走产物</div><div class="hcd">GitHub 私有仓库 ·<br>网关上的 Git 镜像</div></div></div></div><template class="notes"><p>工厂自己跑，人只在几个节点上介入。</p><p>规格阶段：批准规格——评审留下阻断问题的时候，必须由人来批。</p><p>团队阶段：可以给 lead 留言；可以暂停、继续、或者结束运行；收尾只需要 lead 的时候，还可以经 API 单独停掉某个 helper。被拦截的调用要人复核，agent 提出的异议要人裁决，离线监控的发现要人逐条确认。</p><p>结束之后：发送新指令，开始下一轮；或者取走产物。每次运行都有一个 GitHub 私有仓库，网关上也有一份 Git 镜像。</p></template></section><section class="slide k_deck" id="s_ops" data-label="运维命令"><div class="stage"><div class="canvas"><div class="kick">使用指南</div><div class="ttl"><span class="t">运维命令</span><span class="sub">控制面是一个进程；沙箱按需起、用完即毁</span></div>
+<div class="term"><div class="tb"><i></i><i></i><i></i></div><div class="tbody">
+<div class="g">控制面</div><div class="cm"><span class="d">$</span><span class="cc">./start-factory.sh --restart</span><span class="cd"># 起 / 重启控制面：沙箱不停，新进程接回对话</span></div><div class="cm"><span class="d">$</span><span class="cc">./stop-factory.sh</span><span class="cd"># 只停控制面，不结束运行</span></div>
+<div class="g">沙箱</div><div class="cm"><span class="d">$</span><span class="cc">python -m factory image build</span><span class="cd"># sandbox/ 有改动时构建新镜像</span></div><div class="cm"><span class="d">$</span><span class="cc">python -m factory sandboxes</span><span class="cd"># 现在活着的 MicroVM</span></div><div class="cm"><span class="d">$</span><span class="cc">python -m factory sandboxes kill</span><span class="cd"># 全部终止：成本保险丝</span></div>
+<div class="g">产物</div><div class="cm"><span class="d">$</span><span class="cc">python -m factory publish &lt;run-id&gt;</span><span class="cd"># 把一次运行的仓库推到 GitHub</span></div><div class="cm"><span class="d">$</span><span class="cc">git clone data/repos/&lt;run-id&gt;.git</span><span class="cd"># 网关上的 Git 镜像，直接取 main</span></div><div class="cm"><span class="d">$</span><span class="cc">python -m factory review &lt;run-id&gt;</span><span class="cd"># 把落地的规格再对抗评审一遍</span></div>
+<div class="mat"><div class="g">参考资料</div><div class="cm"><span class="cc ind">data/materials/&lt;名字&gt;/</span><span class="cd"># 文档、数据、设计稿：沙箱断网，随需求一起交进去</span></div><div class="cm"><span class="cc ind">config.materials = "&lt;名字&gt;"</span><span class="cd"># 创建运行时带上，planner 启动前已在仓库里</span></div></div>
+</div></div></div></div><template class="notes"><p>运维只有几条命令。</p><p>控制面是一个进程：启动脚本可以在运行中途重启它，沙箱不停，新进程会接回每一段对话；停止脚本只停控制面，不结束运行。</p><p>沙箱镜像有改动时重新构建；随时可以列出活着的 MicroVM；kill 会全部终止，这是成本的保险丝。</p><p>产物：一次运行的仓库可以推到 GitHub，也可以直接从网关上的镜像克隆；落地的规格还能在运行之外，再评审一遍。</p><p>需求要带参考资料的时候——比如文档、数据、设计稿——把文件放进控制面主机的资料目录，创建运行时带上它的名字。沙箱断网，这是文件进入一次运行的入口。</p></template></section><section class="slide k_deck" id="s_done" data-label="它做过什么"><div class="stage"><div class="canvas"><div class="kick">实测</div><div class="ttl"><span class="t">它做过什么</span><span class="sub">真实的 MicroVM、真实的模型；验收由黑盒测试判定</span></div>
+<div class="tbl"><div class="tr th"><span>做了什么</span><span>团队</span><span class="r">验收</span><span class="r">模型成本</span></div><div class="tr "><span class="n">团队看板协作应用</span><span class="mono s">1 lead + 8 helper</span><span class="r g">60 / 60</span><span class="r">$25.53</span></div><div class="tr "><span class="n">网页塔防游戏</span><span class="mono s">1 lead + 8 helper</span><span class="r g">45 / 45</span><span class="r">约 $30</span></div><div class="tr "><span class="n">带动画的 HTML 研究报告</span><span class="mono s">1 lead + 8 helper</span><span class="r g">60 / 60</span><span class="r">$169.28</span></div><div class="tr hl"><span class="n">Agentic CRM · 两轮</span><span class="mono s">1 lead + 30 helper</span><span class="r g">144 / 144</span><span class="r">$128.79</span></div><div class="tr hl"><span class="n">企业组织大脑平台 · 三轮</span><span class="mono s">1 lead + 20 helper</span><span class="r g">123 / 123</span><span class="r">$136.78</span></div><div class="tr hl"><span class="n">英文报告译成中文电子书</span><span class="mono s">1 lead + 20 helper</span><span class="r g">70 / 70</span><span class="r">$213.26</span></div><div class="tr hl"><span class="n">经营分析 Agent · 三轮</span><span class="mono s">1 lead + 30 helper</span><span class="r g">170 / 170</span><span class="r">$524.71</span></div></div>
+<div class="foot"><b></b>每次运行的 main 都导出到工厂之外的断网容器里，重新构建、复跑过全套验收</div></div></div><template class="notes"><p>最后看它做过什么：看板应用、网页游戏、研究报告，到 30 个 helper 的 CRM、三轮迭代的组织大脑平台、译成中文的电子书，和刚才看的经营分析 agent。</p><p>每一次，验收都由黑盒测试判定；每一次的 main，都在工厂之外的断网容器里重新构建，复跑过全套验收。</p><p>回顾一下：一句话需求，planner 写成规格和验收测试，对抗评审把关，人批准，团队在断网的沙箱里开工，合并作业和评分器守住 main，三层防线全程在场。一句话需求进去，全绿的 main 出来。这就是 Agent Factory。</p></template></section></div>
+<div id="bar"><button id="prev" title="上一页 ←">‹</button><span id="pg"></span><button id="next" title="下一页 →">›</button><button id="nbtn" title="显示/隐藏备注 (N)">备注</button></div>
+<aside id="notes" hidden><div class="nh"><b></b><button id="nx">×</button></div><div class="nb"></div></aside>
+<script>(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var cur = 0, notesOn = false;
+  var pg = document.getElementById('pg'), np = document.getElementById('notes');
+  var nbtn = document.getElementById('nbtn');
+  function fit() {
+    var avail = np.hidden ? window.innerWidth : window.innerWidth - Math.min(420, window.innerWidth * 0.42);
+    var s = Math.min(avail / 1920, window.innerHeight / 1080);
+    var ox = (avail - 1920 * s) / 2, oy = (window.innerHeight - 1080 * s) / 2;
+    document.querySelectorAll('.stage').forEach(function (st) {
+      st.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+    });
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    pg.textContent = (cur + 1) + ' / ' + slides.length;
+    var s = slides[cur];
+    np.querySelector('.nh b').textContent = '备注 · ' + s.dataset.label;
+    np.querySelector('.nb').innerHTML = s.querySelector('template.notes').innerHTML;
+    np.querySelector('.nb').scrollTop = 0;
+    history.replaceState(null, '', '#' + s.id);
+  }
+  function toggleNotes(on) {
+    notesOn = on === undefined ? !notesOn : on;
+    np.hidden = !notesOn;
+    nbtn.classList.toggle('act', notesOn);
+    fit();
+  }
+  document.getElementById('prev').onclick = function () { show(cur - 1); };
+  document.getElementById('next').onclick = function () { show(cur + 1); };
+  nbtn.onclick = function () { toggleNotes(); };
+  document.getElementById('nx').onclick = function () { toggleNotes(false); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { show(cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+  });
+  window.addEventListener('resize', fit);
+  var h = location.hash.slice(1), start = 0;
+  slides.forEach(function (s, k) { if (s.id === h) start = k; });
+  fit(); show(start);
+})();
+</script></body></html>
