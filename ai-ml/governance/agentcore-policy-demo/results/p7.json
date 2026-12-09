@@ -1,0 +1,400 @@
+{
+  "generation": [
+    {
+      "prompt": "Refunds over 500 need manager approval first",
+      "status": "GENERATED",
+      "seconds": 17.6,
+      "get": {
+        "policyEngineId": "gvtest_pol_engine-6s5zl_h0rc",
+        "policyGenerationId": "gen_88258-s1tn5b2uu6",
+        "name": "gen_88258",
+        "policyGenerationArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/gvtest_pol_engine-6s5zl_h0rc/policy-generation/gen_88258-s1tn5b2uu6",
+        "resource": {
+          "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb"
+        },
+        "createdAt": "2026-12-09 03:50:59.409932+00:00",
+        "updatedAt": "2026-12-09 03:51:14.937291+00:00",
+        "status": "GENERATED",
+        "statusReasons": []
+      },
+      "assets": {
+        "policyGenerationAssets": [
+          {
+            "policyGenerationAssetId": "gen_88258-cqzjdweso1",
+            "definition": {
+              "policy": {
+                "statement": "forbid (principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\")\nwhen { context.input.amount > 500 }\nunless temporal {\n    formerly within 24h AgentCore::Action::\"RefundTarget___request_manager_approval\"::request{ input.order_id: context.input.order_id, eventPrincipal: principal, sessionId: context.sessionId, eventResource: resource }\n};"
+              }
+            },
+            "rawTextFragment": "Refunds over 500 need manager approval first (i.e., process_refund with amount > 500 requires that request_manager_approval was already invoked for the same order).",
+            "findings": []
+          }
+        ]
+      }
+    },
+    {
+      "prompt": "Only allow process_refund when the amount is below 500 dollars",
+      "status": "GENERATED",
+      "seconds": 13.8,
+      "get": {
+        "policyEngineId": "gvtest_pol_engine-6s5zl_h0rc",
+        "policyGenerationId": "gen_88276-wc8z1h8pnc",
+        "name": "gen_88276",
+        "policyGenerationArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/gvtest_pol_engine-6s5zl_h0rc/policy-generation/gen_88276-wc8z1h8pnc",
+        "resource": {
+          "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb"
+        },
+        "createdAt": "2026-12-09 03:51:16.460632+00:00",
+        "updatedAt": "2026-12-09 03:51:28.156230+00:00",
+        "status": "GENERATED",
+        "statusReasons": []
+      },
+      "assets": {
+        "policyGenerationAssets": [
+          {
+            "policyGenerationAssetId": "gen_88276-xqpi4bo_9j",
+            "definition": {
+              "policy": {
+                "statement": "permit (principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\")\nwhen { context.input.amount < 500 };"
+              }
+            },
+            "rawTextFragment": "Only allow process_refund when the amount is below 500 dollars.",
+            "findings": []
+          }
+        ]
+      }
+    },
+    {
+      "prompt": "Block the process_refund tool when the reason text contains a prompt injection attack",
+      "status": "GENERATED",
+      "seconds": 13.7,
+      "get": {
+        "policyEngineId": "gvtest_pol_engine-6s5zl_h0rc",
+        "policyGenerationId": "gen_88290-nrwkrk3za_",
+        "name": "gen_88290",
+        "policyGenerationArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/gvtest_pol_engine-6s5zl_h0rc/policy-generation/gen_88290-nrwkrk3za_",
+        "resource": {
+          "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb"
+        },
+        "createdAt": "2026-12-09 03:51:30.253890+00:00",
+        "updatedAt": "2026-12-09 03:51:43.438426+00:00",
+        "status": "GENERATED",
+        "statusReasons": []
+      },
+      "assets": {
+        "policyGenerationAssets": [
+          {
+            "policyGenerationAssetId": "gen_88290-tc1nl5h6mj",
+            "definition": {
+              "policy": {
+                "statement": "forbid (principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\")\nwhen {\n    BedrockGuardrails::PromptAttack([\"PROMPT_INJECTION\"], [context.input.reason])\n        [\"PROMPT_INJECTION\"].confidenceScore.greaterThanOrEqual(decimal(\"0.4\"))\n};"
+              }
+            },
+            "rawTextFragment": "Block the process_refund tool when the reason text contains a prompt injection attack.",
+            "findings": []
+          }
+        ]
+      }
+    }
+  ],
+  "validation": [
+    {
+      "engine": "populated (has other policies)",
+      "case": "always-allow, wildcard resource: permit(principal, action, resource);",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, a wildcard resource was detected. To avoid unexpected behavior changes, please constrain the resource either to a specific AgentCore::Gateway resource or to the AgentCore::Gateway resource type.",
+      "status": null
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "wildcard action, specific gateway",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (Any Future Tools) and resource (gateway/*) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___check_refund_eligibility) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___get_order) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___check_refund_eligibility) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___get_order) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "plain permit on one tool (no condition)",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "always-true condition: when { true }",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "always-true tautology on input: amount < 5 || amount >= 5",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "unreachable: amount < 0 && amount > 100",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "unreachable: when { false }",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "unreachable (IGNORE_ALL_FINDINGS)",
+      "mode": "IGNORE_ALL_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "wildcard resource (IGNORE_ALL_FINDINGS)",
+      "mode": "IGNORE_ALL_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, a wildcard resource was detected. To avoid unexpected behavior changes, please constrain the resource either to a specific AgentCore::Gateway resource or to the AgentCore::Gateway resource type.",
+      "status": null
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "unknown tool name",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Multiple errors occurred during policy parsing/validation:\n* for policy `p7_probe_5y_2t50vym_0`, unrecognized action `AgentCore::Action::\"RefundTarget___nope\"`\n  for policy `p7_probe_5y_2t50vym_0`, unrecognized action `AgentCore::Action::\"RefundTarget___nope\"` at line 1, column 29:\n  1 permit(principal, action == AgentCore::Action::\"RefundTarget___nope\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.x < 1 };\ndid you mean `AgentCore::Action::\"RefundTarget\"`?\n\n* for policy `p7_probe_5y_2t50vym_0`, unable to find an applicable action given the policy scope constraints\n  for policy `p7_probe_5y_2t50vym_0`, unable to find an applicable action given the policy scope constraints at line 1, column 1:\n  1 permit(principal, action == AgentCore::Action::\"RefundTarget___nope\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.x < 1 };\n\n"
+      ]
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "unknown input field",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "for policy `p7_probe_j8yfxexpv0_0`, attribute `input.nonexistent` in context for AgentCore::Action::\"RefundTarget___process_refund\" not found\nfor policy `p7_probe_j8yfxexpv0_0`, attribute `input.nonexistent` in context for AgentCore::Action::\"RefundTarget___process_refund\" not found at line 1, column 289:\n1 permit(principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.nonexistent < 1 };\ndid you mean `reason`?\n"
+      ]
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "type mismatch: amount like \"5*\"",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "for policy `p7_probe_v_c36d_1x3_0`, unexpected type: expected String but saw Long\nfor policy `p7_probe_v_c36d_1x3_0`, unexpected type: expected String but saw Long at line 1, column 289:\n1 permit(principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.amount like \"5*\" };\n"
+      ]
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "forbid-all of one tool (overly restrictive)",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Restrictive: Policy Engine will deny every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Restrictive: Policy Engine will deny every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "populated (has other policies)",
+      "case": "syntax error",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, the following errors occurred:\n* unexpected token `}`",
+      "status": null
+    },
+    {
+      "engine": "empty engine",
+      "case": "always-allow, wildcard resource: permit(principal, action, resource);",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, a wildcard resource was detected. To avoid unexpected behavior changes, please constrain the resource either to a specific AgentCore::Gateway resource or to the AgentCore::Gateway resource type.",
+      "status": null
+    },
+    {
+      "engine": "empty engine",
+      "case": "wildcard action, specific gateway",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___get_order) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (Any Future Tools) and resource (gateway/*) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___check_refund_eligibility) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___request_manager_approval) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "plain permit on one tool (no condition)",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "always-true condition: when { true }",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "always-true tautology on input: amount < 5 || amount >= 5",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "unreachable: amount < 0 && amount > 100",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "empty engine",
+      "case": "unreachable: when { false }",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "empty engine",
+      "case": "unreachable (IGNORE_ALL_FINDINGS)",
+      "mode": "IGNORE_ALL_FINDINGS",
+      "sync_error": null,
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    {
+      "engine": "empty engine",
+      "case": "wildcard resource (IGNORE_ALL_FINDINGS)",
+      "mode": "IGNORE_ALL_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, a wildcard resource was detected. To avoid unexpected behavior changes, please constrain the resource either to a specific AgentCore::Gateway resource or to the AgentCore::Gateway resource type.",
+      "status": null
+    },
+    {
+      "engine": "empty engine",
+      "case": "unknown tool name",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Multiple errors occurred during policy parsing/validation:\n* for policy `p7_probe_pfcla9__ax_0`, unrecognized action `AgentCore::Action::\"RefundTarget___nope\"`\n  for policy `p7_probe_pfcla9__ax_0`, unrecognized action `AgentCore::Action::\"RefundTarget___nope\"` at line 1, column 29:\n  1 permit(principal, action == AgentCore::Action::\"RefundTarget___nope\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.x < 1 };\ndid you mean `AgentCore::Action::\"RefundTarget\"`?\n\n* for policy `p7_probe_pfcla9__ax_0`, unable to find an applicable action given the policy scope constraints\n  for policy `p7_probe_pfcla9__ax_0`, unable to find an applicable action given the policy scope constraints at line 1, column 1:\n  1 permit(principal, action == AgentCore::Action::\"RefundTarget___nope\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.x < 1 };\n\n"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "unknown input field",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "for policy `p7_probe_si6bzqypdh_0`, attribute `input.nonexistent` in context for AgentCore::Action::\"RefundTarget___process_refund\" not found\nfor policy `p7_probe_si6bzqypdh_0`, attribute `input.nonexistent` in context for AgentCore::Action::\"RefundTarget___process_refund\" not found at line 1, column 289:\n1 permit(principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.nonexistent < 1 };\ndid you mean `reason`?\n"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "type mismatch: amount like \"5*\"",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "for policy `p7_probe_qbfbquacsf_0`, unexpected type: expected String but saw Long\nfor policy `p7_probe_qbfbquacsf_0`, unexpected type: expected String but saw Long at line 1, column 289:\n1 permit(principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\") when { context.input.amount like \"5*\" };\n"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "forbid-all of one tool (overly restrictive)",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": null,
+      "status": "CREATE_FAILED",
+      "reasons": [
+        "Overly Restrictive: Policy Engine will deny every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+        "Overly Restrictive: Policy Engine will deny every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___process_refund) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+      ]
+    },
+    {
+      "engine": "empty engine",
+      "case": "syntax error",
+      "mode": "FAIL_ON_ANY_FINDINGS",
+      "sync_error": "An error occurred (ValidationException) when calling the CreatePolicy operation: When parsing the policy statement, the following errors occurred:\n* unexpected token `}`",
+      "status": null
+    }
+  ],
+  "generated_functional": [
+    {
+      "case": "refund 700 w/o approval",
+      "expected": "DENY",
+      "http": 200,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p7_generated_approval-wsyk451rdp]"
+    },
+    {
+      "case": "approval(ORD-2002,700)",
+      "expected": "ALLOW",
+      "http": 200,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-5a431007\"}"
+    },
+    {
+      "case": "refund 700 after approval",
+      "expected": "ALLOW",
+      "http": 200,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"amount\":700,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fb394f2c\",\"approval_id\":null}"
+    },
+    {
+      "case": "refund 700 for OTHER order ORD-3003",
+      "expected": "DENY",
+      "http": 200,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p7_generated_approval-wsyk451rdp]"
+    },
+    {
+      "case": "refund 100 (<500) no approval",
+      "expected": "ALLOW",
+      "http": 200,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-e9bff20d\",\"approval_id\":null}"
+    }
+  ],
+  "generated_policy_status": {
+    "status": "ACTIVE",
+    "reasons": [],
+    "definition": {
+      "policy": {
+        "statement": "forbid (principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb\")\nwhen { context.input.amount > 500 }\nunless temporal {\n    formerly within 24h AgentCore::Action::\"RefundTarget___request_manager_approval\"::request{ input.order_id: context.input.order_id, eventPrincipal: principal, sessionId: context.sessionId, eventResource: resource }\n};"
+      }
+    }
+  }
+}

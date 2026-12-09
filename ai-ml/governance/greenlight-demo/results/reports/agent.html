@@ -1,0 +1,522 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Agent</title><style>/* AWS Greenlight's tokens and components: inlined by the report (scripts/report/build.py) and
+   the review pages (scripts/alignment/page.py). Class names match scripts/common/components.py
+   and the component helpers in assets/report/report.js and assets/ui/shell.js. */
+:root {
+  --text-primary: #0f141a; --text-secondary: #333843; --text-muted: #73757d; --text-placeholder: #656871;
+  --link: #0066be; --control: #0065be; --control-stroke: #2a2e34; --pending: #8a9099; --identity: #232f3e;
+  --surface: #ffffff; --surface-subtle: #f8fafc; --border: #e8e8e8; --shadow: #0f141a1f;
+  --proposal-text: #43389b; --proposal-surface: #eeedfa; --decision-text: #92400e; --decision-surface: #fff5db;
+  --success-text: #227340; --success-surface: #e0f8e8; --failure-text: #b42318; --failure-surface: #fbe6e6;
+  --neutral-text: #475569; --neutral-surface: #f1f5f9;
+  --font-body: "Ember Modern Text", "Amazon Ember", -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Ember Modern Text", "Amazon Ember", "Amazon Ember Display", "Ember Modern Display", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Amazon Ember Mono", ui-monospace, Menlo, monospace;
+  --radius: 4px; --reading-width: 832px;
+  --space-2: 2px; --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px;
+}
+/* dark: the same roles, the canvas and text swapped, each status lightened on a dark tint */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-primary: #f1f3f5; --text-secondary: #c9ced6; --text-muted: #8a9099; --text-placeholder: #8a9099;
+    --link: #6cb4f5; --control: #6cb4f5; --control-stroke: #c9ced6; --pending: #73757d; --identity: #d9d9d9;
+    --surface: #0f141a; --surface-subtle: #161c24; --border: #2a2e34; --shadow: #00000066;
+    --proposal-text: #c3bdf2; --proposal-surface: #262046; --decision-text: #f2c46d; --decision-surface: #3a2a0c;
+    --success-text: #74d39a; --success-surface: #12301e; --failure-text: #f4978c; --failure-surface: #3d1815;
+    --neutral-text: #b8c2cf; --neutral-surface: #1f2731;
+  }
+}
+html { color-scheme: light dark; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Step bar: one tile per step, done (ticked), current (blue dot) or pending (grey dot), the
+   tiles sharing the reading width. */
+.step-bar { margin-top: var(--space-16); }
+.step-list { display: flex; flex-wrap: wrap; gap: var(--space-8); list-style: none; padding: 0; margin: 0; }
+.step { flex: 1 1 112px; min-width: 112px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); height: 34px; padding: 0 var(--space-12); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font: 400 12px/16px var(--font-body); color: var(--text-primary); }
+.step-current { background: var(--surface-subtle); }
+.step-pending { color: var(--text-secondary); }
+.step-label { color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.step-label:hover { text-decoration: underline; }
+.step-mark { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pending); }
+.step-current .step-mark { background: var(--link); }
+.step-done .step-mark { width: 10px; height: 5px; border-radius: 0; background: none; border-left: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: translateY(-2px) rotate(-45deg); }
+
+/* Page header: the title, with the updated time and the version picker on its right, then the lede. */
+.page-head { padding-top: var(--space-32); }
+.page-head-meta { display: flex; align-items: center; gap: var(--space-16); margin-left: auto; }
+.page-head-picker { position: relative; display: inline-flex; }
+.page-head-picker::after { content: ""; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.page-head-picker-select { appearance: none; -webkit-appearance: none; min-width: 100px; height: 34px; padding: 0 36px 0 var(--space-12); font: 500 12px/16px var(--font-body); color: var(--text-primary); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+.page-head-picker-select:hover { background: var(--surface-subtle); }
+.page-head-updated { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 12px/16px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
+.page-head-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) var(--space-16); margin-top: var(--space-12); }
+.page-head-title { font: 500 26px/33px var(--font-heading); color: var(--text-primary); }
+.page-head-title::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: var(--space-8); vertical-align: 0; border-radius: 2px; background: linear-gradient(var(--identity), var(--identity)) 4px 4px / 10px 10px, linear-gradient(var(--identity), var(--identity)) 0 0 / 2px 100%, linear-gradient(var(--identity), var(--identity)) 100% 0 / 2px 100%, linear-gradient(var(--identity), var(--identity)) 0 0 / 7px 2px, linear-gradient(var(--identity), var(--identity)) 100% 0 / 7px 2px, linear-gradient(var(--identity), var(--identity)) 0 100% / 7px 2px, linear-gradient(var(--identity), var(--identity)) 100% 100% / 7px 2px; background-repeat: no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page-head-action { margin-left: auto; font: 400 13px/20px var(--font-body); color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.page-head-action:hover { text-decoration: underline; }
+.page-head-lede { font: 400 15px/22px var(--font-body); color: var(--text-secondary); margin-top: var(--space-12); }
+.page-head-lede b { font-weight: 500; color: var(--decision-text); }
+
+/* List row: a title and its detail, a value or pill on the right, and a chevron when it opens
+   something. A linked row is clickable across its whole width. */
+.list-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-16); align-items: center; padding: var(--space-12) var(--space-16); min-height: 76px; border-top: 1px solid var(--border); }
+.list-row:first-child { border-top: 0; }
+.list-row-led { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--space-8); }
+.list-row-chevroned { grid-template-columns: minmax(0, 1fr) auto 16px; }
+.list-row-led.list-row-chevroned { grid-template-columns: 24px minmax(0, 1fr) auto 16px; }
+.list-row-lead { align-self: start; font: 500 12px/20px var(--font-body); color: var(--text-muted); }
+.list-row-title { display: block; font: 500 14px/20px var(--font-body); color: var(--text-primary); text-decoration: none; }
+a.list-row-title:hover { text-decoration: underline; }
+.list-row-linked { cursor: pointer; }
+.list-row-linked:hover { background: var(--surface-subtle); }
+.list-row-linked > .list-row-text > .list-row-title::after { content: ""; position: absolute; inset: 0; }
+.list-row-detail { font: 400 12px/16px var(--font-body); color: var(--text-secondary); margin-top: var(--space-4); }
+.list-row-detail a { position: relative; z-index: 1; color: var(--link); }
+.list-row-value { justify-self: end; font: 500 13px/20px var(--font-body); color: var(--text-primary); white-space: nowrap; }
+.list-row-chevron { justify-self: end; width: 7px; height: 7px; border-right: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: rotate(-45deg); }
+
+/* Pill: a status in words, never colour alone. One that holds a longer text (a label, a
+   passage) wraps within its column, between words, rather than running past the card. */
+.pill { display: inline-flex; align-items: center; min-height: 22px; max-width: 100%; padding: 3px var(--space-8); border-radius: var(--radius); font: 500 12px/16px var(--font-body); white-space: normal; overflow-wrap: break-word; vertical-align: middle; }
+.pill::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: var(--space-6); border-radius: 50%; background: currentColor; }
+.pill-proposal { color: var(--proposal-text); background: var(--proposal-surface); }
+.pill-decision { color: var(--decision-text); background: var(--decision-surface); }
+.pill-success { color: var(--success-text); background: var(--success-surface); }
+.pill-failure { color: var(--failure-text); background: var(--failure-surface); }
+.pill-neutral { color: var(--neutral-text); background: var(--neutral-surface); }
+/* Page notice: a decision pill held at the top of the window, its action on its right. */
+.page-notice { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-16); box-sizing: border-box; width: min(var(--reading-width), calc(100% - 2 * var(--space-32))); margin: var(--space-16) auto 0; padding: var(--space-8) var(--space-12); }
+
+/* Filter chips: one per filter or view, with its count; the chosen one outlined in blue. */
+.filter-chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.filter-chip { display: inline-flex; align-items: center; gap: var(--space-4); height: 34px; padding: 0 var(--space-12); font: 400 12px/16px var(--font-body); color: var(--text-primary); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; cursor: pointer; }
+.filter-chip:hover { background: var(--surface-subtle); }
+.filter-chip-selected { color: var(--link); border-color: var(--link); font-weight: 500; }
+.filter-chip-selected::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--link); }
+.filter-chip-empty { color: var(--text-muted); }
+.filter-chip-count { color: inherit; }
+
+/* Disclosure: a summary that opens what's under it, its chevron turning down when open. A row
+   disclosure's summary is a list row, whose own chevron turns. */
+.disclosure > .disclosure-summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-8); font: 400 13px/18px var(--font-body); color: var(--text-primary); }
+.disclosure > .disclosure-summary::-webkit-details-marker { display: none; }
+.disclosure > .disclosure-summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: rotate(-45deg); transition: transform .15s; }
+.disclosure[open] > .disclosure-summary::before { transform: rotate(45deg); }
+.disclosure-row > .disclosure-summary { display: block; }
+.disclosure-row > .disclosure-summary::before { content: none; }
+.disclosure-row > .disclosure-summary > .list-row { border-top: 0; }
+.disclosure-row[open] > .disclosure-summary .list-row-chevron { transform: rotate(45deg); }
+.disclosure-body { padding-top: var(--space-12); }
+.disclosure-row { border-top: 1px solid var(--border); }
+.disclosure-row:first-child { border-top: 0; }
+.disclosure-row > .disclosure-body { padding: 0 var(--space-16) var(--space-16); }
+
+/* Copy-reply panel: anchored to the bottom of the window, the reply under its Copy button. */
+.reply-panel { position: sticky; bottom: 0; margin-top: var(--space-32); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "copy . toggle" "text text text"; align-items: center; gap: var(--space-12) var(--space-16); padding: var(--space-16) var(--space-20); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 -8px 24px -16px var(--shadow); }
+.reply-panel-text { grid-area: text; margin: 0; font: 400 14px/20px var(--font-mono); color: var(--text-primary); white-space: pre-wrap; word-break: break-word; max-height: 40vh; overflow: auto; }
+.reply-panel-closed .reply-panel-text { display: none; }
+.reply-panel-copy { grid-area: copy; height: 36px; padding: 0 var(--space-32); font: 500 14px/20px var(--font-body); color: var(--surface); background: var(--text-primary); border: 0; border-radius: var(--radius); cursor: pointer; min-width: 252px; }
+.reply-panel-copy:disabled { color: var(--text-muted); background: var(--border); cursor: not-allowed; }
+.reply-panel-toggle { grid-area: toggle; width: 28px; height: 28px; background: none; border: 0; border-radius: var(--radius); cursor: pointer; display: grid; place-items: center; }
+.reply-panel-toggle::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: translateY(-2px) rotate(45deg); }
+.reply-panel-closed .reply-panel-toggle::before { transform: translateY(2px) rotate(-135deg); }
+
+/* Skeleton: grey lines standing in for content that's still being built. */
+.skeleton { display: grid; gap: var(--space-8); }
+.skeleton-line { display: block; height: 12px; border-radius: var(--radius); background: linear-gradient(90deg, var(--border), var(--neutral-surface), var(--border)); background-size: 200% 100%; animation: skeleton-shimmer 1.4s ease-in-out infinite; }
+.skeleton-line-short { width: 60%; }
+@keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-line { animation: none; } }
+
+/* Choice: a real radio button or checkbox with its label; a card choice is a whole option. A
+   choice of your own is a radio beside its text field. */
+.choice { display: flex; align-items: flex-start; gap: var(--space-8); cursor: pointer; }
+.choice-input { appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 1px solid var(--control-stroke); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
+.choice-input[type="radio"] { border-radius: 50%; }
+.choice-input[type="checkbox"] { border-radius: 2px; }
+.choice-input:checked { border-color: var(--control); }
+.choice-input[type="radio"]:checked::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--control); }
+.choice-input[type="checkbox"]:checked { background: var(--control); }
+.choice-input[type="checkbox"]:checked::before { content: ""; width: 8px; height: 4px; border-left: 2px solid var(--surface); border-bottom: 2px solid var(--surface); transform: translateY(-1px) rotate(-45deg); }
+.choice-input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.choice-label { display: block; min-width: 0; font: 400 14px/20px var(--font-body); color: var(--text-primary); }
+.choice-card { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--space-12) var(--space-8); align-content: start; padding: var(--space-20); }
+.choice-after { grid-column: 2; min-width: 0; }
+.choice-card:hover { background: var(--surface-subtle); }
+.choice-selected.choice-card { background: var(--surface-subtle); }
+.choice-own { display: flex; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-20); }
+.choice-own .choice-input { margin-top: 0; }
+.choice-text { flex: 1; min-width: 0; height: 36px; padding: 0 var(--space-12); font: 400 14px/20px var(--font-body); color: var(--text-primary); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.choice-text::placeholder { color: var(--text-placeholder); }
+
+*{box-sizing:border-box;margin:0}a{color:var(--link)}
+html{background:var(--surface);color:var(--text-primary);font-family:var(--font-body);font-size:14px;
+line-height:20px;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+.wrap{max-width:calc(var(--reading-width) + 2 * var(--space-32));margin:0 auto;padding:0 var(--space-32) 96px}
+.notice{font-size:13px;color:var(--text-muted);margin-top:var(--space-8)}
+section{margin-top:var(--space-32)}h2{font:400 16px/22px var(--font-heading);color:var(--text-secondary);
+margin-bottom:var(--space-12)}h2 .c{color:var(--text-muted);margin-left:var(--space-8)}
+.stack{display:grid;gap:var(--space-16)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-head{display:flex;align-items:baseline;gap:var(--space-12);padding:var(--space-16) var(--space-20);
+border-bottom:1px solid var(--border)}.card-head .pill{flex:none;max-width:50%;margin-left:auto;align-self:center}
+.rid{font-size:12px;font-weight:500;color:var(--text-muted);min-width:20px}
+.ctitle{font-weight:500;color:var(--text-primary)}
+.opts{display:grid;grid-template-columns:1fr 1fr}.opts>.choice-card+.choice-card{border-left:1px solid var(--border)}
+.option-summary{font-weight:500}
+blockquote{margin:var(--space-8) 0 0;font-size:13px;color:var(--text-secondary)}
+.from{display:block;font-size:12px;line-height:16px;color:var(--text-muted);margin-top:var(--space-4)}
+.choice-own{border-top:1px solid var(--border)}
+input[type=text]{font:inherit;color:var(--text-primary);height:36px;padding:0 var(--space-12);
+border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+input[type=text]::placeholder{color:var(--text-placeholder)}
+.foot{padding:var(--space-16) var(--space-20);border-top:1px solid var(--border)}.foot b{font-weight:500;color:var(--text-primary)}
+.effect{margin-top:var(--space-8);padding:var(--space-8) var(--space-12);border:1px solid var(--border);
+border-radius:var(--radius);background:var(--surface-subtle);font-size:13px}.effect b{color:var(--link);font-weight:500}
+.alt{margin-top:var(--space-12);display:none}.alt.show{display:flex}.alt input{flex:1}
+.rows .list-row-value{white-space:normal;text-align:right}.rows .list-row-detail blockquote{font-size:12px}
+.settled{font-weight:500;color:var(--text-primary)}.rows .alt{grid-column:1/-1}
+.link{font:inherit;font-size:13px;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.link.on{color:var(--text-primary);font-weight:500;text-decoration:none}
+.ref{margin-top:48px;padding-top:var(--space-24);border-top:1px solid var(--border)}
+.ref .disclosure+.disclosure,section .disclosure+.disclosure{margin-top:var(--space-12)}
+.ref ul{margin-top:var(--space-8)}.ref li{margin-top:var(--space-4)}.why{color:var(--text-muted)}
+.disclosure-summary .c{color:var(--text-muted)}.disclosure>.disclosure-body>.card{margin-top:var(--space-4)}
+@media (max-width:760px){.opts{grid-template-columns:1fr}
+.opts>.choice-card+.choice-card{border-left:0;border-top:1px solid var(--border)}}
+
+.picks{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.picks .list-row{min-height:76px;padding:var(--space-16)}
+.picks .list-row-title{color:var(--pick-title,var(--text-muted))}.picks .list-row-detail{color:var(--text-muted)}
+.picks .list-row[data-picked]{background:var(--border)}
+.picks .list-row[data-picked] .list-row-title{color:var(--text-primary)}
+.picks .list-row[data-picked] .list-row-detail{color:var(--text-secondary)}
+.pick-mark{display:inline-block;width:10px;height:5px;margin-right:var(--space-4);
+border-left:1.5px solid var(--text-primary);border-bottom:1.5px solid var(--text-primary);
+transform:translateY(-2px) rotate(-45deg)}
+
+.picks{--pick-title:#565b5e}
+@media (prefers-color-scheme:dark){.picks{--pick-title:#8a9099}}
+</style></head><body><div class=wrap><nav class=step-bar aria-label=Steps><ol class=step-list><li class='step step-done' data-step='agent'><a class=step-label href='agent.html'>Agent</a><span class=step-mark aria-hidden=true></span></li><li class='step step-current' data-step='sources' aria-current=step><a class=step-label href='sources.html'>Sources</a><span class=step-mark aria-hidden=true></span></li><li class='step step-pending' data-step='clarifications'><span class=step-label>Clarifications</span><span class=step-mark aria-hidden=true></span></li><li class='step step-pending' data-step='decisions'><span class=step-label>Decisions</span><span class=step-mark aria-hidden=true></span></li><li class='step step-pending' data-step='approval'><span class=step-label>Approval</span><span class=step-mark aria-hidden=true></span></li><li class='step step-pending' data-step='enforcement'><span class=step-label>Enforcement</span><span class=step-mark aria-hidden=true></span></li></ol></nav><header class=page-head><div class=page-head-title-row><h1 class=page-head-title>Agent</h1></div><p class=page-head-lede>Pick your account and agent details. Answer each question in your terminal; this page shows what each one offers and ticks your answer.</p></header><section><h2>Account</h2><div class=picks><div class='list-row' data-picked aria-current=true><div class=list-row-text><p class=list-row-title>gvtest</p><div class=list-row-detail>ACCOUNT · us-east-1</div></div><div class=list-row-value><span class=pick-mark role=img aria-label=Picked></span></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>Create a new account</p><div class=list-row-detail>new AWS account with $100 in free credits</div></div><div class=list-row-value></div></div></div></section><section><h2>AgentCore Gateway, Strands Box, or No Target</h2><div class=picks><div class='list-row' data-picked aria-current=true><div class=list-row-text><p class=list-row-title>AgentCore Gateway</p></div><div class=list-row-value><span class=pick-mark role=img aria-label=Picked></span></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>Strands Box</p></div><div class=list-row-value></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>No Target</p></div><div class=list-row-value></div></div></div></section><section><h2>Gateway</h2><div class=picks><div class='list-row' data-picked aria-current=true><div class=list-row-text><p class=list-row-title>greenlightdemo-helpdesk-gateway</p><div class=list-row-detail>9 tools · policy engine</div></div><div class=list-row-value><span class=pick-mark role=img aria-label=Picked></span></div></div></div></section><section><h2>Runtime</h2><div class=picks><div class='list-row'><div class=list-row-text><p class=list-row-title>Type its ARN</p><div class=list-row-detail>arn:aws:bedrock-agentcore:&lt;region&gt;:&lt;account&gt;:runtime/&lt;id&gt;</div></div><div class=list-row-value></div></div><div class='list-row' data-picked aria-current=true><div class=list-row-text><p class=list-row-title>Skip</p><div class=list-row-detail>a later check asks for it</div></div><div class=list-row-value><span class=pick-mark role=img aria-label=Picked></span></div></div></div></section><section><h2>Results bucket</h2><div class=picks><div class='list-row'><div class=list-row-text><p class=list-row-title>evp-models-ACCOUNT-us-east-1</p></div><div class=list-row-value></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>cdk-hnb659fds-assets-ACCOUNT-us-east-1</p></div><div class=list-row-value></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>opus55-showcase-gallery-ACCOUNT</p></div><div class=list-row-value></div></div><div class='list-row'><div class=list-row-text><p class=list-row-title>Create a bucket for AWS Greenlight</p><div class=list-row-detail>greenlight-results-ACCOUNT-us-east-1: private, encrypted, results expire after 30 days, gone 30 days later</div></div><div class=list-row-value></div></div><div class='list-row' data-picked aria-current=true><div class=list-row-text><p class=list-row-title>greenlight-results-ACCOUNT-us-east-1</p></div><div class=list-row-value><span class=pick-mark role=img aria-label=Picked></span></div></div></div></section></div><script src=steps.js></script><script>// AWS Greenlight's page shell, inlined by the report (scripts/report/build.py), every review
+// page (scripts/alignment/page.py) and the overview (scripts/project/overview.py) after steps.js,
+// the session's steps that project.steps writes beside the pages: the step bar, the open page
+// following the session, and, while the page is in the session's tab (or, with none open, the
+// steps are live), steps.js read again every few seconds, the page reloaded, keeping the
+// reader's place, only once it changed. A page in a tab the steps no longer name says the
+// session ended and stops.
+"use strict";
+
+// The session's steps as steps.js gives them, or null without it (the copy saved with a version).
+function sessionOf(found) {
+  return found && Array.isArray(found.steps) ? found : null;
+}
+
+const greenlightSession = sessionOf(window.greenlightSteps);
+
+// The steps, each { label, state: "done" | "current" | "pending", href }: a step links to its
+// page only when it has one. The same markup as scripts/common/components.py's step_bar.
+function stepBar(steps) {
+  const bar = document.createElement("nav");
+  bar.className = "step-bar";
+  bar.setAttribute("aria-label", "Steps");
+  const list = bar.appendChild(document.createElement("ol"));
+  list.className = "step-list";
+  for (const step of steps) {
+    const tile = list.appendChild(document.createElement("li"));
+    tile.className = { done: "step step-done", current: "step step-current", pending: "step step-pending" }[step.state];
+    if (step.key) tile.dataset.step = step.key;
+    if (step.state === "current") tile.setAttribute("aria-current", "step");
+    const label = tile.appendChild(document.createElement(step.href ? "a" : "span"));
+    label.className = "step-label";
+    if (step.href) label.setAttribute("href", step.href);
+    label.textContent = step.label;
+    const mark = tile.appendChild(document.createElement("span"));
+    mark.className = "step-mark";
+    mark.setAttribute("aria-hidden", "true");
+  }
+  return bar;
+}
+
+// Each panel is kept by a key of its own rather than its place, so a panel added or removed
+// between reloads never reopens another: its summary's words, with how many
+// panels before it on the page (the same route, as the hash must match) have the same words.
+function panelKeys(panels) {
+  const seen = new Map();
+  return panels.map((panel) => {
+    // a panel whose summary holds a count that changes names its own key
+    const summary = panel.querySelector(":scope > summary");
+    const words = panel.dataset.key || (summary ? summary.textContent.trim() : "");
+    const nth = seen.get(words) || 0;
+    seen.set(words, nth + 1);
+    return `${words}#${nth}`;
+  });
+}
+
+// What can hold focus, by its place on the page; the step bar's tiles aren't counted, as the
+// bar can change between reloads: a tile's focus is kept by its step instead.
+function focusables() {
+  return [...document.querySelectorAll("a[href], button, input, select, textarea, summary")].filter((item) => !item.closest(".step-bar"));
+}
+
+function visiblyFocused(item) {
+  try { return item.matches(":focus-visible"); } catch { return false; }
+}
+
+// Once the session's step has moved past the one this page shows, the page goes to that step's
+// page, if it has one. `seen` is the step when the tab opened this page: until it changes, a
+// page opened to look back (a step's tile, the terminal's link) stays.
+function followSession(session, shown, seen) {
+  const keys = session.steps.map((item) => item.key);
+  const now = keys.indexOf(session.current);
+  const target = now >= 0 ? session.steps[now].href : null;
+  if (session.current === seen || now <= keys.indexOf(shown) || !target) return false;
+  location.replace(target);
+  return true;
+}
+
+// The page the session last asked its tab to show (common.browser), once it's newer than the
+// one this tab has seen: `seenShow`, the request when the tab opened this page, or the overview's
+// own time, so it never goes to an earlier session's page.
+function followShow(session, seenShow) {
+  const show = session.show;
+  if (!show || !(show.at > seenShow) || location.pathname.split("/").pop() === show.page) return false;
+  location.replace(show.page);
+  return true;
+}
+
+// What of the session this page shows, and its own file's stamp: a reload changes the page only
+// once one of them changed.
+function shownOf(session) {
+  if (!session) return null;
+  const own = (session.pages || {})[location.pathname.split("/").pop()] || null;
+  return JSON.stringify([session.live, session.current, session.show, session.steps, own]);
+}
+
+// steps.js read again, past the browser's cache; `then` gets the steps, or null when it can't
+// be read.
+function readSteps(then) {
+  const script = document.createElement("script");
+  script.src = `steps.js?t=${Date.now()}`;
+  script.onload = () => { script.remove(); then(sessionOf(window.greenlightSteps)); };
+  script.onerror = () => { script.remove(); then(null); };
+  document.head.appendChild(script);
+}
+
+// Back where the reload found it: each panel open or closed, the page's own state, the
+// scroll, and focus. A panel written open or closed unlike the page the reader left (a new
+// recommendation's sources) stays as written now.
+function placeBack(kept, restore) {
+  const panels = [...document.querySelectorAll("details")];
+  const wanted = new Set(kept.open || []);
+  const closed = new Set(kept.closed || []);
+  const writtenOpen = kept.written ? new Set(kept.written) : null;
+  panelKeys(panels).forEach((key, index) => {
+    if (writtenOpen && writtenOpen.has(key) !== panels[index].hasAttribute("data-open")) return;
+    if (wanted.has(key)) panels[index].open = true;
+    else if (closed.has(key)) panels[index].open = false;
+  });
+  restore(kept.own);
+  window.scrollTo(0, kept.scroll || 0);
+  const tile = kept.step ? document.querySelector(`.step-bar [data-step="${CSS.escape(kept.step)}"] a`) : null;
+  const focused = tile || (kept.focus === null ? null : focusables()[kept.focus]);
+  if (!focused) return;
+  focused.focus({ preventScroll: true });
+  if (kept.caret && typeof focused.setSelectionRange === "function") focused.setSelectionRange(...kept.caret);
+}
+
+// The reader's place, for placeBack after the reload.
+function placeOf(seen, seenShow, keep) {
+  const panels = [...document.querySelectorAll("details")];
+  const keys = panelKeys(panels);
+  const active = document.activeElement;
+  const text = Boolean(active && active.matches("input[type=text], textarea"));
+  // focus a reader sees: a text field's, or one reached by keyboard
+  const index = active && (text || visiblyFocused(active)) ? focusables().indexOf(active) : -1;
+  const tile = active && visiblyFocused(active) ? active.closest(".step-bar [data-step]") : null;
+  return {
+    address: location.hash,
+    scroll: window.scrollY,
+    open: keys.filter((_, at) => panels[at].open),
+    closed: keys.filter((_, at) => !panels[at].open),
+    written: keys.filter((_, at) => panels[at].hasAttribute("data-open")),
+    seen,
+    seenShow,
+    own: keep(),
+    focus: index >= 0 ? index : null,
+    step: tile ? tile.dataset.step : null,
+    caret: text ? [active.selectionStart, active.selectionEnd] : null,
+  };
+}
+
+// A tab's id as common.browser makes it.
+const TAB_ID = /^[0-9a-f]{16}$/;
+// A page that said its session ended reads the steps every few seconds for this long, its
+// session likely to go on soon after (another conversation's turn), then once a minute: it
+// still follows its session when that goes on, at little cost while it waits.
+const ENDED_SOON_MS = 10 * 60 * 1000;
+const ENDED_READ_EVERY_MS = 60 * 1000;
+
+// The tab this page is in, as the steps name it (common.browser): the one its address names
+// (`?tab=`, which a page that ended gives its links), else the one the browser tab held before
+// (kept in its session storage, by project, where the browser keeps it across pages), else
+// `given` (the overview's own), else the one the steps name now; null with none. A tab the steps
+// named before and no longer do is a past session's.
+function tabOf(key, given) {
+  const asked = /[?&]tab=([^&#]*)/.exec((location && location.search) || "");
+  let kept = null;
+  try { kept = sessionStorage.getItem(key); } catch { kept = null; }
+  const named = greenlightSession && greenlightSession.tab ? greenlightSession.tab.id : null;
+  const tab = [asked && asked[1], kept, given, named].find((id) => id && TAB_ID.test(id)) || null;
+  if (tab) {
+    try { sessionStorage.setItem(key, tab); } catch { /* the tab is still this page's */ }
+  }
+  return tab;
+}
+
+// Whether the steps name another tab than this page's: the session's page is there now.
+function endedFor(session, tab) {
+  return Boolean(session && session.tab && session.tab.id !== tab);
+}
+
+// Said once the steps name another tab: this page no longer follows the session.
+function endedNotice(session) {
+  const notice = document.createElement("div");
+  notice.className = "pill pill-decision page-notice";
+  notice.setAttribute("role", "status");
+  notice.append(session.tab.reopened
+    ? "This page moved to a new tab, which follows the session now."
+    : "This session has ended: this page no longer updates.");
+  return notice;
+}
+
+// Once the page ended: its links to the pages beside it name its tab (`?tab=`), so a page one
+// opens in this browser tab is a past session's too, whether or not the browser keeps session
+// storage across pages.
+function keepLinksEnded(tab) {
+  for (const link of document.querySelectorAll("a[href]")) {
+    const href = link.getAttribute("href");
+    if (/^[\w.-]+\.html(#.*)?$/.test(href)) link.setAttribute("href", href.replace(/(#.*)?$/, `?tab=${tab}$1`));
+  }
+}
+
+// The page no longer follows the session: it says so, and its links stay with its tab.
+function endHere(session, tab) {
+  document.body.prepend(endedNotice(session));
+  if (tab) keepLinksEnded(tab);
+}
+
+// Said once the page changed but can't reload keeping the reader's place: stays until Reload.
+function changedNotice() {
+  const notice = document.createElement("div");
+  notice.className = "pill pill-decision page-notice";
+  notice.setAttribute("role", "status");
+  notice.append("This page has changed. Reload to see it (your picks on this page will be lost).");
+  const reload = notice.appendChild(document.createElement("button"));
+  reload.type = "button";
+  reload.className = "page-head-action";
+  reload.textContent = "Reload";
+  reload.addEventListener("click", () => location.reload());
+  return notice;
+}
+
+// Reads steps.js every `milliseconds` while the page is open. Once what the page shows of it
+// changed, the page goes where the session asks, or reloads, keeping its place; never while
+// text is being typed, as a reload drops what's typed during it. When the place can't be kept
+// (no session storage), a reload would drop the reader's picks: the page says it changed,
+// once, with Reload, and still goes where the session asks. Once the steps name another tab
+// than `tab`, the page waits (it goes nowhere and doesn't reload) and reads them again: still
+// another, it says the session ended, and goes on reading; its own again (a browser that didn't
+// open the new tab, whose record was put back), it goes on. Named again once it said so (its
+// session went on, after another's), it goes to a newer page its session shows, or reloads
+// keeping its place, once nothing is being typed. `elsewhere`: the steps named another as the
+// page loaded, and it said so then.
+function watchSession(milliseconds, tab, step, placeKey, seen, seenShow, keep, elsewhere = false) {
+  const loaded = shownOf(greenlightSession);
+  let typing = false;
+  let reading = false;
+  let noticed = false;
+  let away = elsewhere;
+  let ended = elsewhere;
+  let endedAt = elsewhere ? Date.now() : null;
+  let lastRead = 0;
+  document.addEventListener("input", (event) => { if (event.target.matches("input[type=text], textarea")) typing = true; });
+  const timer = setInterval(() => {
+    if (reading) return;
+    const now = Date.now();
+    // a clock set back (now before the last read) is due a read, as one that moved on is
+    if (ended && now - endedAt >= ENDED_SOON_MS && now >= lastRead && now - lastRead < ENDED_READ_EVERY_MS) return;
+    lastRead = now;
+    const typed = typing;
+    typing = false;
+    reading = true;
+    readSteps((fresh) => {
+      reading = false;
+      if (endedFor(fresh, tab)) {
+        if (away && !ended) {
+          ended = true;
+          endedAt = Date.now();
+          endHere(fresh, tab);
+        }
+        away = true;
+        return;
+      }
+      if (ended && fresh) {
+        // typed before the read or while it was out: wait for the next
+        if (typed || typing) return;
+        clearInterval(timer);
+        if (followShow(fresh, seenShow)) return;
+        try {
+          sessionStorage.setItem(placeKey, JSON.stringify(placeOf(seen, seenShow, keep)));
+        } catch { /* reloaded without the reader's place, as a page without session storage is */ }
+        location.reload();
+        return;
+      }
+      away = false;
+      // typed before the read or while it was out: never reload over it
+      if (!fresh || typed || typing || shownOf(fresh) === loaded) return;
+      if (followShow(fresh, seenShow) || (step && followSession(fresh, step, seen))) return;
+      try {
+        sessionStorage.setItem(placeKey, JSON.stringify(placeOf(seen, seenShow, keep)));
+      } catch {
+        if (!noticed) document.body.prepend(changedNotice());
+        noticed = true;
+        return;
+      }
+      location.reload();
+    });
+  }, milliseconds);
+}
+
+// What a page does with the session once it has rendered: `step`, the step it shows (null for
+// the overview, before them, which goes only where the session asks); `live`, whether it watches
+// the session with no tab named (by default, while the steps are live), as a page in the named
+// tab always does; `since` and `tab`, the overview's time and tab; `keep()` and `restore(kept)`,
+// its own state across a reload.
+function greenlightShell({ step, live = Boolean(greenlightSession && greenlightSession.live), since = null, tab = null, keep = () => null, restore = () => {} }) {
+  const placeKey = `greenlight-place:${location.pathname}`;
+  // by the folder steps.js is read from, the project's: a tab is one project's, whatever
+  // page, view (`#/proposal/policies`) or `?tab=` its address has
+  const folder = (document.baseURI || "").split("#")[0].split("?")[0].replace(/[^/]*$/, "");
+  const own = tabOf(`greenlight-tab:${folder}`, tab);
+  const ended = endedFor(greenlightSession, own);
+  let kept = null;
+  try {
+    kept = JSON.parse(sessionStorage.getItem(placeKey) || "null");
+    sessionStorage.removeItem(placeKey);
+  } catch { kept = null; }
+  const seen = kept ? kept.seen : greenlightSession && greenlightSession.current;
+  const asked = greenlightSession && greenlightSession.show ? greenlightSession.show.at : 0;
+  const seenShow = kept ? kept.seenShow : since !== null ? since : asked;
+  if (greenlightSession) {
+    if (!ended && (followShow(greenlightSession, seenShow) || (step && followSession(greenlightSession, step, seen)))) return;
+    const bar = document.querySelector(".step-bar");
+    if (bar) bar.replaceWith(stepBar(greenlightSession.steps));
+  }
+  if (kept && kept.address === location.hash) placeBack(kept, restore);
+  // loaded as a past session's page: it says so, and its links keep to its tab, right away
+  if (ended) endHere(greenlightSession, own);
+  const named = Boolean(greenlightSession && greenlightSession.tab);
+  if (named || live) watchSession(5000, own, step, placeKey, seen, seenShow, keep, ended);
+}
+</script><script>greenlightShell({ step: "agent" });</script></body></html>

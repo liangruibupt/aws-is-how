@@ -1,0 +1,142 @@
+{
+  "G2_applyguardrail": {
+    "cases": 38,
+    "actual_units": {
+      "topicPolicyUnits": 38,
+      "contentPolicyUnits": 38,
+      "wordPolicyUnits": 38,
+      "sensitiveInformationPolicyUnits": 38,
+      "sensitiveInformationPolicyFreeUnits": 38,
+      "contextualGroundingPolicyUnits": 5,
+      "contentPolicyImageUnits": 0,
+      "automatedReasoningPolicyUnits": 0,
+      "automatedReasoningPolicies": 0
+    },
+    "estimated_units_from_chars": {
+      "topicPolicyUnits": 38,
+      "contentPolicyUnits": 38,
+      "wordPolicyUnits": 38,
+      "sensitiveInformationPolicyUnits": 38,
+      "contextualGroundingPolicyUnits": 5
+    },
+    "cost_usd_one_run": 0.0157,
+    "note": "1 matrix run; the demo executed it ~5 times while iterating (see README)"
+  },
+  "G3_checks": {
+    "texts": 33,
+    "actual_units_single_check_calls": {
+      "contentFilter": 33,
+      "promptAttack": 33,
+      "sensitiveInformation": 33
+    },
+    "cost_usd_single_check_calls": 0.00825,
+    "same_texts_via_ApplyGuardrail_usd": 0.0132
+  },
+  "per_1000_one_unit_requests_usd": {
+    "ApplyGuardrail_input_topic_content_pii": 0.4,
+    "ApplyGuardrail_output_plus_grounding": 0.5,
+    "InvokeGuardrailChecks_content_promptattack_pii": 0.25
+  },
+  "G4_G5_agent": {
+    "runs": 92,
+    "model_tokens": {
+      "us.anthropic.claude-haiku-4-5-20251001-v1:0": [
+        185054,
+        17360
+      ],
+      "us.amazon.nova-micro-v1:0": [
+        47430,
+        5436
+      ],
+      "us.meta.llama3-1-8b-instruct-v1:0": [
+        0,
+        0
+      ]
+    },
+    "est_model_cost_usd": 0.274,
+    "explicit_guardrail_units_seen_in_hook_events": {
+      "topicPolicyUnits": 12,
+      "contentPolicyUnits": 12,
+      "wordPolicyUnits": 12,
+      "sensitiveInformationPolicyUnits": 12,
+      "sensitiveInformationPolicyFreeUnits": 0,
+      "contextualGroundingPolicyUnits": 0,
+      "contentPolicyImageUnits": 0,
+      "automatedReasoningPolicyUnits": 0,
+      "automatedReasoningPolicies": 0,
+      "contentFilter": 117,
+      "promptAttack": 92,
+      "sensitiveInformation": 117
+    },
+    "note": "Converse guardrail units are NOT returned in the Converse response; native-mode guardrail cost can only be seen in CloudWatch"
+  },
+  "cloudwatch_last_8h": {
+    "by_guardrail": {
+      "hihji0s0zakw|v1": {
+        "Invocations": 42.0,
+        "InvocationsIntervened": 24.0,
+        "TextUnitCount": 182.0
+      },
+      "hihji0s0zakw|vDRAFT": {
+        "TextUnitCount": 14.0,
+        "InvocationsIntervened": 2.0,
+        "Invocations": 3.0
+      },
+      "xh4hx7pk67jt|v1": {
+        "TextUnitCount": 295.0,
+        "Invocations": 58.0,
+        "InvocationsIntervened": 36.0
+      },
+      "u3yeonfay5l2|v1": {
+        "TextUnitCount": 195.0,
+        "Invocations": 38.0,
+        "InvocationsIntervened": 24.0
+      },
+      "bitpedl0a7gi|v1": {
+        "InvocationsIntervened": 26.0,
+        "TextUnitCount": 454.0,
+        "Invocations": 105.0
+      },
+      "bo1b53f5vje5|v1": {
+        "Invocations": 38.0,
+        "InvocationsIntervened": 24.0,
+        "TextUnitCount": 195.0
+      },
+      "03r06szzacgb|v1": {
+        "TextUnitCount": 1148.0,
+        "Invocations": 281.0,
+        "InvocationsIntervened": 34.0
+      }
+    },
+    "resourceless_operation_level": {
+      "ApplyGuardrail|-": {
+        "TextUnitCount": 2483.0
+      },
+      "ApplyGuardrail|WordPolicy": {
+        "TextUnitCount": 571.0
+      },
+      "ApplyGuardrail|TopicPolicy": {
+        "TextUnitCount": 571.0
+      },
+      "ApplyGuardrail|SensitiveInformationPolicy": {
+        "TextUnitCount": 750.0
+      },
+      "ApplyGuardrail|ContentPolicy": {
+        "TextUnitCount": 571.0
+      },
+      "ApplyGuardrail|ContextualGroundingPolicy": {
+        "TextUnitCount": 20.0
+      },
+      "InvokeGuardrailChecks|PromptAttack": {
+        "CheckInvocations": 522.0
+      },
+      "InvokeGuardrailChecks|ContentFilter": {
+        "CheckInvocations": 490.0
+      },
+      "InvokeGuardrailChecks|SensitiveInformation": {
+        "CheckInvocations": 480.0
+      }
+    }
+  },
+  "cloudwatch_note": "operation-level metrics are account-wide (not filtered by our guardrails) and CloudWatch lags a few minutes"
+}

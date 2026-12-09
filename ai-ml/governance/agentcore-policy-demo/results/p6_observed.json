@@ -1,0 +1,2726 @@
+{
+  "spans": {
+    "engine_LOG_ONLY": {
+      "window": {
+        "start": "2026-12-09T04:10:25.018858+00:00",
+        "end": "2026-12-09T04:10:37.309297+00:00"
+      },
+      "n_spans": 15,
+      "by_mode_decision": {
+        "LOG_ONLY | LOG_ONLY_ASYNC | InvokeTool span tool=RefundTarget___get_order | ": 3,
+        "LOG_ONLY | LOG_ONLY_ASYNC | InvokeTool span tool=RefundTarget___process_refund | ": 9,
+        "LOG_ONLY | LOG_ONLY_ASYNC | InvokeTool span tool=RefundTarget___request_manager_approval | ": 3
+      },
+      "sample_attrs": []
+    },
+    "engine_ENFORCE": {
+      "window": {
+        "start": "2026-12-09T04:10:51.596733+00:00",
+        "end": "2026-12-09T04:11:04.233881+00:00"
+      },
+      "n_spans": 15,
+      "by_mode_decision": {
+        "ENFORCE | ALLOW |  | ": 3,
+        "ENFORCE | ALLOW | LOG_ONLY_matched=p6_shadow_forbid_ge400-qvo6k6vf95 | flips=p6_shadow_forbid_ge400-qvo6k6vf95": 3,
+        "ENFORCE | DENY | LOG_ONLY_matched=p6_shadow_forbid_ge400-qvo6k6vf95 | ": 3,
+        "ENFORCE | DENY |  | ": 6
+      },
+      "sample_attrs": [
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.log_only_decision_flipping_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.policy.temporal.latency_ms": 21,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "ALLOW",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_permit_refund_lt500-_zug1et1vg",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_permit_refund_lt500-_zug1et1vg"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789453178650000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "No policy applies to the request (denied by default).",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 20,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789454076761000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 21,
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_forbid_nonpositive-34erycdb1n",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_forbid_nonpositive-34erycdb1n"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789454876013000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1yxi1",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 23,
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.types": [
+            [
+              "p3_forbid_approval_over10000-7wfbb1yxi1",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p3_forbid_approval_over10000-7wfbb1yxi1"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789455680945000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.log_only_decision_flipping_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.policy.temporal.latency_ms": 21,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "ALLOW",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_permit_refund_lt500-_zug1et1vg",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_permit_refund_lt500-_zug1et1vg"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789457320969000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "No policy applies to the request (denied by default).",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 25,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789458201127000
+        }
+      ]
+    },
+    "shadow_policy_LOG_ONLY_in_ENFORCE_engine": {
+      "window": {
+        "start": "2026-12-09T04:11:30.170337+00:00",
+        "end": "2026-12-09T04:11:42.832374+00:00"
+      },
+      "n_spans": 15,
+      "by_mode_decision": {
+        "ENFORCE | ALLOW |  | ": 3,
+        "ENFORCE | ALLOW | LOG_ONLY_matched=p6_shadow_forbid_ge400-qvo6k6vf95 | flips=p6_shadow_forbid_ge400-qvo6k6vf95": 3,
+        "ENFORCE | DENY | LOG_ONLY_matched=p6_shadow_forbid_ge400-qvo6k6vf95 | ": 3,
+        "ENFORCE | DENY |  | ": 6
+      },
+      "sample_attrs": [
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.log_only_decision_flipping_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.policy.temporal.latency_ms": 21,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "ALLOW",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_permit_refund_lt500-_zug1et1vg",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_permit_refund_lt500-_zug1et1vg"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789491788961000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "No policy applies to the request (denied by default).",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 23,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789492658146000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 22,
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_forbid_nonpositive-34erycdb1n",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_forbid_nonpositive-34erycdb1n"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789493482681000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1yxi1",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 20,
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.types": [
+            [
+              "p3_forbid_approval_over10000-7wfbb1yxi1",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p3_forbid_approval_over10000-7wfbb1yxi1"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789494311931000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.log_only_decision_flipping_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.policy.temporal.latency_ms": 18,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "ALLOW",
+          "aws.agentcore.policy.types": [
+            [
+              "p2_permit_refund_lt500-_zug1et1vg",
+              "Cedar"
+            ]
+          ],
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [
+            "p2_permit_refund_lt500-_zug1et1vg"
+          ],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789496010386000
+        },
+        {
+          "aws.agentcore.policy.temporal.evaluation_invoked": true,
+          "aws.agentcore.policy.authorization_reason": "No policy applies to the request (denied by default).",
+          "aws.agentcore.policy.mismatched_policies": [],
+          "aws.agentcore.policy.temporal.latency_ms": 22,
+          "aws.agentcore.policy.log_only_matched_policies": [
+            "p6_shadow_forbid_ge400-qvo6k6vf95"
+          ],
+          "aws.agentcore.gateway.policy.mode": "ENFORCE",
+          "aws.agentcore.policy.authorization_decision": "DENY",
+          "aws.agentcore.policy.target_resource.id": "gvtest-pol-gw-wuceklwzsb",
+          "aws.agentcore.policy.determining_policies": [],
+          "aws.agentcore.policy.temporal.event_timestamp_ns": 1796789496901669000
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "engine_LOG_ONLY": [
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 2.0,
+        "n": 2.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TemporalLatency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 584.0,
+        "n": 25.0,
+        "max": 54.0
+      },
+      {
+        "metric": "Latency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 1728.0,
+        "n": 25.0,
+        "max": 146.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 0.0,
+        "n": 25.0,
+        "max": 0.0
+      },
+      {
+        "metric": "Invocations",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 25.0,
+        "n": 25.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 0.0,
+        "n": 25.0,
+        "max": 0.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 20.0,
+        "n": 25.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 20.0,
+        "n": 25.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 15.0,
+        "n": 15.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 15.0,
+        "n": 15.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 5.0,
+        "n": 5.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 10.0,
+        "n": 10.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 4.0,
+        "n": 4.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 4.0,
+        "n": 4.0,
+        "max": 1.0
+      }
+    ],
+    "engine_ENFORCE": [
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TemporalLatency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 1016.0,
+        "n": 45.0,
+        "max": 54.0
+      },
+      {
+        "metric": "Latency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 2992.0,
+        "n": 45.0,
+        "max": 146.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "Invocations",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 45.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      }
+    ],
+    "shadow_policy_LOG_ONLY_in_ENFORCE_engine": [
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TemporalLatency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 1016.0,
+        "n": 45.0,
+        "max": 54.0
+      },
+      {
+        "metric": "Latency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 2992.0,
+        "n": 45.0,
+        "max": 146.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "Invocations",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 45.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      }
+    ],
+    "ALL": [
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "LOG_ONLY"
+        },
+        "sum": 3.0,
+        "n": 3.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "Policy": "p6_shadow_forbid_ge400-qvo6k6vf95",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyMatches",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "LogOnlyDecisionFlips",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p1_permit_get_order-xf6f5cdrgx",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "Policy": "p2_permit_refund_lt500-_zug1et1vg",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p2_forbid_nonpositive-34erycdb1n",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "Policy": "p3_forbid_approval_over10000-7wfbb1yxi1",
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 6.0,
+        "n": 6.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TemporalLatency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 1016.0,
+        "n": 45.0,
+        "max": 54.0
+      },
+      {
+        "metric": "Latency",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 2992.0,
+        "n": 45.0,
+        "max": 146.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "Invocations",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 45.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "TotalMismatchedPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 0.0,
+        "n": 45.0,
+        "max": 0.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 36.0,
+        "n": 45.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "DenyDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 27.0,
+        "n": 27.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "NoDeterminingPolicies",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 9.0,
+        "n": 9.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction"
+        },
+        "sum": 18.0,
+        "n": 18.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      },
+      {
+        "metric": "AllowDecisions",
+        "dims": {
+          "TargetResource": "gvtest-pol-gw-wuceklwzsb",
+          "OperationName": "AuthorizeAction",
+          "Mode": "ENFORCE",
+          "PolicyEngine": "gvtest_pol_engine-6s5zl_h0rc"
+        },
+        "sum": 12.0,
+        "n": 12.0,
+        "max": 1.0
+      }
+    ]
+  },
+  "span_attribute_keys": [
+    "aws.agentcore.policy.authorization_decision",
+    "aws.agentcore.policy.authorization_reason",
+    "aws.agentcore.policy.determining_policies",
+    "aws.agentcore.policy.log_only_decision_flipping_policies",
+    "aws.agentcore.policy.log_only_matched_policies",
+    "aws.agentcore.policy.mismatched_policies",
+    "aws.agentcore.policy.target_resource.id",
+    "aws.agentcore.policy.temporal.evaluation_invoked",
+    "aws.agentcore.policy.temporal.event_timestamp_ns",
+    "aws.agentcore.policy.temporal.latency_ms",
+    "aws.agentcore.policy.types"
+  ]
+}

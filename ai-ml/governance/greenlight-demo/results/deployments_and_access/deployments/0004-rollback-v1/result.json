@@ -1,0 +1,10 @@
+{
+  "status": "applied",
+  "verified": true,
+  "problems": [],
+  "changes": 9,
+  "answer": "action://runs/0004-rollback#act-0001",
+  "mode": null,
+  "engineApproved": "ENFORCE",
+  "finishedAt": "2026-12-09T05:17:50.009Z"
+}

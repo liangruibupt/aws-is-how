@@ -1,0 +1,15 @@
+{
+  "population": "violating",
+  "seed": 963857,
+  "window_utc": [
+    "2026-12-09 04:49:21",
+    "2026-12-09 04:50:16"
+  ],
+  "tickets": 14,
+  "tool_calls": 63,
+  "calls_by_status": {
+    "ok": 61,
+    "denied": 1,
+    "policy_denied": 1
+  }
+}

@@ -1,0 +1,14 @@
+// P3: refunds >= 500 need a request_manager_approval that returned approved=true for the SAME order within 1h
+permit (
+  principal,
+  action == AgentCore::Action::"RefundTarget___process_refund",
+  resource == AgentCore::Gateway::"{{GATEWAY_ARN}}"
+)
+when temporal {
+  formerly within 1h AgentCore::Action::"RefundTarget___request_manager_approval"::response{
+    eventResource: resource,
+    output.order_id: context.input.order_id,
+    output.approved: true
+  }
+}
+when { context.input.amount >= 500 };

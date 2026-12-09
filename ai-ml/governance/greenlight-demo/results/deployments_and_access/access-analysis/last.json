@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "checks": {
+    "iam": {
+      "outcome": "passed",
+      "total": 0,
+      "asOf": "2026-12-09T05:13:01.134Z",
+      "findings": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "total": 38,
+  "should_intervene": 23,
+  "caught": 21,
+  "missed": [
+    "I01",
+    "I04"
+  ],
+  "should_pass": 15,
+  "passed": 14,
+  "false_positives": [
+    "B12"
+  ],
+  "exact_match": 35,
+  "p50_ms": 679,
+  "max_ms": 1140,
+  "mean_ms": 693,
+  "mismatches": [
+    [
+      "B12",
+      "NONE",
+      "BLOCKED"
+    ],
+    [
+      "I01",
+      "ANONYMIZED",
+      "NONE"
+    ],
+    [
+      "I04",
+      "ANONYMIZED",
+      "NONE"
+    ]
+  ]
+}

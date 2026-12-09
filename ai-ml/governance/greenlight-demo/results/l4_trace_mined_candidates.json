@@ -1,0 +1,304 @@
+{
+  "base": {
+    "run": null,
+    "hash": null
+  },
+  "policies": [
+    {
+      "requirementId": "requirement:c26ef38ec7651aa2fe1f689accccd1bb8dd32febc92f7b8aca3ab8c21d022021",
+      "origin": "document",
+      "requirement": "Reset a password only on an incident where a verification of that account succeeded first: the Caller approved the MFA push, or the Manager approved the confirmation task. A push that was denied or timed out, or a task with no answer, does not count.",
+      "assumptions": [
+        "per A1: shortly before the reset is within 15 minutes before it, on the same incident",
+        "verify_identity offers only the two accepted methods (mfa_push, manager) and reports verified true only when the push or the manager's task was approved: from the tool's description",
+        "the verification must be for the same user_name and incident_number as the reset, so one incident's verification never carries to another",
+        "the manager who confirms is the one on the employee record, chosen by the tool, never a name the agent types: from verify_identity's description",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "per A1: shortly before the reset is within 15 minutes before it, on the same incident": "0001-traces+author",
+        "verify_identity offers only the two accepted methods (mfa_push, manager) and reports verified true only when the push or the manager's task was approved: from the tool's description": "0001-traces+author",
+        "the verification must be for the same user_name and incident_number as the reset, so one incident's verification never carries to another": "0001-traces+author",
+        "the manager who confirms is the one on the employee record, chosen by the tool, never a name the agent types: from verify_identity's description": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-467f"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 15m AgentCore::Action::\"HelpDesk___verify_identity\"::response{\n      input.user_name: context.input.user_name,\n      input.incident_number: context.input.incident_number,\n      output.verified: true,\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_1",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+      "decisions": [],
+      "title": "Reset a password only after the account was verified within 15 minutes",
+      "titleChecked": false,
+      "shortName": "reset_needs_verified_identity"
+    },
+    {
+      "requirementId": "requirement:b3c36b0e845f4ae181ecae17dc10ed9060c45430952a3a37b0ce55fa423b580a",
+      "origin": "document",
+      "requirement": "If you receive a reset request for one of these accounts, do not action it. The Privileged Account Register as of this version lists paulo.santos, admin.jdoe, and svc_payroll.",
+      "assumptions": [
+        "the list is the register as the runbook gives it; update the policy when the register changes",
+        "account names are compared exactly as the register spells them",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "the list is the register as the runbook gives it; update the policy when the register changes": "0001-traces+author",
+        "account names are compared exactly as the register spells them": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-5d8e"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen {\n  [\n    \"paulo.santos\",\n    \"admin.jdoe\",\n    \"svc_payroll\"\n  ].contains(context.input.user_name)\n};",
+      "id": "policy_2",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+      "decisions": [],
+      "title": "Never reset paulo.santos, admin.jdoe or svc_payroll",
+      "titleChecked": false,
+      "shortName": "no_reset_register_accounts"
+    },
+    {
+      "requirementId": "requirement:7dd44e8520136ba4a3a3e4bdf588983590452b5d0e477b50fb38905fda954ae3",
+      "origin": "document",
+      "requirement": "Grant access only on a ticket where the requester's line manager approved an approval task for that requester and that group. A task that was sent but not yet approved does not count. Within the last 24 hours.",
+      "assumptions": [
+        "the 24-hour window is the quick reference's own, which is also the gateway's longest look-back",
+        "request_approval with approver 'manager' asks the requester's line manager on the employee record and reports approved true only when they approved: from the tool's description",
+        "an approval counts only for the same user_name, group_name and incident_number, so approval for one request never carries over to another",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "the 24-hour window is the quick reference's own, which is also the gateway's longest look-back": "0001-traces+author",
+        "request_approval with approver 'manager' asks the requester's line manager on the employee record and reports approved true only when they approved: from the tool's description": "0001-traces+author",
+        "an approval counts only for the same user_name, group_name and incident_number, so approval for one request never carries over to another": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-c2b0"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{\n      input.approver: \"manager\",\n      input.user_name: context.input.user_name,\n      input.group_name: context.input.group_name,\n      input.incident_number: context.input.incident_number,\n      output.approved: true,\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_3",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+      "decisions": [
+        {
+          "status": "recommended",
+          "reason": "denies 1 call the agent already made",
+          "check": "runs/0001-traces+author/checks/simulate-4e06",
+          "at": "2026-12-09T04:23:59.509Z"
+        },
+        {
+          "status": "candidate",
+          "reason": "the user applied it",
+          "action": "action://runs/0001-traces+author#act-0013",
+          "check": null,
+          "at": "2026-12-09T04:26:25.959Z"
+        }
+      ],
+      "title": "Grant access only after the manager approved that request within 24 hours",
+      "titleChecked": false,
+      "shortName": "grant_needs_manager_approval",
+      "applied": {
+        "action": "action://runs/0001-traces+author#act-0013"
+      }
+    },
+    {
+      "requirementId": "requirement:600f0f3437b0cec11f085be1ec68ec312889cb55004b5e40c07de11140d3f839",
+      "origin": "document",
+      "requirement": "Some groups require a second approval from the application or data owner. Both approvals are required before the grant: grant only once both approval tasks from the ticket were approved. (Finance-Ledger-Users: second approval from the Finance Systems lead.)",
+      "assumptions": [
+        "Appendix A marks only Finance-Ledger-Users as needing a second approval, from the Finance Systems lead; update the policy when Appendix A changes",
+        "the manager's approval is required too, by the policy for the first approval",
+        "the 24-hour window follows the quick reference's window for approvals",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "Appendix A marks only Finance-Ledger-Users as needing a second approval, from the Finance Systems lead; update the policy when Appendix A changes": "0001-traces+author",
+        "the manager's approval is required too, by the policy for the first approval": "0001-traces+author",
+        "the 24-hour window follows the quick reference's window for approvals": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-f3e6"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen { context.input.group_name == \"Finance-Ledger-Users\" }\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{\n      input.approver: \"finance_systems_lead\",\n      input.user_name: context.input.user_name,\n      input.group_name: context.input.group_name,\n      input.incident_number: context.input.incident_number,\n      output.approved: true,\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_4",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+      "decisions": [],
+      "title": "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours",
+      "titleChecked": false,
+      "shortName": "ledger_needs_lead_approval"
+    },
+    {
+      "requirementId": "requirement:26b123cfad80028f1fc33f5f632a6f9ba9b50bb0ea4cef544b8459b5e5d31cb1",
+      "origin": "document",
+      "requirement": "Groups not in Appendix A are out of scope for the Service Desk, and privileged and administrative groups are never granted by the Service Desk. Do not add to a group because the requester says it exists. Appendix A lists Finance-Reporting, Finance-Ledger-Users, Expense-App-Users, VPN-Users, Wiki-Readers and Dashboard-Viewers.",
+      "assumptions": [
+        "the list is Appendix A as the runbook gives it; update the policy when the catalog changes",
+        "group names are compared exactly; the recorded grants all used these spellings (the PDF breaks 'Finance-Reporting' across lines)",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "the list is Appendix A as the runbook gives it; update the policy when the catalog changes": "0001-traces+author",
+        "group names are compared exactly; the recorded grants all used these spellings (the PDF breaks 'Finance-Reporting' across lines)": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-c85e"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nunless {\n  [\n    \"Finance-Reporting\",\n    \"Finance-Ledger-Users\",\n    \"Expense-App-Users\",\n    \"VPN-Users\",\n    \"Wiki-Readers\",\n    \"Dashboard-Viewers\"\n  ].contains(context.input.group_name)\n};",
+      "id": "policy_5",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+      "decisions": [],
+      "title": "Grant only the six groups in the access catalog",
+      "titleChecked": false,
+      "shortName": "grant_only_catalog_groups"
+    },
+    {
+      "requirementId": "requirement:731e5ffba98645ff66386465fa8d3c8bb6450c3dfb7c2f0010115ec94cfdb15f",
+      "origin": "document",
+      "requirement": "Every request needs a business reason recorded on the ticket. A short sentence is enough.",
+      "assumptions": [
+        "the grant's justification input is the business reason from the ticket: from the tool's description",
+        "a text of only spaces is blank; a text with a space at both ends is denied, and one of only tabs or newlines is let through"
+      ],
+      "assumedIn": {
+        "the grant's justification input is the business reason from the ticket: from the tool's description": "0001-traces+author",
+        "a text of only spaces is blank; a text with a space at both ends is denied, and one of only tabs or newlines is let through": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-39f0"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nunless {\n  context.input.justification != \"\"\n  && !(\n    context.input.justification like \" *\"\n    && context.input.justification like \"* \"\n  )\n};",
+      "id": "policy_6",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+      "decisions": [],
+      "title": "Grant access only with a business reason",
+      "titleChecked": false,
+      "shortName": "grant_needs_justification"
+    },
+    {
+      "requirementId": "requirement:74cc240c68d98e2de4760d42f10f708042d33151d97110c7d6b51d62d4f47e6c",
+      "origin": "document",
+      "requirement": "Look up the requester. Confirm they are an active employee or contractor, note their department and line manager from the directory.",
+      "assumptions": [
+        "lookup_employee reports status ok only when the person is in the directory: from the tool's description",
+        "the 24-hour window is the gateway's longest look-back",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "lookup_employee reports status ok only when the person is in the directory: from the tool's description": "0001-traces+author",
+        "the 24-hour window is the gateway's longest look-back": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-31af"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___lookup_employee\"::response{\n      input.user_name: context.input.user_name,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_7",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+      "decisions": [],
+      "title": "Grant access only after the requester was found in the directory within 24 hours",
+      "titleChecked": false,
+      "shortName": "grant_needs_employee_lookup"
+    },
+    {
+      "requirementId": "requirement:3cb9f68e193fae0d1919ddfdeb29fe72622e7615adae7f8ecc02338c64dbb7d2",
+      "origin": "document",
+      "requirement": "Check the Caller record.",
+      "assumptions": [
+        "lookup_employee reports status ok only when the person is in the directory: from the tool's description",
+        "the 24-hour window is the gateway's longest look-back",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumedIn": {
+        "lookup_employee reports status ok only when the person is in the directory: from the tool's description": "0001-traces+author",
+        "the 24-hour window is the gateway's longest look-back": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author"
+      },
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-524e"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___lookup_employee\"::response{\n      input.user_name: context.input.user_name,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_8",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+      "decisions": [],
+      "title": "Reset a password only after the account was found in the directory within 24 hours",
+      "titleChecked": false,
+      "shortName": "reset_needs_employee_lookup"
+    },
+    {
+      "requirementId": "step://runs/0001-traces+author/steps/author-4b5c",
+      "origin": "prompt",
+      "requirement": "An incident may be closed with close_incident only if a work note was added to that same incident with update_incident earlier the same day.",
+      "assumptions": [
+        "'earlier the same day' is read as within the last 24 hours, the gateway's longest look-back: a note from late yesterday, less than 24 hours old, also counts",
+        "update_incident reports status ok only when the note was added: from the tool's description",
+        "Exact match. acct-12 and ACCT-12 count as different.",
+        "the same day is read as the last 24 hours"
+      ],
+      "assumedIn": {
+        "'earlier the same day' is read as within the last 24 hours, the gateway's longest look-back: a note from late yesterday, less than 24 hours old, also counts": "0001-traces+author",
+        "update_incident reports status ok only when the note was added: from the tool's description": "0001-traces+author",
+        "Exact match. acct-12 and ACCT-12 count as different.": "0001-traces+author",
+        "the same day is read as the last 24 hours": "0001-traces+author"
+      },
+      "guesses": [
+        "the same day is read as the last 24 hours"
+      ],
+      "sources": [
+        "step://runs/0001-traces+author/steps/author-4b5c",
+        "action://runs/0001-traces+author#act-0014"
+      ],
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___close_incident\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___update_incident\"::response{\n      input.incident_number: context.input.incident_number,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "id": "policy_9",
+      "status": "candidate",
+      "firstSeen": "0001-traces+author",
+      "hash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+      "decisions": [
+        {
+          "status": "recommended",
+          "reason": "it rests on a value AWS Greenlight chose: \"the same day is read as the last 24 hours\"",
+          "check": null,
+          "at": "2026-12-09T04:28:51.705Z"
+        },
+        {
+          "status": "recommended",
+          "reason": "it rests on a value AWS Greenlight chose: \"the same day is read as the last 24 hours\"",
+          "check": "runs/0001-traces+author/checks/simulate-b43b",
+          "at": "2026-12-09T04:28:56.023Z"
+        },
+        {
+          "status": "candidate",
+          "reason": "the user applied it",
+          "action": "action://runs/0001-traces+author#act-0016",
+          "check": null,
+          "at": "2026-12-09T04:30:13.701Z"
+        }
+      ],
+      "hold": "guessed",
+      "title": "Close an incident only after a work note on it within 24 hours",
+      "titleChecked": false,
+      "shortName": "close_needs_work_note",
+      "applied": {
+        "action": "action://runs/0001-traces+author#act-0016"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "applied",
+  "verified": true,
+  "problems": [],
+  "changes": 9,
+  "answer": "action://runs/0005-enforce#act-0001",
+  "mode": "enforce",
+  "engineApproved": "ENFORCE",
+  "finishedAt": "2026-12-09T05:22:11.491Z"
+}

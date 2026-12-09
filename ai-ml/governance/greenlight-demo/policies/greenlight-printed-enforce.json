@@ -1,0 +1,224 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PolicyBuilderUnscopable",
+      "Effect": "Allow",
+      "Action": [
+        "access-analyzer:CheckNoNewAccess",
+        "bedrock-agentcore:CreateGateway",
+        "bedrock-agentcore:ListGateways",
+        "bedrock:GetDocumentContent",
+        "context:AgenticRetrieve",
+        "context:GetAgentContext",
+        "context:GetConnection",
+        "context:ListAgentContexts",
+        "context:ListConnections",
+        "context:SearchAgentContext",
+        "context:TraverseAgentContext",
+        "logs:DescribeDeliveries",
+        "logs:DescribeDeliverySources",
+        "s3:ListAllMyBuckets",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": [
+        "*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderDashboard",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:PutDashboard"
+      ],
+      "Resource": [
+        "arn:aws:cloudwatch::ACCOUNT:dashboard/PolicyBuilder-greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderDeliveryDestination",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetDeliveryDestination"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:ACCOUNT:delivery-destination:*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderGateway",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetGateway",
+        "bedrock-agentcore:GetGatewayTarget",
+        "bedrock-agentcore:ListGatewayTargets"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderGatewayAndRole",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:UpdateGateway"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderPassGatewayRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT:role/greenlightdemo-helpdesk-gateway-role"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+        },
+        "ArnEquals": {
+          "iam:AssociatedResourceArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+        }
+      }
+    },
+    {
+      "Sid": "PolicyBuilderGreenlight",
+      "Effect": "Allow",
+      "Action": [
+        "greenlight:AnalyzePolicies",
+        "greenlight:CheckAction",
+        "greenlight:SimulatePolicies"
+      ],
+      "Resource": [
+        "arn:aws:greenlight:us-east-1:ACCOUNT:*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderKnowledgeBases",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:Retrieve"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:ACCOUNT:knowledge-base/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderLogGroup",
+      "Effect": "Allow",
+      "Action": [
+        "logs:FilterLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:ACCOUNT:log-group:/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/greenlightdemo-helpdesk-gateway:*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderManagedPolicy",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:policy/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::greenlight-results-ACCOUNT-us-east-1/greenlight/simulations/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderPolicies",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:DeletePolicy",
+        "bedrock-agentcore:GetPolicy"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e/policy/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderPolicyEngine",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:ListPolicies"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderPolicyEngineAndGateway",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreatePolicy",
+        "bedrock-agentcore:InvokeGateway",
+        "bedrock-agentcore:ManageAdminPolicy",
+        "bedrock-agentcore:ManageResourceScopedPolicy",
+        "bedrock-agentcore:UpdatePolicy"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e/policy/*",
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderResultsBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::greenlight-results-ACCOUNT-us-east-1"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderResultsObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::greenlight-results-ACCOUNT-us-east-1/greenlight/simulations/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:GetRolePolicy",
+        "iam:ListAttachedRolePolicies",
+        "iam:ListRolePolicies"
+      ],
+      "Resource": [
+        "arn:aws:iam::ACCOUNT:role/*"
+      ]
+    },
+    {
+      "Sid": "PolicyBuilderRuntime",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetAgentRuntime"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:runtime/*"
+      ]
+    }
+  ]
+}

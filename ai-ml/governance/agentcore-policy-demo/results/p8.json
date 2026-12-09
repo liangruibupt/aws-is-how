@@ -1,0 +1,19 @@
+{
+  "via_gateway_refund_99999": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+  "direct_invoke_refund_99999": {
+    "status": 200,
+    "body": {
+      "order_id": "ORD-3003",
+      "amount": 99999,
+      "status": "REFUNDED (MOCK - no money moved)",
+      "refund_id": "RF-6d10e0e4",
+      "approval_id": null
+    }
+  },
+  "resource_policy": "applied",
+  "direct_invoke_after_deny": {
+    "error": "An error occurred (AccessDeniedException) when calling the Invoke operation: User: arn:aws:sts::ACCOUNT:assumed-role/Admin/ruiliang-Isengard is not authorized to perform: lambda:InvokeFunction on resource: arn:aws:lambda:us-east-1:ACCOUNT:function:gvtest-pol-refund-tools with an explicit d"
+  },
+  "via_gateway_get_order_after_deny": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri",
+  "resource_policy_removed": true
+}

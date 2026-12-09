@@ -1,0 +1,12 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___reset_password",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when {
+  [
+    "paulo.santos",
+    "admin.jdoe",
+    "svc_payroll"
+  ].contains(context.input.user_name)
+};

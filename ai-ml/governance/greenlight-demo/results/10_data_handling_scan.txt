@@ -1,0 +1,126 @@
+--- du
+6.2M	.greenlight
+128K	traffic
+128K	logs
+--- secret-pattern scan in .greenlight (AKIA/ASIA, aws_secret, token, Bearer, password=, private key):
+(end secret scan)
+--- 12-digit account id occurrences (files):
+160
+--- service-calls (what went to Greenlight service):
+.greenlight/runs/0001-traces+author/service-calls.jsonl
+92
+{'/simulate-policies': 73, '/analyze-policies': 4, '/check-action': 15}
+--- config/onboarding files
+{
+  "version": 1,
+  "savedAt": "2026-12-09T04:15:27+00:00",
+  "profile": "gvtest",
+  "account": "ACCOUNT",
+  "region": "us-east-1",
+  "targetType": "agentcore",
+  "target": {
+    "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "name": "greenlightdemo-helpdesk-gateway",
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "gatewayRole": {
+      "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+      "arn": "arn:aws:iam::ACCOUNT:role/greenlightdemo-helpdesk-gateway-role"
+    },
+    "policyEngineArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "logGroup": "/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/greenlightdemo-helpdesk-gateway"
+  },
+  "resultsBucket": "greenlight-results-ACCOUNT-us-east-1",
+  "resultsKeyPrefix": "greenlight/",
+  "context": {
+    "use": false
+  }
+}
+
+.greenlight:
+access-analysis
+config.json
+deployments
+enforcement.json
+ids.json
+onboarding.json
+policy-set.dw
+policy-set.json
+report
+runs
+schema
+service-calls.jsonl
+sets
+sources-page.json
+state.json
+tmp
+verifications
+verified
+
+.greenlight/verified/greenlightdemo-helpdesk-gateway-v1:
+manifest.json
+policies.md
+policy.dw
+report.html
+verification.json
+--- other .greenlight dirs in HOME?
+.
+..
+.aws
+.bash_logout
+.bash_profile
+.bashrc
+.cache
+.cargo
+.claude
+.claude.json
+.config
+.local
+.npm
+.npm-global
+.npmrc
+.profile
+.rustup
+.ssh
+.tcshrc
+aws-greenlight-for-agents
+aws-greenlight-help-desk-sample
+aws-greenlight-toolkit.zip
+claude-tui.log
+dogwood-build.log
+drive-baseline.log
+drive-enforced-benign.log
+drive-enforced-violating.log
+drive-independent-violating.log
+drive-logonly-benign.log
+drive-logonly-violating.log
+drive-rerecord.log
+gl-perms.err
+gl-perms.json
+install.sh
+policy-builder-deps
+setup.log
+/home/ec2-user/.claude:
+backups
+cache
+file-history
+history.jsonl
+plugins
+projects
+session-env
+sessions
+settings.json
+shell-snapshots
+
+/home/ec2-user/.claude/plugins:
+cache
+data
+installed_plugins.json
+known_marketplaces.json
+marketplaces
+--- on-disk footprint
+7.9M	/home/ec2-user/aws-greenlight-for-agents
+24M	/home/ec2-user/policy-builder-deps
+155M	/home/ec2-user/.cache/uv
+37M	/home/ec2-user/.local/bin
+
+[ssm status: Failed]

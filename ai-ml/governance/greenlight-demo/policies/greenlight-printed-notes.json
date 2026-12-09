@@ -1,0 +1,15 @@
+{
+  "managedPolicies": {
+    "enforce": [
+      "arn:aws:iam::aws:policy/AmazonVPCNetworkAccessAnalyzerFullAccessPolicy"
+    ]
+  },
+  "unscoped": [],
+  "omitted": {
+    "tool_schema_object": "s3:GetObject on a gateway target's tool schema isn't granted: pass --tool-schema-object with its object ARN when a target's schema is in S3"
+  },
+  "notes": {
+    "create_gateway": "bedrock-agentcore:CreateGateway on * is granted because AWS authorizes UpdateGateway, which Enforce uses to set the engine's mode, as CreateGateway too, which has no resource type. Keep enforce on its own role",
+    "invoke_gateway": "bedrock-agentcore:InvokeGateway is granted on the gateway, arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue, because CreatePolicy and UpdatePolicy check a statement's actions against the gateway that way; it also lets this role call the gateway's tools. Keep enforce on its own role"
+  }
+}

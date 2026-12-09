@@ -1,0 +1,14 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___close_incident",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___update_incident"::response{
+      input.incident_number: context.input.incident_number,
+      output.status: "ok",
+      eventResource: resource
+    }
+  )
+};

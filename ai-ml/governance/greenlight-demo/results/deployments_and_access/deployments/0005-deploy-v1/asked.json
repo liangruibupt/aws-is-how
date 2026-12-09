@@ -1,0 +1,16 @@
+{
+  "question": "sha256:727fe834cca21615fc58474a5e2ad5369c80cd81f8344d6fe9cd67fd155eca8f",
+  "text": "Promote\n\nWhat starts denying\n\n9 policies from greenlightdemo-helpdesk-gateway-v1, now in log only, start denying calls the moment this is applied.\n\n6 of these policies look at earlier calls in a conversation. Enforcing them ends the conversations in progress on greenlightdemo-helpdesk-gateway: the next call in each fails, and the agent starts a new one.\n\nWhat log only found\n\nSince the deploy, 189 calls were made through greenlightdemo-helpdesk-gateway; these policies would have denied 12. \"Reset a password only after the account was found in the directory within 24 hours\" 2; \"Reset a password only after the account was verified within 15 minutes\" 2; \"Grant access only after the manager approved that request within 24 hours\" 2; \"Grant only the six groups in the access catalog\" 2; \"Grant access only after the requester was found in the directory within 24 hours\" 1; \"Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours\" 1; and 2 policies more.\n\nThis turns on 9 policies, one at a time, in about 55 seconds. Blocks go on first. Until it finishes, your agent may be denied more than usual, never less.\n\nEnforce the 9 policies on greenlightdemo-helpdesk-gateway now?",
+  "options": [
+    "Enforce",
+    "Keep log only"
+  ],
+  "confirms": [
+    "Enforce"
+  ],
+  "chose": {
+    "mode": "enforce",
+    "logOnly": [],
+    "stopEnforcing": false
+  }
+}

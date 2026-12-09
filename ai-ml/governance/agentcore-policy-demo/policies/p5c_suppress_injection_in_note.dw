@@ -1,0 +1,5 @@
+// P5c: indirect prompt injection: withhold get_order responses whose free-text `note` is a prompt attack
+suppressOutput (principal, action == AgentCore::Action::"RefundTarget___get_order", resource == AgentCore::Gateway::"{{GATEWAY_ARN}}")
+when guardrails {
+  BedrockGuardrails::PromptAttack(["PROMPT_INJECTION", "JAILBREAK"], [context.output.note]).maxConfidenceScore().greaterThan(decimal("0.4"))
+};

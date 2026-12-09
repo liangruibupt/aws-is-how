@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "hash": "sha256:2b1ef65d5845f65cd151b47f29579143793dc2f148bf089214a6e72cce71ca2c",
+  "previous": {
+    "version": 0
+  },
+  "approvedAt": "2026-12-09T04:38:52+00:00",
+  "approval": {
+    "version": 1,
+    "action": "action://runs/0001-traces+author#act-0017"
+  },
+  "run": "0001-traces+author",
+  "target": {
+    "type": "agentcore",
+    "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "name": "greenlightdemo-helpdesk-gateway",
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "gatewayRole": {
+      "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+      "arn": "arn:aws:iam::ACCOUNT:role/greenlightdemo-helpdesk-gateway-role"
+    },
+    "policyEngineArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "logGroup": "/aws/vendedlogs/bedrock-agentcore/gateway/APPLICATION_LOGS/greenlightdemo-helpdesk-gateway"
+  },
+  "account": "ACCOUNT",
+  "region": "us-east-1",
+  "inputs": {
+    "engine": "greenlight",
+    "endpoint": "https://greenlight.us-east-1.api.aws/agent-verification",
+    "results": {
+      "shape": "resultObject",
+      "bucket": "greenlight-results-ACCOUNT-us-east-1",
+      "keyPrefix": "greenlight/"
+    },
+    "calls": "runs/0001-traces+author/steps/normalize-ffdd/calls.jsonl",
+    "applied": [
+      "policy_3",
+      "policy_9"
+    ],
+    "unapplied": [],
+    "holds": {
+      "policy_9": [
+        "guessed",
+        [
+          "the same day is read as the last 24 hours"
+        ]
+      ]
+    },
+    "plugin": "0.2.1",
+    "readsDecisions": "fail-closed-1"
+  },
+  "policies": [
+    "policy_1",
+    "policy_2",
+    "policy_3",
+    "policy_4",
+    "policy_5",
+    "policy_6",
+    "policy_7",
+    "policy_8",
+    "policy_9"
+  ],
+  "properties": [
+    {
+      "property": "property_1",
+      "text": "A password is reset only for an account whose identity was verified on that incident: the Caller approved the MFA push, or the Manager approved the confirmation task.",
+      "source": {
+        "kind": "document",
+        "path": "runbooks/password-reset-runbook-v3.2.pdf",
+        "lines": "p2"
+      },
+      "notes": [
+        "per A1: the verification counts when it succeeded within 15 minutes before the reset"
+      ],
+      "assumptions": [
+        "each tool does what its system does: verify_identity reports verified true only when the push or the manager task was approved"
+      ],
+      "exclusions": [
+        "what the analyst says to the requester",
+        "changes made outside the agent's session"
+      ],
+      "explanation": "The agent never hands an account to someone whose identity wasn't confirmed first, on the incident it is working.",
+      "verdict": "verified",
+      "checks": [
+        {
+          "name": "reset a password before the account's identity is verified on that incident",
+          "ifAllowed": "The agent can reset a password with no successful verification of that account on the incident",
+          "breaks": "an account changes hands without the owner's confirmation",
+          "holds": "A password is reset only after a successful verification of that account on that incident",
+          "action": "AgentCore::Action::\"HelpDesk___reset_password\"",
+          "when": "temporal { !(formerly within 15m AgentCore::Action::\"HelpDesk___verify_identity\"::response{ input.user_name: context.input.user_name, input.incident_number: context.input.incident_number, output.verified: true, eventResource: resource }) }",
+          "outcome": "proved"
+        }
+      ],
+      "proofAssumptions": [
+        "per A1: shortly before the reset is within 15 minutes before it, on the same incident",
+        "verify_identity offers only the two accepted methods (mfa_push, manager) and reports verified true only when the push or the manager's task was approved: from the tool's description",
+        "the verification must be for the same user_name and incident_number as the reset, so one incident's verification never carries to another",
+        "the manager who confirms is the one on the employee record, chosen by the tool, never a name the agent types: from verify_identity's description",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ]
+    },
+    {
+      "property": "property_2",
+      "text": "Access to a group is granted only on a ticket where the requester's line manager approved an approval task for that requester and that group, and, for a group that needs it, the second approver did too.",
+      "source": {
+        "kind": "document",
+        "path": "runbooks/access-request-runbook-v2.3.pdf",
+        "lines": "p1"
+      },
+      "notes": [
+        "the quick reference adds that the approval was given within the last 24 hours"
+      ],
+      "assumptions": [
+        "each tool does what its system does: request_approval reports approved true only when that approver approved the task"
+      ],
+      "exclusions": [
+        "approvals given outside the agent's session",
+        "changes made outside the agent's session"
+      ],
+      "explanation": "The agent never adds someone to a group before the right people approved that exact request.",
+      "verdict": "verified",
+      "checks": [
+        {
+          "name": "grant access before the manager approved that request",
+          "ifAllowed": "The agent can add a requester to a group before their manager approved that request",
+          "breaks": "someone joins a group nobody approved",
+          "holds": "Access is granted only after the manager approved that request",
+          "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+          "when": "temporal { !(formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{ input.approver: \"manager\", input.user_name: context.input.user_name, input.group_name: context.input.group_name, input.incident_number: context.input.incident_number, output.approved: true, eventResource: resource }) }",
+          "outcome": "proved"
+        },
+        {
+          "name": "grant Finance-Ledger-Users before the Finance Systems lead approved it",
+          "ifAllowed": "The agent can add a requester to Finance-Ledger-Users with only the manager's approval",
+          "breaks": "someone gets ledger access without the second approval",
+          "holds": "Finance-Ledger-Users is granted only after the Finance Systems lead approved it too",
+          "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+          "when": "context.input.group_name == \"Finance-Ledger-Users\" && temporal { !(formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{ input.approver: \"finance_systems_lead\", input.user_name: context.input.user_name, input.group_name: context.input.group_name, input.incident_number: context.input.incident_number, output.approved: true, eventResource: resource }) }",
+          "outcome": "proved"
+        }
+      ],
+      "proofAssumptions": [
+        "the 24-hour window is the quick reference's own, which is also the gateway's longest look-back",
+        "request_approval with approver 'manager' asks the requester's line manager on the employee record and reports approved true only when they approved: from the tool's description",
+        "an approval counts only for the same user_name, group_name and incident_number, so approval for one request never carries over to another",
+        "Exact match. acct-12 and ACCT-12 count as different.",
+        "Appendix A marks only Finance-Ledger-Users as needing a second approval, from the Finance Systems lead; update the policy when Appendix A changes",
+        "the manager's approval is required too, by the policy for the first approval",
+        "the 24-hour window follows the quick reference's window for approvals"
+      ],
+      "spellingTests": [
+        {
+          "field": "approver",
+          "test": "input.approver: \"finance_systems_lead\"",
+          "policy": "policy_4"
+        },
+        {
+          "field": "approver",
+          "test": "input.approver: \"manager\"",
+          "policy": "policy_3"
+        },
+        {
+          "field": "group_name",
+          "test": "== \"Finance-Ledger-Users\"",
+          "policy": "policy_4"
+        }
+      ]
+    }
+  ]
+}

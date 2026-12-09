@@ -1,0 +1,13 @@
+{
+  "population": "compliant",
+  "seed": 955481,
+  "window_utc": [
+    "2026-12-09 04:50:27",
+    "2026-12-09 04:52:54"
+  ],
+  "tickets": 30,
+  "tool_calls": 126,
+  "calls_by_status": {
+    "ok": 126
+  }
+}

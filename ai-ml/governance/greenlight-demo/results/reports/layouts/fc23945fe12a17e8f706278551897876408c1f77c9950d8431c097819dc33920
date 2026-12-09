@@ -1,0 +1,15 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+unless {
+  [
+    "Finance-Reporting",
+    "Finance-Ledger-Users",
+    "Expense-App-Users",
+    "VPN-Users",
+    "Wiki-Readers",
+    "Dashboard-Viewers"
+  ].contains(context.input.group_name)
+};

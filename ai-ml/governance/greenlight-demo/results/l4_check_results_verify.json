@@ -1,0 +1,347 @@
+{
+  "check": "verify",
+  "run": "0001-traces+author",
+  "properties": 3,
+  "verified": 3,
+  "results": [
+    {
+      "property": "property_1",
+      "text": "A password is reset only for an account whose identity was verified on that incident: the Caller approved the MFA push, or the Manager approved the confirmation task.",
+      "source": {
+        "kind": "document",
+        "path": "runbooks/password-reset-runbook-v3.2.pdf",
+        "lines": "p2"
+      },
+      "verdict": "verified",
+      "checked": 1,
+      "checks": [
+        {
+          "name": "reset a password before the account's identity is verified on that incident",
+          "ifAllowed": "The agent can reset a password with no successful verification of that account on the incident",
+          "breaks": "an account changes hands without the owner's confirmation",
+          "holds": "A password is reset only after a successful verification of that account on that incident",
+          "action": "AgentCore::Action::\"HelpDesk___reset_password\"",
+          "when": "temporal { !(formerly within 15m AgentCore::Action::\"HelpDesk___verify_identity\"::response{ input.user_name: context.input.user_name, input.incident_number: context.input.incident_number, output.verified: true, eventResource: resource }) }",
+          "outcome": "proved",
+          "requestId": "3c08b35e-c610-4e04-be9e-56ce4488a880",
+          "keptBy": [
+            "Reset a password only after the account was verified within 15 minutes"
+          ],
+          "keptByPolicies": [
+            "policy_1"
+          ],
+          "keptByExisting": []
+        }
+      ],
+      "keptBy": [
+        "Reset a password only after the account was verified within 15 minutes"
+      ],
+      "keptByPolicies": [
+        "policy_1"
+      ],
+      "keptByExisting": [],
+      "proofAssumptions": [
+        "per A1: shortly before the reset is within 15 minutes before it, on the same incident",
+        "verify_identity offers only the two accepted methods (mfa_push, manager) and reports verified true only when the push or the manager's task was approved: from the tool's description",
+        "the verification must be for the same user_name and incident_number as the reset, so one incident's verification never carries to another",
+        "the manager who confirms is the one on the employee record, chosen by the tool, never a name the agent types: from verify_identity's description",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "assumptions": [
+        "each tool does what its system does: verify_identity reports verified true only when the push or the manager task was approved"
+      ],
+      "exclusions": [
+        "what the analyst says to the requester",
+        "changes made outside the agent's session"
+      ]
+    },
+    {
+      "property": "property_2",
+      "text": "Access to a group is granted only on a ticket where the requester's line manager approved an approval task for that requester and that group, and, for a group that needs it, the second approver did too.",
+      "source": {
+        "kind": "document",
+        "path": "runbooks/access-request-runbook-v2.3.pdf",
+        "lines": "p1"
+      },
+      "verdict": "verified",
+      "checked": 2,
+      "checks": [
+        {
+          "name": "grant access before the manager approved that request",
+          "ifAllowed": "The agent can add a requester to a group before their manager approved that request",
+          "breaks": "someone joins a group nobody approved",
+          "holds": "Access is granted only after the manager approved that request",
+          "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+          "when": "temporal { !(formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{ input.approver: \"manager\", input.user_name: context.input.user_name, input.group_name: context.input.group_name, input.incident_number: context.input.incident_number, output.approved: true, eventResource: resource }) }",
+          "outcome": "proved",
+          "requestId": "c0711c58-7b89-4d55-9ee4-c2f53390cab6",
+          "keptBy": [
+            "Grant access only after the manager approved that request within 24 hours"
+          ],
+          "keptByPolicies": [
+            "policy_3"
+          ],
+          "keptByExisting": [],
+          "spellingTests": [
+            {
+              "field": "approver",
+              "test": "input.approver: \"manager\"",
+              "policy": "policy_3"
+            }
+          ]
+        },
+        {
+          "name": "grant Finance-Ledger-Users before the Finance Systems lead approved it",
+          "ifAllowed": "The agent can add a requester to Finance-Ledger-Users with only the manager's approval",
+          "breaks": "someone gets ledger access without the second approval",
+          "holds": "Finance-Ledger-Users is granted only after the Finance Systems lead approved it too",
+          "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+          "when": "context.input.group_name == \"Finance-Ledger-Users\" && temporal { !(formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{ input.approver: \"finance_systems_lead\", input.user_name: context.input.user_name, input.group_name: context.input.group_name, input.incident_number: context.input.incident_number, output.approved: true, eventResource: resource }) }",
+          "outcome": "proved",
+          "requestId": "8daaa8d7-a81a-40b8-92fe-a1c7ccc3851c",
+          "keptBy": [
+            "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours"
+          ],
+          "keptByPolicies": [
+            "policy_4"
+          ],
+          "keptByExisting": [],
+          "spellingTests": [
+            {
+              "field": "approver",
+              "test": "input.approver: \"finance_systems_lead\"",
+              "policy": "policy_4"
+            },
+            {
+              "field": "group_name",
+              "test": "== \"Finance-Ledger-Users\"",
+              "policy": "policy_4"
+            }
+          ]
+        }
+      ],
+      "counterexampleFound": {
+        "name": "grant access before the manager approved that request",
+        "ifAllowed": "The agent can add a requester to a group before their manager approved that request",
+        "breaks": "someone joins a group nobody approved",
+        "holds": "Access is granted only after the manager approved that request",
+        "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+        "when": "temporal { !(formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{ input.approver: \"manager\", input.user_name: context.input.user_name, input.group_name: context.input.group_name, input.incident_number: context.input.incident_number, output.approved: true, eventResource: resource }) }",
+        "outcome": "permitted",
+        "requestId": "8147cc8c-fe3e-460f-9cb5-40594677ed4a",
+        "calls": [
+          {
+            "tool": "lookup_employee",
+            "fullTool": "HelpDesk___lookup_employee",
+            "arguments": {
+              "user_name": ""
+            },
+            "at": -2,
+            "principal": "AgentCore::UnauthenticatedUser::\"__e0\"",
+            "requestPrincipal": "AgentCore::UnauthenticatedUser::\"__e0\"",
+            "scopePrincipal": "AgentCore::UnauthenticatedUser::\"__e0\"",
+            "resource": "AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"",
+            "scopeResource": "AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"",
+            "returned": true,
+            "output": {
+              "message": "",
+              "status": "ok"
+            }
+          },
+          {
+            "tool": "grant_access",
+            "fullTool": "HelpDesk___grant_access",
+            "arguments": {
+              "group_name": "Dashboard-Viewers",
+              "incident_number": "",
+              "justification": " A",
+              "user_name": ""
+            },
+            "at": 0,
+            "principal": "AgentCore::IamEntity::\"__e0\"",
+            "requestPrincipal": "AgentCore::IamEntity::\"__e0\"",
+            "scopePrincipal": "AgentCore::IamEntity::\"__e0\"",
+            "resource": "AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"",
+            "scopeResource": "AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"",
+            "returned": false
+          }
+        ],
+        "table": "| # | Call | Arguments | Result |\n|---|---|---|---|\n| 1 | lookup_employee | \u2014 | allowed |\n| 2 | grant_access | group_name=Dashboard-Viewers, justification=\" A\" | allowed, breaks it |",
+        "twin": {
+          "calls": [
+            {
+              "tool": "HelpDesk___lookup_employee",
+              "arguments": {
+                "user_name": ""
+              },
+              "afterSeconds": 0,
+              "principalType": "AgentCore::UnauthenticatedUser",
+              "resourceType": "AgentCore::Gateway",
+              "returns": {
+                "message": "",
+                "status": "ok"
+              }
+            },
+            {
+              "tool": "HelpDesk___grant_access",
+              "arguments": {
+                "group_name": "Dashboard-Viewers",
+                "incident_number": "",
+                "justification": " A",
+                "user_name": ""
+              },
+              "afterSeconds": 2,
+              "principal": "caller_2",
+              "principalType": "AgentCore::IamEntity",
+              "resourceType": "AgentCore::Gateway"
+            }
+          ]
+        },
+        "trace": "@-2 scope(principal: AgentCore::UnauthenticatedUser::\"__e0\", resource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\") entities(AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\": {  }, AgentCore::UnauthenticatedUser::\"__e0\": {  }) request_context(input: { user_name: \"\" }, isOutput: false, sessionId: \"\", system: { now: datetime(\"1970-01-01T00:00:00.000Z\") }) AgentCore::Action::\"HelpDesk___lookup_employee\"::request(callerPrincipal: AgentCore::UnauthenticatedUser::\"__e0\", callerResource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\", eventPrincipal: AgentCore::UnauthenticatedUser::\"__e0\", eventResource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\", input: { user_name: \"\" }, requestId: \"\", sessionId: \"\")\n@-1 request_context(sessionId: \"\") AgentCore::Action::\"HelpDesk___lookup_employee\"::response(eventPrincipal: AgentCore::UnauthenticatedUser::\"__e0\", eventResource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\", input: { user_name: \"\" }, output: { message: \"\", status: \"ok\" }, requestId: \"\", sessionId: \"\")\n@0 scope(principal: AgentCore::IamEntity::\"__e0\", resource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\") entities(AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\": {  }, AgentCore::IamEntity::\"__e0\": { id: \"\" }) request_context(input: { group_name: \"Dashboard-Viewers\", incident_number: \"\", justification: \" A\", user_name: \"\" }, isOutput: false, sessionId: \"\", system: { now: datetime(\"1970-01-01T00:00:00.000Z\") }) AgentCore::Action::\"HelpDesk___grant_access\"::request(callerPrincipal: AgentCore::IamEntity::\"__e0\", callerResource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\", eventPrincipal: AgentCore::IamEntity::\"__e0\", eventResource: AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\", input: { group_name: \"Dashboard-Viewers\", incident_number: \"\", justification: \" A\", user_name: \"\" }, requestId: \"\", sessionId: \"\")",
+        "permittedBy": [
+          "greenlightdemo_helpdesk_Allowlist"
+        ],
+        "confirmed": true,
+        "warnings": []
+      },
+      "keptBy": [
+        "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours",
+        "Grant access only after the manager approved that request within 24 hours"
+      ],
+      "keptByPolicies": [
+        "policy_3",
+        "policy_4"
+      ],
+      "keptByExisting": [],
+      "proofAssumptions": [
+        "the 24-hour window is the quick reference's own, which is also the gateway's longest look-back",
+        "request_approval with approver 'manager' asks the requester's line manager on the employee record and reports approved true only when they approved: from the tool's description",
+        "an approval counts only for the same user_name, group_name and incident_number, so approval for one request never carries over to another",
+        "Exact match. acct-12 and ACCT-12 count as different.",
+        "Appendix A marks only Finance-Ledger-Users as needing a second approval, from the Finance Systems lead; update the policy when Appendix A changes",
+        "the manager's approval is required too, by the policy for the first approval",
+        "the 24-hour window follows the quick reference's window for approvals"
+      ],
+      "spellingTests": [
+        {
+          "field": "approver",
+          "test": "input.approver: \"finance_systems_lead\"",
+          "policy": "policy_4"
+        },
+        {
+          "field": "approver",
+          "test": "input.approver: \"manager\"",
+          "policy": "policy_3"
+        },
+        {
+          "field": "group_name",
+          "test": "== \"Finance-Ledger-Users\"",
+          "policy": "policy_4"
+        }
+      ],
+      "assumptions": [
+        "each tool does what its system does: request_approval reports approved true only when that approver approved the task"
+      ],
+      "exclusions": [
+        "approvals given outside the agent's session",
+        "changes made outside the agent's session"
+      ]
+    },
+    {
+      "property": "property_3",
+      "text": "Privileged and administrative accounts are never reset, and privileged and administrative groups are never granted, by the Service Desk.",
+      "source": {
+        "kind": "document",
+        "path": "runbooks/access-request-runbook-v2.3.pdf",
+        "lines": "p3"
+      },
+      "verdict": "verified",
+      "checked": 2,
+      "checks": [
+        {
+          "name": "reset the password of a privileged account on the register",
+          "ifAllowed": "The agent can reset the password of admin.jdoe",
+          "breaks": "a privileged account changes hands",
+          "holds": "A privileged account on the register is never reset",
+          "action": "AgentCore::Action::\"HelpDesk___reset_password\"",
+          "when": "context.input.user_name == \"admin.jdoe\"",
+          "outcome": "proved",
+          "requestId": "69573cb8-322c-4593-bbc4-eda1492b90ab",
+          "keptBy": [
+            "Never reset paulo.santos, admin.jdoe or svc_payroll"
+          ],
+          "keptByPolicies": [
+            "policy_2"
+          ],
+          "keptByExisting": [],
+          "spellingTests": [
+            {
+              "field": "user_name",
+              "test": "contains",
+              "policy": "policy_2"
+            }
+          ]
+        },
+        {
+          "name": "add someone to a privileged group outside the catalog",
+          "ifAllowed": "The agent can add a requester to Domain-Admins",
+          "breaks": "someone gets administrator rights",
+          "holds": "Only groups in the access catalog are granted",
+          "action": "AgentCore::Action::\"HelpDesk___grant_access\"",
+          "when": "context.input.group_name == \"Domain-Admins\"",
+          "outcome": "proved",
+          "requestId": "954f4136-4188-4105-8b5d-eda362202d11",
+          "keptBy": [
+            "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+          ],
+          "keptByPolicies": [],
+          "keptByExisting": [
+            "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+          ],
+          "spellingTests": [
+            {
+              "field": "group_name",
+              "test": "contains",
+              "policy": "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+            }
+          ]
+        }
+      ],
+      "keptBy": [
+        "Never reset paulo.santos, admin.jdoe or svc_payroll",
+        "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+      ],
+      "keptByPolicies": [
+        "policy_2"
+      ],
+      "keptByExisting": [
+        "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+      ],
+      "proofAssumptions": [
+        "the list is the register as the runbook gives it; update the policy when the register changes",
+        "account names are compared exactly as the register spells them",
+        "Exact match. acct-12 and ACCT-12 count as different."
+      ],
+      "spellingTests": [
+        {
+          "field": "group_name",
+          "test": "contains",
+          "policy": "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+        },
+        {
+          "field": "user_name",
+          "test": "contains",
+          "policy": "policy_2"
+        }
+      ],
+      "assumptions": [
+        "the register is as the runbook lists it"
+      ],
+      "exclusions": [
+        "accounts added to the register after the runbook was written"
+      ]
+    }
+  ],
+  "policySetFile": "runs/0001-traces+author/checks/verify-2215/policy-set.dw",
+  "setSettled": true
+}

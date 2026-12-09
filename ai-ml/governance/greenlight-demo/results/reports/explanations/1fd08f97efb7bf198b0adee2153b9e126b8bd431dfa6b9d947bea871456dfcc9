@@ -1,0 +1,15 @@
+Only past events with this request's sessionId count.
+
+@id("policy_1")
+FORBID any principal to perform HelpDesk___reset_password on the resource Gateway "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+  when:
+    not (a HelpDesk___verify_identity response with this request's user_name and incident_number and output verified = true and eventResource = the resource occurred within the last 15 minutes)
+
+@id("policy_2")
+FORBID any principal to perform HelpDesk___reset_password on the resource Gateway "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+  when: ["paulo.santos", "admin.jdoe", "svc_payroll"] contains the request's user_name
+
+@id("policy_3")
+FORBID any principal to perform HelpDesk___grant_access on the resource Gateway "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+  when:
+    not (a HelpDesk___request_approval response with approver = "manager" and this request's user_name, group_name, and incident_number and output approved = true and eventResource = the resource occurred within the last 24 hours)

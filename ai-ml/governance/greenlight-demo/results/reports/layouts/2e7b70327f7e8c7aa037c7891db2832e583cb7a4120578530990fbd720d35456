@@ -1,0 +1,17 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___request_approval"::response{
+      input.approver: "manager",
+      input.user_name: context.input.user_name,
+      input.group_name: context.input.group_name,
+      input.incident_number: context.input.incident_number,
+      output.approved: true,
+      eventResource: resource
+    }
+  )
+};

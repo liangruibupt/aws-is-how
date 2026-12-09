@@ -1,0 +1,82 @@
+## BEFORE log-only deploy  04:46:14Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+## AFTER log-only deploy  04:49:17Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   LOG_ONLY
+## BEFORE promote  04:57:23Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   LOG_ONLY
+## AFTER promote to enforce  05:02:49Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   ACTIVE
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   ACTIVE
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   ACTIVE
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   ACTIVE
+## BEFORE rollback  05:14:02Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   ACTIVE
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   ACTIVE
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   ACTIVE
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   ACTIVE
+## AFTER rollback  05:18:44Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   LOG_ONLY
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   LOG_ONLY
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   LOG_ONLY
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   LOG_ONLY
+## AFTER re-apply (enforce)  05:23:04Z
+engine mode on gateway: "ENFORCE"
+  greenlightdemo_helpdesk_Allowlist                    ACTIVE   ACTIVE
+  greenlightdemo_helpdesk_DenyPrivilegedGroups         ACTIVE   ACTIVE
+  pb_iqj1f8_close_needs_work_note                      ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_justification                  ACTIVE   ACTIVE
+  pb_iqj1f8_grant_needs_manager_approval               ACTIVE   ACTIVE
+  pb_iqj1f8_grant_only_catalog_groups                  ACTIVE   ACTIVE
+  pb_iqj1f8_ledger_needs_lead_approval                 ACTIVE   ACTIVE
+  pb_iqj1f8_no_reset_register_accounts                 ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_employee_lookup                ACTIVE   ACTIVE
+  pb_iqj1f8_reset_needs_verified_identity              ACTIVE   ACTIVE

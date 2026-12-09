@@ -1,0 +1,3 @@
+Rule 1
+FORBID any principal to perform HelpDesk___grant_access on the resource Gateway "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+  when: ["Domain-Admins", "Payroll-Admins", "Prod-DB-Admins", "HelpDesk-Admins"] contains the request's group_name

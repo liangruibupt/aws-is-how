@@ -1,0 +1,12 @@
+// P3: at most 3 process_refund requests per session in 1h (4th is denied). Not a security control: caller picks the session id.
+forbid (
+  principal,
+  action == AgentCore::Action::"RefundTarget___process_refund",
+  resource == AgentCore::Gateway::"{{GATEWAY_ARN}}"
+)
+when temporal {
+  exists (n: Long).
+    (count for (t: Timepoint).
+      where (formerly within 1h (AgentCore::Action::"RefundTarget___process_refund"::request{ eventResource: resource } && tp(t)))) == n
+    && n > 3
+};

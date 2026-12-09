@@ -1,0 +1,12 @@
+{
+  "question": "sha256:4a19cb87c0b8fce1a9cc6ebc1583fc595565465ae47cb47362cf318389ca29e4",
+  "text": "Rollback\n\nThe promote is in effect: the policies it enforced deny calls on greenlightdemo-helpdesk-gateway. Rollback can put them back in log only, or take them off.\n\nBack to log only changes this:\n\nRestore pb_iqj1f8_close_needs_work_note to how it was (log only)\nRestore pb_iqj1f8_grant_needs_employee_lookup to how it was (log only)\nRestore pb_iqj1f8_grant_needs_justification to how it was (log only)\nRestore pb_iqj1f8_grant_needs_manager_approval to how it was (log only)\nRestore pb_iqj1f8_grant_only_catalog_groups to how it was (log only)\nRestore pb_iqj1f8_ledger_needs_lead_approval to how it was (log only)\nRestore pb_iqj1f8_no_reset_register_accounts to how it was (log only)\nRestore pb_iqj1f8_reset_needs_employee_lookup to how it was (log only)\nRestore pb_iqj1f8_reset_needs_verified_identity to how it was (log only)\n\nThis changes the mode of 9 policies, one at a time, in about 55 seconds. Allows come off first and blocks last. Until it finishes, your agent may be denied more than usual, never less.\n\nWhat should rollback do on greenlightdemo-helpdesk-gateway?",
+  "options": [
+    "Back to log only",
+    "Remove ours",
+    "Keep it"
+  ],
+  "confirms": [
+    "Back to log only"
+  ]
+}

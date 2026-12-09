@@ -1,0 +1,19 @@
+{
+  "deleted": [
+    {
+      "id": "03r06szzacgb",
+      "name": "gvtest-gr-refund-agent-live"
+    },
+    {
+      "id": "bo1b53f5vje5",
+      "name": "gvtest-gr-refund-agent"
+    }
+  ],
+  "leftovers": {
+    "guardrails": [],
+    "iam_roles": [],
+    "iam_policies": [],
+    "log_groups": []
+  },
+  "clean": true
+}

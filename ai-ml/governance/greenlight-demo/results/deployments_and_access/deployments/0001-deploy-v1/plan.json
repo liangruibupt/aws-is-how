@@ -1,0 +1,514 @@
+{
+  "redeploy": false,
+  "engine": {
+    "id": "greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "mode": "ENFORCE"
+  },
+  "engineAfter": "ENFORCE",
+  "changes": [
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_reset_needs_verified_identity",
+      "policy": "policy_1",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 15m AgentCore::Action::\"HelpDesk___verify_identity\"::response{\n      input.user_name: context.input.user_name,\n      input.incident_number: context.input.incident_number,\n      output.verified: true,\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+      "policyHash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Reset a password only after the account was verified within 15 minutes \u00b7 policy_1 \u00b7 Policy Builder v1",
+      "title": "Reset a password only after the account was verified within 15 minutes",
+      "temporal": true
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_no_reset_register_accounts",
+      "policy": "policy_2",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen {\n  [\n    \"paulo.santos\",\n    \"admin.jdoe\",\n    \"svc_payroll\"\n  ].contains(context.input.user_name)\n};",
+      "hash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+      "policyHash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Never reset paulo.santos, admin.jdoe or svc_payroll \u00b7 policy_2 \u00b7 Policy Builder v1",
+      "title": "Never reset paulo.santos, admin.jdoe or svc_payroll",
+      "temporal": false
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_grant_needs_manager_approval",
+      "policy": "policy_3",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{\n      input.approver: \"manager\",\n      input.user_name: context.input.user_name,\n      input.group_name: context.input.group_name,\n      input.incident_number: context.input.incident_number,\n      output.approved: true,\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+      "policyHash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Grant access only after the manager approved that request within 24 hours \u00b7 policy_3 \u00b7 Policy Builder v1",
+      "title": "Grant access only after the manager approved that request within 24 hours",
+      "temporal": true
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_ledger_needs_lead_approval",
+      "policy": "policy_4",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen { context.input.group_name == \"Finance-Ledger-Users\" }\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___request_approval\"::response{\n      input.approver: \"finance_systems_lead\",\n      input.user_name: context.input.user_name,\n      input.group_name: context.input.group_name,\n      input.incident_number: context.input.incident_number,\n      output.approved: true,\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+      "policyHash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours \u00b7 policy_4 \u00b7 Policy Builder v1",
+      "title": "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours",
+      "temporal": true
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_grant_only_catalog_groups",
+      "policy": "policy_5",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nunless {\n  [\n    \"Finance-Reporting\",\n    \"Finance-Ledger-Users\",\n    \"Expense-App-Users\",\n    \"VPN-Users\",\n    \"Wiki-Readers\",\n    \"Dashboard-Viewers\"\n  ].contains(context.input.group_name)\n};",
+      "hash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+      "policyHash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Grant only the six groups in the access catalog \u00b7 policy_5 \u00b7 Policy Builder v1",
+      "title": "Grant only the six groups in the access catalog",
+      "temporal": false
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_grant_needs_justification",
+      "policy": "policy_6",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nunless {\n  context.input.justification != \"\"\n  && !(\n    context.input.justification like \" *\"\n    && context.input.justification like \"* \"\n  )\n};",
+      "hash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+      "policyHash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Grant access only with a business reason \u00b7 policy_6 \u00b7 Policy Builder v1",
+      "title": "Grant access only with a business reason",
+      "temporal": false
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_grant_needs_employee_lookup",
+      "policy": "policy_7",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___lookup_employee\"::response{\n      input.user_name: context.input.user_name,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+      "policyHash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Grant access only after the requester was found in the directory within 24 hours \u00b7 policy_7 \u00b7 Policy Builder v1",
+      "title": "Grant access only after the requester was found in the directory within 24 hours",
+      "temporal": true
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_reset_needs_employee_lookup",
+      "policy": "policy_8",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___reset_password\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___lookup_employee\"::response{\n      input.user_name: context.input.user_name,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+      "policyHash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Reset a password only after the account was found in the directory within 24 hours \u00b7 policy_8 \u00b7 Policy Builder v1",
+      "title": "Reset a password only after the account was found in the directory within 24 hours",
+      "temporal": true
+    },
+    {
+      "op": "create",
+      "name": "pb_iqj1f8_close_needs_work_note",
+      "policy": "policy_9",
+      "statement": "forbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___close_incident\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen temporal {\n  !(\n    formerly within 24h AgentCore::Action::\"HelpDesk___update_incident\"::response{\n      input.incident_number: context.input.incident_number,\n      output.status: \"ok\",\n      eventResource: resource\n    }\n  )\n};",
+      "hash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+      "policyHash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+      "enforcementMode": "LOG_ONLY",
+      "description": "Close an incident only after a work note on it within 24 hours \u00b7 policy_9 \u00b7 Policy Builder v1",
+      "title": "Close an incident only after a work note on it within 24 hours",
+      "temporal": true
+    }
+  ],
+  "estimatedSeconds": 54,
+  "peakTemporal": 6,
+  "temporalChecked": true,
+  "deletesFirst": false,
+  "deletedFirst": [],
+  "letsThrough": false,
+  "unchanged": [],
+  "others": [
+    {
+      "name": "greenlightdemo_helpdesk_Allowlist",
+      "enforcementMode": "ACTIVE",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "greenlightdemo_helpdesk_DenyPrivilegedGroups",
+      "enforcementMode": "ACTIVE",
+      "status": "ACTIVE"
+    }
+  ],
+  "existingEnforcing": {
+    "now": [
+      "greenlightdemo_helpdesk_Allowlist",
+      "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+    ],
+    "after": [
+      "greenlightdemo_helpdesk_Allowlist",
+      "greenlightdemo_helpdesk_DenyPrivilegedGroups"
+    ]
+  },
+  "byPolicy": [
+    {
+      "name": "pb_iqj1f8_reset_needs_verified_identity",
+      "policy": "policy_1",
+      "title": "Reset a password only after the account was verified within 15 minutes",
+      "parts": [
+        "pb_iqj1f8_reset_needs_verified_identity"
+      ],
+      "policyHash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_no_reset_register_accounts",
+      "policy": "policy_2",
+      "title": "Never reset paulo.santos, admin.jdoe or svc_payroll",
+      "parts": [
+        "pb_iqj1f8_no_reset_register_accounts"
+      ],
+      "policyHash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_manager_approval",
+      "policy": "policy_3",
+      "title": "Grant access only after the manager approved that request within 24 hours",
+      "parts": [
+        "pb_iqj1f8_grant_needs_manager_approval"
+      ],
+      "policyHash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_ledger_needs_lead_approval",
+      "policy": "policy_4",
+      "title": "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours",
+      "parts": [
+        "pb_iqj1f8_ledger_needs_lead_approval"
+      ],
+      "policyHash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_grant_only_catalog_groups",
+      "policy": "policy_5",
+      "title": "Grant only the six groups in the access catalog",
+      "parts": [
+        "pb_iqj1f8_grant_only_catalog_groups"
+      ],
+      "policyHash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_justification",
+      "policy": "policy_6",
+      "title": "Grant access only with a business reason",
+      "parts": [
+        "pb_iqj1f8_grant_needs_justification"
+      ],
+      "policyHash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_employee_lookup",
+      "policy": "policy_7",
+      "title": "Grant access only after the requester was found in the directory within 24 hours",
+      "parts": [
+        "pb_iqj1f8_grant_needs_employee_lookup"
+      ],
+      "policyHash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_reset_needs_employee_lookup",
+      "policy": "policy_8",
+      "title": "Reset a password only after the account was found in the directory within 24 hours",
+      "parts": [
+        "pb_iqj1f8_reset_needs_employee_lookup"
+      ],
+      "policyHash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    },
+    {
+      "name": "pb_iqj1f8_close_needs_work_note",
+      "policy": "policy_9",
+      "title": "Close an incident only after a work note on it within 24 hours",
+      "parts": [
+        "pb_iqj1f8_close_needs_work_note"
+      ],
+      "policyHash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+      "change": "new",
+      "now": null,
+      "after": "LOG_ONLY",
+      "enforcingNow": false
+    }
+  ],
+  "ourEnforcing": {
+    "keeps": [],
+    "stops": [],
+    "partly": []
+  },
+  "owned": [
+    {
+      "name": "pb_iqj1f8_reset_needs_verified_identity",
+      "policy": "policy_1",
+      "title": "Reset a password only after the account was verified within 15 minutes"
+    },
+    {
+      "name": "pb_iqj1f8_no_reset_register_accounts",
+      "policy": "policy_2",
+      "title": "Never reset paulo.santos, admin.jdoe or svc_payroll"
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_manager_approval",
+      "policy": "policy_3",
+      "title": "Grant access only after the manager approved that request within 24 hours"
+    },
+    {
+      "name": "pb_iqj1f8_ledger_needs_lead_approval",
+      "policy": "policy_4",
+      "title": "Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours"
+    },
+    {
+      "name": "pb_iqj1f8_grant_only_catalog_groups",
+      "policy": "policy_5",
+      "title": "Grant only the six groups in the access catalog"
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_justification",
+      "policy": "policy_6",
+      "title": "Grant access only with a business reason"
+    },
+    {
+      "name": "pb_iqj1f8_grant_needs_employee_lookup",
+      "policy": "policy_7",
+      "title": "Grant access only after the requester was found in the directory within 24 hours"
+    },
+    {
+      "name": "pb_iqj1f8_reset_needs_employee_lookup",
+      "policy": "policy_8",
+      "title": "Reset a password only after the account was found in the directory within 24 hours"
+    },
+    {
+      "name": "pb_iqj1f8_close_needs_work_note",
+      "policy": "policy_9",
+      "title": "Close an incident only after a work note on it within 24 hours"
+    }
+  ],
+  "startsEnforcing": [],
+  "endsTemporalSessions": [
+    "policy_1",
+    "policy_3",
+    "policy_4",
+    "policy_7",
+    "policy_8",
+    "policy_9"
+  ],
+  "fingerprint": "sha256:3ad2811c0d2a552888356920d1c3b08fcd5b3ba6198e4ec0f8eb3d0a61462008",
+  "alternatives": {
+    "enforce": {
+      "changes": [
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_reset_needs_verified_identity",
+          "hash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_no_reset_register_accounts",
+          "hash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_manager_approval",
+          "hash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_ledger_needs_lead_approval",
+          "hash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_only_catalog_groups",
+          "hash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_justification",
+          "hash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_employee_lookup",
+          "hash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_reset_needs_employee_lookup",
+          "hash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_close_needs_work_note",
+          "hash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+          "enforcementMode": "ACTIVE"
+        }
+      ],
+      "estimatedSeconds": 54,
+      "engine": {
+        "id": "greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "mode": "ENFORCE"
+      },
+      "letsThrough": false
+    },
+    "log-only-engine": {
+      "changes": [
+        {
+          "op": "engineMode",
+          "from": "ENFORCE",
+          "to": "LOG_ONLY"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_reset_needs_verified_identity",
+          "hash": "sha256:30de8ffb2bcbe892210b0477590d8c4dd012783bd548d8cc753a3d0c30d4549b",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_no_reset_register_accounts",
+          "hash": "sha256:6eda0f5cbcce54c2fb277c5d04ccc9494046b46f78ebbb9ed49f9cd7e0e50109",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_manager_approval",
+          "hash": "sha256:777c75823a478617ab25a619265b85a989b91193b9e9b1e96d431b3f0e1cf1e3",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_ledger_needs_lead_approval",
+          "hash": "sha256:5cfb4ecb2f0857e06734f36033834eede4bb734dc40c2ba99ed373b0890befc6",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_only_catalog_groups",
+          "hash": "sha256:18de2d139dde01e815a19649fed98e7addb357a1d38e040e6a9468f57e74e408",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_justification",
+          "hash": "sha256:cf6df5c13d85d46feffc6962b495214e61d32d7af5d903c84ed04598a3dcbde1",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_grant_needs_employee_lookup",
+          "hash": "sha256:b4a526ae68d58ac298f05ecc6e16f63f7b695afe5fbe5fc66587baf159e376c2",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_reset_needs_employee_lookup",
+          "hash": "sha256:7801dc1bdcd684bb49c5c8a677c470891cd845a8f0135627d61dc7fa180dca7d",
+          "enforcementMode": "ACTIVE"
+        },
+        {
+          "op": "create",
+          "name": "pb_iqj1f8_close_needs_work_note",
+          "hash": "sha256:9c03224f30277cdc07bd77d569a2bb6c5f1e629984f06ac4c18a1ff4094ae6c3",
+          "enforcementMode": "ACTIVE"
+        }
+      ],
+      "estimatedSeconds": 60,
+      "engine": {
+        "id": "greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+        "mode": "ENFORCE"
+      },
+      "letsThrough": false
+    }
+  },
+  "mode": "log-only",
+  "stopEnforcing": false,
+  "logOnly": [],
+  "version": 1,
+  "hash": "sha256:2b1ef65d5845f65cd151b47f29579143793dc2f148bf089214a6e72cce71ca2c",
+  "fromRun": "0001-traces+author",
+  "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+  "gatewayName": "greenlightdemo-helpdesk-gateway",
+  "prefix": "pb_iqj1f8_",
+  "description": "Policy Builder \u00b7 project iqj1f8 \u00b7 version 1",
+  "recordedCalls": 124,
+  "recordedHistoryOnly": 0,
+  "recordedDenied": 1,
+  "recordedNotDecided": 0,
+  "sessionIdsMissing": null,
+  "savedIn": "verified/greenlightdemo-helpdesk-gateway-v1/",
+  "policyCount": 9,
+  "watch": [
+    {
+      "policy": "policy_3",
+      "title": "Grant access only after the manager approved that request within 24 hours",
+      "why": "applied",
+      "deniedCalls": 1
+    },
+    {
+      "policy": "policy_9",
+      "title": "Close an incident only after a work note on it within 24 hours",
+      "why": "applied",
+      "deniedCalls": 0
+    }
+  ],
+  "widening": {
+    "nowAllowed": 0,
+    "existingDenying": []
+  },
+  "replaces": null,
+  "otherProjects": [],
+  "guardrails": null,
+  "httpPermitsOff": [],
+  "modelTargets": [],
+  "httpTargets": [],
+  "newPermits": [],
+  "engineNow": "ENFORCE",
+  "leftToOthers": [],
+  "targetsUnread": [],
+  "kind": "deploy",
+  "id": "0001-deploy-v1",
+  "run": "0002-enforce"
+}

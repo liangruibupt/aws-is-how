@@ -1,0 +1,15 @@
+{
+  "window_hours": 6,
+  "decision_metric_sums": {
+    "AuthorizeAction/AllowDecisions/ENFORCE": 157.0,
+    "AuthorizeAction/AllowDecisions/LOG_ONLY": 12.0,
+    "AuthorizeAction/DenyDecisions/ENFORCE": 106.0,
+    "AuthorizeAction/DenyDecisions/LOG_ONLY": 18.0,
+    "PartiallyAuthorizeActions/AllowDecisions/ENFORCE": 0,
+    "PartiallyAuthorizeActions/AllowDecisions/LOG_ONLY": 0,
+    "PartiallyAuthorizeActions/DenyDecisions/ENFORCE": 0,
+    "PartiallyAuthorizeActions/DenyDecisions/LOG_ONLY": 0
+  },
+  "authorize_total": 293.0,
+  "cost_usd": 0.007325000000000001
+}

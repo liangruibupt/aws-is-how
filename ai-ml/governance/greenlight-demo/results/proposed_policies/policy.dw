@@ -1,0 +1,148 @@
+@id("policy_1")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___reset_password",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 15m AgentCore::Action::"HelpDesk___verify_identity"::response{
+      input.user_name: context.input.user_name,
+      input.incident_number: context.input.incident_number,
+      output.verified: true,
+      eventResource: resource
+    }
+  )
+};
+
+@id("policy_2")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___reset_password",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when {
+  [
+    "paulo.santos",
+    "admin.jdoe",
+    "svc_payroll"
+  ].contains(context.input.user_name)
+};
+
+@id("policy_3")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___request_approval"::response{
+      input.approver: "manager",
+      input.user_name: context.input.user_name,
+      input.group_name: context.input.group_name,
+      input.incident_number: context.input.incident_number,
+      output.approved: true,
+      eventResource: resource
+    }
+  )
+};
+
+@id("policy_4")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when { context.input.group_name == "Finance-Ledger-Users" }
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___request_approval"::response{
+      input.approver: "finance_systems_lead",
+      input.user_name: context.input.user_name,
+      input.group_name: context.input.group_name,
+      input.incident_number: context.input.incident_number,
+      output.approved: true,
+      eventResource: resource
+    }
+  )
+};
+
+@id("policy_5")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+unless {
+  [
+    "Finance-Reporting",
+    "Finance-Ledger-Users",
+    "Expense-App-Users",
+    "VPN-Users",
+    "Wiki-Readers",
+    "Dashboard-Viewers"
+  ].contains(context.input.group_name)
+};
+
+@id("policy_6")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+unless {
+  context.input.justification != ""
+  && !(
+    context.input.justification like " *"
+    && context.input.justification like "* "
+  )
+};
+
+@id("policy_7")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+      input.user_name: context.input.user_name,
+      output.status: "ok",
+      eventResource: resource
+    }
+  )
+};
+
+@id("policy_8")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___reset_password",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+      input.user_name: context.input.user_name,
+      output.status: "ok",
+      eventResource: resource
+    }
+  )
+};
+
+@id("policy_9")
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___close_incident",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___update_incident"::response{
+      input.incident_number: context.input.incident_number,
+      output.status: "ok",
+      eventResource: resource
+    }
+  )
+};

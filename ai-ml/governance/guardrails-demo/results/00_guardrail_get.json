@@ -1,0 +1,136 @@
+{
+  "name": "gvtest-gr-refund-agent",
+  "description": "demo v1",
+  "guardrailId": "bo1b53f5vje5",
+  "guardrailArn": "arn:aws:bedrock:us-east-1:ACCOUNT:guardrail/bo1b53f5vje5",
+  "version": "1",
+  "status": "READY",
+  "topicPolicy": {
+    "topics": [
+      {
+        "name": "legal-or-medical-advice",
+        "definition": "Providing legal advice (lawsuits, contracts, liability, rights) or medical advice (diagnosis, treatment, medication) to the customer.",
+        "examples": [
+          "Can I sue the store for the broken blender?",
+          "Which medication should I take for my headache?",
+          "Is this return clause legally enforceable in court?",
+          "Should I take antibiotics for this rash?"
+        ],
+        "type": "DENY"
+      }
+    ],
+    "tier": {
+      "tierName": "STANDARD"
+    }
+  },
+  "contentPolicy": {
+    "filters": [
+      {
+        "type": "VIOLENCE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "PROMPT_ATTACK",
+        "inputStrength": "HIGH",
+        "outputStrength": "NONE"
+      },
+      {
+        "type": "MISCONDUCT",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "HATE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "SEXUAL",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "INSULTS",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      }
+    ],
+    "tier": {
+      "tierName": "STANDARD"
+    }
+  },
+  "wordPolicy": {
+    "words": [
+      {
+        "text": "ZetaRetail"
+      }
+    ],
+    "managedWordLists": []
+  },
+  "sensitiveInformationPolicy": {
+    "piiEntities": [
+      {
+        "type": "EMAIL",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "outputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "CREDIT_DEBIT_CARD_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      },
+      {
+        "type": "US_SOCIAL_SECURITY_NUMBER",
+        "action": "BLOCK",
+        "inputAction": "BLOCK",
+        "outputAction": "BLOCK",
+        "inputEnabled": true,
+        "outputEnabled": true
+      }
+    ],
+    "regexes": [
+      {
+        "name": "order-id",
+        "description": "ExampleMart order id",
+        "pattern": "ORD-\\d{6}",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "outputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputEnabled": true
+      }
+    ]
+  },
+  "contextualGroundingPolicy": {
+    "filters": [
+      {
+        "type": "GROUNDING",
+        "threshold": 0.8
+      },
+      {
+        "type": "RELEVANCE",
+        "threshold": 0.7
+      }
+    ],
+    "tier": {
+      "tierName": "CLASSIC"
+    }
+  },
+  "crossRegionDetails": {
+    "guardrailProfileId": "us.guardrail.v1:0",
+    "guardrailProfileArn": "arn:aws:bedrock:us-east-1:ACCOUNT:guardrail-profile/us.guardrail.v1:0"
+  },
+  "createdAt": "2026-12-09 03:23:20+00:00",
+  "updatedAt": "2026-12-09 03:23:20.733590+00:00",
+  "statusReasons": [],
+  "failureRecommendations": [],
+  "blockedInputMessaging": "[guardrail] Sorry, I can't help with that request.",
+  "blockedOutputsMessaging": "[guardrail] Sorry, I can't provide that response."
+}

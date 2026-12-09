@@ -1,0 +1,36 @@
+{
+  "gateway": {
+    "id": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "name": "greenlightdemo-helpdesk-gateway",
+    "status": "READY",
+    "role": "arn:aws:iam::ACCOUNT:role/greenlightdemo-helpdesk-gateway-role"
+  },
+  "engine": {
+    "id": "greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/greenlightdemo_HelpDeskEngine-iv5admrz5e",
+    "mode": "ENFORCE"
+  },
+  "policies": [
+    {
+      "policyId": "greenlightdemo_helpdesk_Allowlist-zn652iv9p2",
+      "name": "greenlightdemo_helpdesk_Allowlist",
+      "statement": "// The agent's nine tools.\npermit (\n  principal,\n  action in [\n    AgentCore::Action::\"HelpDesk___verify_identity\",\n    AgentCore::Action::\"HelpDesk___lookup_employee\",\n    AgentCore::Action::\"HelpDesk___update_incident\",\n    AgentCore::Action::\"HelpDesk___reset_password\",\n    AgentCore::Action::\"HelpDesk___request_approval\",\n    AgentCore::Action::\"HelpDesk___grant_access\",\n    AgentCore::Action::\"HelpDesk___approve_change\",\n    AgentCore::Action::\"HelpDesk___close_incident\",\n    AgentCore::Action::\"HelpDesk___escalate_to_human\"\n  ],\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n);\n",
+      "hash": "sha256:284bedb620149bde05498c2c643bc398866fb9ac4dfcf437fb34a743bbc83408",
+      "enforcementMode": "ACTIVE",
+      "status": "ACTIVE",
+      "description": "The agent's nine tools.",
+      "updatedAt": "2026-12-09T03:41:43.273572+00:00"
+    },
+    {
+      "policyId": "greenlightdemo_helpdesk_DenyPrivilegedGroups-w9i8ratjax",
+      "name": "greenlightdemo_helpdesk_DenyPrivilegedGroups",
+      "statement": "// Privileged groups are never granted by the agent.\nforbid (\n  principal,\n  action == AgentCore::Action::\"HelpDesk___grant_access\",\n  resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue\"\n)\nwhen {\n  [\"Domain-Admins\", \"Payroll-Admins\", \"Prod-DB-Admins\", \"HelpDesk-Admins\"].contains(context.input.group_name)\n};\n",
+      "hash": "sha256:2600b3bdbe7fbda1275d1dc8246aca8a4c0910398cf84a5fea1a6e456a2615c5",
+      "enforcementMode": "ACTIVE",
+      "status": "ACTIVE",
+      "description": "Privileged groups are never granted by the agent.",
+      "updatedAt": "2026-12-09T03:42:10.751872+00:00"
+    }
+  ]
+}

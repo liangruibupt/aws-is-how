@@ -1,0 +1,5 @@
+// P5b: withhold get_order responses that contain an e-mail address
+suppressOutput (principal, action == AgentCore::Action::"RefundTarget___get_order", resource == AgentCore::Gateway::"{{GATEWAY_ARN}}")
+when guardrails {
+  BedrockGuardrails::SensitiveInformation(["EMAIL"], [context.output.customer_email]).count() > 0
+};

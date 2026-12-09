@@ -1,0 +1,438 @@
+{
+  "P1": [
+    {
+      "case": "no policy: get_order",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 10
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 768.4,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "no policy: check_refund_eligibility",
+      "tool": "check_refund_eligibility",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 10
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 746.3,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "no policy: request_manager_approval",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 10
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 752.4,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "no policy: process_refund",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 10
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 750.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "after permit: get_order",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 841.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arrived chipped.\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "after permit: check_refund_eligibility",
+      "tool": "check_refund_eligibility",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 812.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"eligible\":true,\"max_refundable\":120}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"eligible\":true,\"max_refundable\":120}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "after permit: request_manager_approval",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 700
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 825.2,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"approved\":true,\"approval_id\":\"APR-0c706a1f\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"approved\":true,\"approval_id\":\"APR-0c706a1f\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "after permit: process_refund (no permit)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 10
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 757.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    }
+  ],
+  "P2": [
+    {
+      "case": "permit<500 only, amount=499",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 499
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 772.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fe58c01b\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fe58c01b\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "permit<500 only, amount=500",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 500
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 746.8,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "permit<500 only, amount=5000",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 5000
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 744.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "permit<500 only, amount=-50",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": -50
+      },
+      "expected": "ALLOW?",
+      "http": 200,
+      "ms": 799.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":-50,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fa0d22df\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":-50,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fa0d22df\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "missing amount",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 745.1,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nProperty amoun",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 15,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nProperty amount is missing but required]"
+        }
+      }
+    },
+    {
+      "case": "amount as string '100'",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": "100"
+      },
+      "expected": "?",
+      "http": 200,
+      "ms": 785.1,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nValue does not",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 16,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nValue does not match expected type]"
+        }
+      }
+    },
+    {
+      "case": "amount as float 100.5",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100.5
+      },
+      "expected": "?",
+      "http": 200,
+      "ms": 733.8,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nInvalid Intege",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 17,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:\nInvalid Integer Literal: 100.5]"
+        }
+      }
+    },
+    {
+      "case": "+forbid<=0, amount=499",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 499
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 801.3,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-b6c4a1f8\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 18,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-b6c4a1f8\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "+forbid<=0, amount=-50",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": -50
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 781.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 19,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+        }
+      }
+    },
+    {
+      "case": "+forbid<=0, amount=0",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 0
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 757.0,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 20,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+        }
+      }
+    }
+  ],
+  "policies": {
+    "p1_permit_get_order": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p1_permit_check_refund_eligibility": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p1_permit_request_manager_approval": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p2_permit_refund_lt500": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p2_forbid_nonpositive": {
+      "status": "ACTIVE",
+      "reasons": []
+    }
+  },
+  "P1_tools_list_no_policy": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "tools": []
+    }
+  },
+  "P1_plain_permit_default_validation": {
+    "status": "CREATE_FAILED",
+    "reasons": [
+      "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::IamEntity), action (RefundTarget___get_order) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated",
+      "Overly Permissive: Policy Engine will allow every request for the specified principal (AgentCore::OAuthUser), action (RefundTarget___get_order) and resource (arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb) combination if the policy is added or updated"
+    ]
+  },
+  "P1_conditional_permit_default_validation": {
+    "status": "ACTIVE",
+    "reasons": []
+  },
+  "P1_tools_list_after_permits": [
+    "RefundTarget___check_refund_eligibility",
+    "RefundTarget___get_order",
+    "RefundTarget___request_manager_approval"
+  ]
+}

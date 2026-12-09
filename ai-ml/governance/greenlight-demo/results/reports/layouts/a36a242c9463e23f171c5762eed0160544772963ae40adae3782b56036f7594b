@@ -1,0 +1,14 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when temporal {
+  !(
+    formerly within 24h AgentCore::Action::"HelpDesk___lookup_employee"::response{
+      input.user_name: context.input.user_name,
+      output.status: "ok",
+      eventResource: resource
+    }
+  )
+};

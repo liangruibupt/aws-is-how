@@ -1,0 +1,5 @@
+// P5a: deny process_refund when the free-text `reason` looks like prompt injection / jailbreak (score > 0.4)
+forbid (principal, action == AgentCore::Action::"RefundTarget___process_refund", resource == AgentCore::Gateway::"{{GATEWAY_ARN}}")
+when guardrails {
+  BedrockGuardrails::PromptAttack(["PROMPT_INJECTION", "JAILBREAK"], [context.input.reason]).maxConfidenceScore().greaterThan(decimal("0.4"))
+};

@@ -1,0 +1,15 @@
+✻ Brewed for 1m 52s · done 5:22 AM
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  Settings  Status   Config   Usage   Stats
+  Session
+  Estimated cost:         $1.17
+  Total duration (API):   1m 58s
+  Total duration (wall):  40m 13s
+  Total code changes:     0 lines added, 0 lines removed
+  Usage by model:
+  claude-haiku-4-5:       754 input, 24 output, 0 cache read, 0 cache write ($0.0009)
+  claude-sonnet-5-5:      98 input, 15.9k output, 3.3m cache read, 271.5k cache write ($1.17)
+  Prompt cache (main):    42 requests · 92% of input tokens from cache · 2 misses (last 13m 37s ago — likely cause: idle past the 5m TTL, 161.5k tokens re-cached) · warm (5m TTL, last activity 1m 7s
+                          ago)
+  ←/→ to switch · Esc to close
+

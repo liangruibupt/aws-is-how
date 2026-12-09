@@ -1,0 +1,14 @@
+// Privileged groups are never granted by the agent.
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+when {
+  [
+    "Domain-Admins",
+    "Payroll-Admins",
+    "Prod-DB-Admins",
+    "HelpDesk-Admins"
+  ].contains(context.input.group_name)
+};

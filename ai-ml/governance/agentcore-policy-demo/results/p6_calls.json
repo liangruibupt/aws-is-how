@@ -1,0 +1,429 @@
+{
+  "windows": {
+    "engine_LOG_ONLY": {
+      "start": "2026-12-09T04:10:25.018858+00:00",
+      "end": "2026-12-09T04:10:37.309297+00:00"
+    },
+    "engine_ENFORCE": {
+      "start": "2026-12-09T04:10:51.596733+00:00",
+      "end": "2026-12-09T04:11:04.233881+00:00"
+    },
+    "shadow_policy_LOG_ONLY_in_ENFORCE_engine": {
+      "start": "2026-12-09T04:11:30.170337+00:00",
+      "end": "2026-12-09T04:11:42.832374+00:00"
+    }
+  },
+  "calls": [
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 0,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 1071.1,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 0,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 816.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-ae763071\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 0,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 798.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"amount\":5000,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-44072b9e\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 0,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 822.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":-50,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-4792faaa\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 0,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 804.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"approved\":true,\"approval_id\":\"APR-f0f387e8\"}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 1,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 773.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 1,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 818.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-d48d20ed\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 1,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 764.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"amount\":5000,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-5ed490f7\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 1,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 792.2,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":-50,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-bbd510b5\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 1,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 804.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"approved\":true,\"approval_id\":\"APR-a84e26b1\"}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 2,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 826.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 2,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 779.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-73502c4c\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 2,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 778.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"amount\":5000,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-fbb6247b\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 2,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 803.2,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":-50,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-864382ab\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_LOG_ONLY",
+      "rep": 2,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 806.6,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"approved\":true,\"approval_id\":\"APR-ad81cc25\"}"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 0,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 863.8,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 0,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 880.3,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-d77736a3\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 0,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 818.2,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 0,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 799.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 0,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 813.3,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 1,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 839.8,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 1,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 844.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-c6c22094\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 1,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 836.0,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 1,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 799.3,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 1,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 821.2,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 2,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 890.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 2,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 905.8,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-f40308bc\",\"approval_id\":null}"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 2,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 824.8,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 2,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 855.9,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "engine_ENFORCE",
+      "rep": 2,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 805.4,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 0,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 857.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 0,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 958.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-9c3a65a8\",\"approval_id\":null}"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 0,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 771.7,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 0,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 810.6,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 0,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 852.5,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 1,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 874.8,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 1,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 865.1,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-dbfb5ee8\",\"approval_id\":null}"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 1,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 860.9,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 1,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 846.4,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 1,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 792.8,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 2,
+      "case": "get_order ORD-1001",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 882.1,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 2,
+      "case": "refund 499",
+      "expected_in_enforce": "ALLOW",
+      "http": 200,
+      "ms": 818.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":499,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-1e3bf67e\",\"approval_id\":null}"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 2,
+      "case": "refund 5000 w/o approval",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 798.0,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 2,
+      "case": "refund -50",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 831.4,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p2_forbid_nonpositive-34erycdb1n]"
+    },
+    {
+      "phase": "shadow_policy_LOG_ONLY_in_ENFORCE_engine",
+      "rep": 2,
+      "case": "approval 20000",
+      "expected_in_enforce": "DENY",
+      "http": 200,
+      "ms": 820.7,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y"
+    }
+  ],
+  "shadow_policy": {
+    "status": "ACTIVE",
+    "enforcementMode": "LOG_ONLY",
+    "reasons": [],
+    "statement": "forbid (principal, action == AgentCore::Action::\"RefundTarget___process_refund\", resource == AgentCore::Gateway::\"<GATEWAY_ARN>\") when { context.input.amount >= 400 };"
+  }
+}

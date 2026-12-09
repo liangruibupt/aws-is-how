@@ -1,0 +1,12 @@
+instance i-0cc0d792a7a3eab5e: running	openclaw-wukong-kirocrew
+gvtest instances not terminated: []
+gvtest SG: []
+iam roles: []
+iam policies: []
+inst profiles: []
+s3 greenlight-results: []
+lambda: []
+gateways: []
+engines: []
+log groups: []
+dashboards: []

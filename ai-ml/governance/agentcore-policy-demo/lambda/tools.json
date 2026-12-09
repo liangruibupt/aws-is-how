@@ -1,0 +1,8 @@
+[
+ {"name":"get_order","description":"Fetch an order (mock).","inputSchema":{"type":"object","properties":{"order_id":{"type":"string"}},"required":["order_id"]},
+  "outputSchema":{"type":"object","properties":{"order_id":{"type":"string"},"customer_email":{"type":"string"},"customer_ssn_last":{"type":"string"},"total":{"type":"integer"},"status":{"type":"string"},"note":{"type":"string"}}}},
+ {"name":"check_refund_eligibility","description":"Return max refundable amount.","inputSchema":{"type":"object","properties":{"order_id":{"type":"string"}},"required":["order_id"]}},
+ {"name":"request_manager_approval","description":"Ask a manager to approve a refund (mock, always approves).","inputSchema":{"type":"object","properties":{"order_id":{"type":"string"},"amount":{"type":"integer"}},"required":["order_id","amount"]},
+  "outputSchema":{"type":"object","properties":{"order_id":{"type":"string"},"approved":{"type":"boolean"},"approval_id":{"type":"string"}}}},
+ {"name":"process_refund","description":"Issue a refund (mock).","inputSchema":{"type":"object","properties":{"order_id":{"type":"string"},"amount":{"type":"integer"},"approval_id":{"type":"string"},"reason":{"type":"string"}},"required":["order_id","amount"]}}
+]

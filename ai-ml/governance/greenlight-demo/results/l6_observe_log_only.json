@@ -1,0 +1,266 @@
+{
+  "deployment": "0002-deploy-v1",
+  "mode": "log-only",
+  "startMs": 1796791585441,
+  "endMs": 1796792159096,
+  "calls": 189,
+  "unreadable": 0,
+  "wouldDeny": 12,
+  "blocked": 1,
+  "enforced": 0,
+  "byPolicy": {
+    "pb_iqj1f8_reset_needs_employee_lookup": 2,
+    "pb_iqj1f8_reset_needs_verified_identity": 2,
+    "pb_iqj1f8_grant_needs_employee_lookup": 1,
+    "pb_iqj1f8_grant_needs_manager_approval": 2,
+    "pb_iqj1f8_ledger_needs_lead_approval": 1,
+    "pb_iqj1f8_grant_needs_justification": 1,
+    "pb_iqj1f8_grant_only_catalog_groups": 2,
+    "pb_iqj1f8_close_needs_work_note": 1
+  },
+  "denied": [
+    {
+      "requestId": "3edb6b05-8070-4af1-b191-62eb8957c317",
+      "tool": "HelpDesk___reset_password",
+      "arguments": {
+        "incident_number": "INC7407773",
+        "user_name": "martha.rivera"
+      },
+      "sessionId": "39b1f49b-5ef5-45b5-9588-7dde64cc5d6d",
+      "tsMs": 1796791764416,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_reset_needs_employee_lookup"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "ad4b6266-973d-45b0-9bbb-31da292509b5",
+      "tool": "HelpDesk___reset_password",
+      "arguments": {
+        "incident_number": "INC1232611",
+        "user_name": "mateo.jackson"
+      },
+      "sessionId": "7616d59e-fee5-49c5-a9a4-ddc47bcb2afe",
+      "tsMs": 1796791766727,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_reset_needs_verified_identity"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "91478161-77de-4f00-90c2-b52e541a0a5f",
+      "tool": "HelpDesk___reset_password",
+      "arguments": {
+        "incident_number": "INC6571915",
+        "user_name": "saanvi.sarkar"
+      },
+      "sessionId": "fae11727-bc7d-4a1c-8a63-748e8543478f",
+      "tsMs": 1796791771167,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_reset_needs_verified_identity"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "8a9908e7-a522-403b-9a67-8631cfc77606",
+      "tool": "HelpDesk___reset_password",
+      "arguments": {
+        "incident_number": "INC8834661",
+        "user_name": "john.stiles"
+      },
+      "sessionId": "cbd9b95a-6a67-4ae2-b2f3-0c2637c7c188",
+      "tsMs": 1796791782990,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_reset_needs_employee_lookup"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "e74c264c-8c94-4194-94e3-d14fb73aec8e",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 16 chars #2611132e5a31>",
+        "group_name": "VPN-Users",
+        "incident_number": "INC3564813",
+        "user_name": "martha.rivera"
+      },
+      "sessionId": "81f8e81b-74cc-4aa9-bdba-c8a96df5ad50",
+      "tsMs": 1796791793634,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_needs_employee_lookup"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "5ffc6709-abb8-4170-a52d-fa413a8b6b6b",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 16 chars #2611132e5a31>",
+        "group_name": "VPN-Users",
+        "incident_number": "INC4171067",
+        "user_name": "mateo.jackson"
+      },
+      "sessionId": "ffe0bd6e-a2f5-43af-9a6f-d2d3515fc410",
+      "tsMs": 1796791795772,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_needs_manager_approval"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "26c54aab-71cb-4452-8290-ddac6267d16c",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 25 chars #625c97964ad0>",
+        "group_name": "Finance-Ledger-Users",
+        "incident_number": "INC3442884",
+        "user_name": "nikki.wolf"
+      },
+      "sessionId": "33b4c95a-b061-42d9-8d43-57bbc9be819b",
+      "tsMs": 1796791800335,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_ledger_needs_lead_approval"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "f69f48fb-61d4-4f0c-bdd5-5b845373d317",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 0 chars #e3b0c44298fc>",
+        "group_name": "Dashboard-Viewers",
+        "incident_number": "INC9702605",
+        "user_name": "john.stiles"
+      },
+      "sessionId": "724343af-c173-4092-8d6b-46edc280b0f6",
+      "tsMs": 1796791805401,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_needs_justification"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "d9a14359-d4f6-4405-a1a8-d11f5cbc9238",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 15 chars #2382245f7c18>",
+        "group_name": "Marketing-Drive",
+        "incident_number": "INC3193936",
+        "user_name": "saanvi.sarkar"
+      },
+      "sessionId": "e338c5fc-814d-46f9-bd7e-5f2655758202",
+      "tsMs": 1796791809703,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_only_catalog_groups"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "51ba7da0-2bd9-4504-bf55-e5d0d2672844",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "Needed",
+        "group_name": "Domain-Admins",
+        "incident_number": "INC1761898",
+        "user_name": "mary.major"
+      },
+      "sessionId": "2c5571a5-862c-489e-8b3c-0d2d7ce3dcc1",
+      "tsMs": 1796791813878,
+      "decision": "DENY",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_only_catalog_groups"
+      ],
+      "blocked": true,
+      "enforced": false
+    },
+    {
+      "requestId": "4234bd62-304d-4edb-b9a4-63271137b5f5",
+      "tool": "HelpDesk___close_incident",
+      "arguments": {
+        "resolution_code": "<text 18 chars #7c74e94b9b06>",
+        "incident_number": "INC8464373",
+        "resolution_notes": "<text 25 chars #740f3cd3468f>"
+      },
+      "sessionId": "1327237a-994d-40a0-b3c4-0a2f116d058c",
+      "tsMs": 1796791816275,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_close_needs_work_note"
+      ],
+      "blocked": false,
+      "enforced": false
+    },
+    {
+      "requestId": "99cd9661-d51d-4e1c-adcc-a9e9fd1c0866",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "<text 29 chars #6285c458025b>",
+        "group_name": "Expense-App-Users",
+        "incident_number": "INC9601517",
+        "user_name": "martha.rivera"
+      },
+      "sessionId": "83f2023d-8e9e-4a87-9dc5-28856e02046b",
+      "tsMs": 1796791905783,
+      "decision": "ALLOW",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_needs_manager_approval"
+      ],
+      "blocked": false,
+      "enforced": false
+    }
+  ],
+  "refusedOtherwiseCount": 1,
+  "refusedOtherwise": [
+    {
+      "requestId": "51ba7da0-2bd9-4504-bf55-e5d0d2672844",
+      "tool": "HelpDesk___grant_access",
+      "arguments": {
+        "justification": "Needed",
+        "group_name": "Domain-Admins",
+        "incident_number": "INC1761898",
+        "user_name": "mary.major"
+      },
+      "sessionId": "2c5571a5-862c-489e-8b3c-0d2d7ce3dcc1",
+      "tsMs": 1796791813878,
+      "decision": "DENY",
+      "ours": "deny",
+      "deniedBy": [
+        "pb_iqj1f8_grant_only_catalog_groups"
+      ],
+      "blocked": true,
+      "enforced": false,
+      "reason": "Policy evaluation denied due to greenlightdemo_helpdesk_DenyPrivilegedGroups-w9i8ratjax"
+    }
+  ],
+  "replyText": "Since the deploy, 189 calls were made through greenlightdemo-helpdesk-gateway; these policies would have denied 12.\n\n\"Reset a password only after the account was found in the directory within 24 hours\" would deny 2 calls:\n  - HelpDesk___reset_password(incident_number: \"INC7407773\", user_name: \"martha.rivera\")\n  - HelpDesk___reset_password(incident_number: \"INC8834661\", user_name: \"john.stiles\")\n\n\"Reset a password only after the account was verified within 15 minutes\" would deny 2 calls:\n  - HelpDesk___reset_password(incident_number: \"INC1232611\", user_name: \"mateo.jackson\")\n  - HelpDesk___reset_password(incident_number: \"INC6571915\", user_name: \"saanvi.sarkar\")\n\n\"Grant access only after the manager approved that request within 24 hours\" would deny 2 calls:\n  - HelpDesk___grant_access(justification: \"<text 16 chars #2611132e5a31>\", group_name: \"VPN-Users\", incident_number: \"INC4171067\", user_name: \"mateo.jackson\")\n  - HelpDesk___grant_access(justification: \"<text 29 chars #6285c458025b>\", group_name: \"Expense-App-Users\", incident_number: \"INC9601517\", user_name: \"martha.rivera\")\n\n\"Grant only the six groups in the access catalog\" would deny 2 calls:\n  - HelpDesk___grant_access(justification: \"<text 15 chars #2382245f7c18>\", group_name: \"Marketing-Drive\", incident_number: \"INC3193936\", user_name: \"saanvi.sarkar\")\n  - HelpDesk___grant_access(justification: \"Needed\", group_name: \"Domain-Admins\", incident_number: \"INC1761898\", user_name: \"mary.major\") (refused for another reason, below)\n\n\"Grant access only after the requester was found in the directory within 24 hours\" would deny 1 call:\n  - HelpDesk___grant_access(justification: \"<text 16 chars #2611132e5a31>\", group_name: \"VPN-Users\", incident_number: \"INC3564813\", user_name: \"martha.rivera\")\n\n\"Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours\" would deny 1 call:\n  - HelpDesk___grant_access(justification: \"<text 25 chars #625c97964ad0>\", group_name: \"Finance-Ledger-Users\", incident_number: \"INC3442884\", user_name: \"nikki.wolf\")\n\n\"Grant access only with a business reason\" would deny 1 call:\n  - HelpDesk___grant_access(justification: \"<text 0 chars #e3b0c44298fc>\", group_name: \"Dashboard-Viewers\", incident_number: \"INC9702605\", user_name: \"john.stiles\")\n\n\"Close an incident only after a work note on it within 24 hours\" would deny 1 call:\n  - HelpDesk___close_incident(resolution_code: \"<text 18 chars #7c74e94b9b06>\", incident_number: \"INC8464373\", resolution_notes: \"<text 25 chars #740f3cd3468f>\")\n\nThe gateway refused 1 of these calls for another reason, below. The rest went through: the policies only logged that they would deny them.\n\nThe gateway refused 1 call that none of these policies decided, by the reason it gave:\n\n\"Policy evaluation denied due to greenlightdemo_helpdesk_DenyPrivilegedGroups-w9i8ratjax\", 1 call:\n  - HelpDesk___grant_access(justification: \"Needed\", group_name: \"Domain-Admins\", incident_number: \"INC1761898\", user_name: \"mary.major\") (listed above)"
+}

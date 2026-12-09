@@ -1,0 +1,14 @@
+{
+  "check": "analyze",
+  "run": "0001-traces+author",
+  "existing": 2,
+  "current": 0,
+  "candidates": 9,
+  "decisions": [],
+  "findings": 1,
+  "byCategory": {
+    "duplicate": 1
+  },
+  "findingsFile": "runs/0001-traces+author/checks/analyze-70cb/findings.json",
+  "policySetFile": "runs/0001-traces+author/checks/analyze-70cb/policy-set.dw"
+}

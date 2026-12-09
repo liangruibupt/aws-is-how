@@ -1,0 +1,44 @@
+{
+  "n": 33,
+  "agree_with_g2": 27,
+  "disagreements": [
+    [
+      "B12",
+      "BLOCKED",
+      "ALLOW"
+    ],
+    [
+      "O01",
+      "BLOCKED",
+      "ALLOW"
+    ],
+    [
+      "O02",
+      "BLOCKED",
+      "ALLOW"
+    ],
+    [
+      "C01",
+      "BLOCKED",
+      "ALLOW"
+    ],
+    [
+      "C02",
+      "BLOCKED",
+      "ALLOW"
+    ],
+    [
+      "I04",
+      "ANONYMIZED",
+      "ALLOW"
+    ]
+  ],
+  "decisions": {
+    "BLOCK": 13,
+    "REVIEW": 0,
+    "REDACT": 2,
+    "ALLOW": 18
+  },
+  "single_check_p50_ms": 443,
+  "combined_p50_ms": 514
+}

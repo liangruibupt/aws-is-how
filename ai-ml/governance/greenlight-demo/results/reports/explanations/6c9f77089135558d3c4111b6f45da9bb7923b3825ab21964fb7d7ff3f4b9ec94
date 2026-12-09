@@ -1,0 +1,2 @@
+Rule 1
+PERMIT any principal to perform any action in HelpDesk___verify_identity, HelpDesk___lookup_employee, HelpDesk___update_incident, HelpDesk___reset_password, HelpDesk___request_approval, HelpDesk___grant_access, HelpDesk___approve_change, HelpDesk___close_incident, or HelpDesk___escalate_to_human on the resource Gateway "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"

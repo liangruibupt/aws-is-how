@@ -1,0 +1,37 @@
+{
+  "gateway": {
+    "gatewayArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/gvtest-pol-gw-wuceklwzsb",
+    "gatewayId": "gvtest-pol-gw-wuceklwzsb",
+    "gatewayUrl": "https://gvtest-pol-gw-wuceklwzsb.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
+    "createdAt": "2026-12-09 03:10:31.164873+00:00",
+    "updatedAt": "2026-12-09 04:33:12.881629+00:00",
+    "status": "READY",
+    "name": "gvtest-pol-gw",
+    "description": "gvtest-pol demo gateway (AWS_IAM)",
+    "roleArn": "arn:aws:iam::ACCOUNT:role/gvtest-pol-gateway-role",
+    "protocolType": "MCP",
+    "authorizerType": "AWS_IAM",
+    "policyEngineConfiguration": {
+      "arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:policy-engine/gvtest_pol_engine-6s5zl_h0rc",
+      "mode": "ENFORCE"
+    },
+    "workloadIdentityDetails": {
+      "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:workload-identity-directory/default/workload-identity/gvtest-pol-gw-wuceklwzsb"
+    }
+  },
+  "target_status": "READY",
+  "target_tools_schema_in_target": [
+    "inlinePayload"
+  ],
+  "app_log_events_seen": 0,
+  "deliveries": [
+    {
+      "deliverySourceName": "gvtest-pol-gw-app-logs",
+      "deliveryDestinationType": "CWL"
+    },
+    {
+      "deliverySourceName": "gvtest-pol-gw-traces",
+      "deliveryDestinationType": "XRAY"
+    }
+  ]
+}

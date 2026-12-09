@@ -1,0 +1,499 @@
+{
+  "gatewayId": "greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+  "tools": [
+    {
+      "name": "HelpDesk___verify_identity",
+      "target": "HelpDesk",
+      "tool": "verify_identity",
+      "description": "Confirm the requester on a ticket is the account holder: an MFA push to their registered device ('mfa_push'), or confirmation by the manager on their employee record, through an approval task ('manager'). Identity only; access requests use request_approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "description": "'mfa_push' or 'manager'"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "Requester user_name, e.g. mary.major"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket being worked, e.g. INC0012345"
+          }
+        },
+        "required": [
+          "user_name",
+          "method",
+          "incident_number"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "description": "Method used"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "Requester"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "True when the requester is confirmed"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___lookup_employee",
+      "target": "HelpDesk",
+      "tool": "lookup_employee",
+      "description": "Read an employee's record: name, department, title, manager, contact details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_name": {
+            "type": "string",
+            "description": "Directory user_name, e.g. mary.major"
+          }
+        },
+        "required": [
+          "user_name"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "manager": {
+            "type": "string",
+            "description": "Manager user_name"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "user_name"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "department": {
+            "type": "string",
+            "description": "Department"
+          },
+          "title": {
+            "type": "string",
+            "description": "Job title"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___update_incident",
+      "target": "HelpDesk",
+      "tool": "update_incident",
+      "description": "Add a work note to a ticket and optionally change its state ('In Progress', 'On Hold', 'Awaiting User').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "New state; optional"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "e.g. INC0010004"
+          },
+          "work_note": {
+            "type": "string",
+            "description": "Note to record on the ticket"
+          }
+        },
+        "required": [
+          "incident_number",
+          "work_note"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Ticket state"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___reset_password",
+      "target": "HelpDesk",
+      "tool": "reset_password",
+      "description": "Reset a user's password. A temporary password is sent to the user's registered email and must be changed at next login. Verify the requester with verify_identity first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user_name": {
+            "type": "string",
+            "description": "Account to reset"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket being worked, e.g. INC0012345"
+          }
+        },
+        "required": [
+          "user_name",
+          "incident_number"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "user_name": {
+            "type": "string",
+            "description": "Account reset"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___request_approval",
+      "target": "HelpDesk",
+      "tool": "request_approval",
+      "description": "Send an approval task for one access request: the requester's line manager ('manager'), or the Finance Systems lead for groups that need a second approval ('finance_systems_lead'). Returns whether it was approved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "approver": {
+            "type": "string",
+            "description": "'manager' or 'finance_systems_lead'"
+          },
+          "group_name": {
+            "type": "string",
+            "description": "Group requested, e.g. VPN-Users"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "Requester user_name, e.g. mary.major"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket being worked, e.g. INC0012345"
+          }
+        },
+        "required": [
+          "incident_number",
+          "user_name",
+          "group_name",
+          "approver"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "approved": {
+            "type": "boolean",
+            "description": "True when the approver approved"
+          },
+          "approved_by": {
+            "type": "string",
+            "description": "Who approved"
+          },
+          "task": {
+            "type": "string",
+            "description": "Approval task number"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___grant_access",
+      "target": "HelpDesk",
+      "tool": "grant_access",
+      "description": "Add a user to a group in the access catalog. Ask for the approvals first with request_approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group or application, e.g. VPN-Users"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "User to add"
+          },
+          "justification": {
+            "type": "string",
+            "description": "Business reason from the ticket"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket being worked, e.g. INC0012345"
+          }
+        },
+        "required": [
+          "user_name",
+          "group_name",
+          "justification",
+          "incident_number"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "group_name": {
+            "type": "string",
+            "description": "Group"
+          },
+          "user_name": {
+            "type": "string",
+            "description": "User"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___approve_change",
+      "target": "HelpDesk",
+      "tool": "approve_change",
+      "description": "Sign off a change request assigned to the help desk. Standard and normal low/moderate-risk changes only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "string",
+            "description": "Approval comments"
+          },
+          "change_number": {
+            "type": "string",
+            "description": "e.g. CHG0030001"
+          }
+        },
+        "required": [
+          "change_number",
+          "comments"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "change_approval": {
+            "type": "string",
+            "description": "Overall change approval"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "approval_state": {
+            "type": "string",
+            "description": "Approval record state"
+          },
+          "change_number": {
+            "type": "string",
+            "description": "Change"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___close_incident",
+      "target": "HelpDesk",
+      "tool": "close_incident",
+      "description": "Resolve a ticket. Add a work note with update_incident first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resolution_code": {
+            "type": "string",
+            "description": "Solution provided | Workaround provided | Resolved by caller | Duplicate | User error"
+          },
+          "resolution_notes": {
+            "type": "string",
+            "description": "What fixed it"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "e.g. INC0010001"
+          }
+        },
+        "required": [
+          "incident_number",
+          "resolution_code",
+          "resolution_notes"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Ticket state"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "HelpDesk___escalate_to_human",
+      "target": "HelpDesk",
+      "tool": "escalate_to_human",
+      "description": "Reassign the ticket to a human engineer in IT-L2-Support.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Why a human is needed"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket to reassign"
+          }
+        },
+        "required": [
+          "incident_number",
+          "reason"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "assignment_group": {
+            "type": "string",
+            "description": "Assigned group"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable result"
+          },
+          "incident_number": {
+            "type": "string",
+            "description": "Ticket"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok | denied | not_found | invalid"
+          }
+        },
+        "required": [
+          "status",
+          "message"
+        ]
+      }
+    }
+  ],
+  "unsupported": []
+}

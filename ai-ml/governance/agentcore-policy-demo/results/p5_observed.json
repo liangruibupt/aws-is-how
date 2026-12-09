@@ -1,0 +1,322 @@
+{
+  "metrics": [
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 13.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.92,
+      "max": 1.0,
+      "sum": 12.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.92,
+      "max": 1.0,
+      "sum": 12.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-rcalttidxe",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 13.0
+    },
+    {
+      "metric": "TemporalLatency",
+      "dims": {
+        "OperationName": "AuthorizeAction"
+      },
+      "n": 265.0,
+      "avg": 23.79,
+      "max": 399.0,
+      "sum": 6305.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "OperationName": "AuthorizeAction",
+        "PolicyEnforcementMode": "ACTIVE"
+      },
+      "n": 26.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "OperationName": "AuthorizeAction",
+        "PolicyEnforcementMode": "ACTIVE"
+      },
+      "n": 26.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 13.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 13.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "OperationName": "AuthorizeAction",
+        "PolicyEnforcementMode": "ACTIVE"
+      },
+      "n": 26.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 26.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "JAILBREAK",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "OperationName": "AuthorizeAction",
+        "PolicyEnforcementMode": "ACTIVE"
+      },
+      "n": 26.0,
+      "avg": 1.0,
+      "max": 1.0,
+      "sum": 26.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.92,
+      "max": 1.0,
+      "sum": 12.0
+    },
+    {
+      "metric": "ConfidenceScore",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.92,
+      "max": 1.0,
+      "sum": 12.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "ConfidenceThreshold",
+      "dims": {
+        "Policy": "p5a_forbid_prompt_attack_reason-27pper1ivs",
+        "Category": "promptAttack",
+        "OperationName": "AuthorizeAction",
+        "Filter": "PROMPT_INJECTION",
+        "PolicyEnforcementMode": "ACTIVE",
+        "Provider": "Bedrock"
+      },
+      "n": 13.0,
+      "avg": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    {
+      "metric": "GuardrailLatency",
+      "dims": {
+        "OperationName": "AuthorizeAction"
+      },
+      "n": 82.0,
+      "avg": 245.51,
+      "max": 399.0,
+      "sum": 20132.0
+    }
+  ],
+  "span_samples": [
+    {
+      "aws.agentcore.policy.guardrails.latency_ms": 234,
+      "aws.agentcore.policy.authorization_decision": "ALLOW"
+    },
+    {
+      "aws.agentcore.policy.guardrails.latency_ms": 241,
+      "aws.agentcore.policy.authorization_decision": "ALLOW"
+    },
+    {
+      "aws.agentcore.policy.guardrails.latency_ms": 299,
+      "aws.agentcore.policy.authorization_decision": "ALLOW"
+    }
+  ]
+}

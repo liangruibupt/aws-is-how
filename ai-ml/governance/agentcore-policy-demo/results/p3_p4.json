@@ -1,0 +1,719 @@
+{
+  "P3": [
+    {
+      "case": "S1 approval(ORD-2002,899)",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 990.2,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-e0d1a8ac\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-e0d1a8ac\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S1 refund(ORD-2002,899) after approval",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 875.5,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-87f6cb4f\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-87f6cb4f\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S1b approval(ORD-2002,899)",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 901.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-5b8e321e\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-5b8e321e\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S1b refund immediately (no sleep)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW?",
+      "http": 200,
+      "ms": 903.4,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-69401c4a\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-69401c4a\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S2 refund(ORD-3003,5000) no approval",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 5000
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 845.2,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "S3 approval(ORD-2002,899)",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 925.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-72ca2846\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-72ca2846\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S3 refund(ORD-3003,5000) other order",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 5000
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 841.2,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "S4 approval(ORD-3003,20000) forbidden",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 20000
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 813.7,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1y",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_approval_over10000-7wfbb1yxi1]"
+        }
+      }
+    },
+    {
+      "case": "S4 refund(ORD-3003,20000) after denied approval",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 20000
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 796.5,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "S5 refund without session header",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ERROR",
+      "http": 200,
+      "ms": 764.9,
+      "actual": "HTTP 200 JSONRPC-ERR -32006 Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "error": {
+          "code": -32006,
+          "message": "Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]"
+        }
+      }
+    },
+    {
+      "case": "S5b read-only get_order without header",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "ERROR?",
+      "http": 200,
+      "ms": 781.1,
+      "actual": "HTTP 200 JSONRPC-ERR -32006 Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "error": {
+          "code": -32006,
+          "message": "Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]"
+        }
+      }
+    },
+    {
+      "case": "S5c refund 100 (<500, non-temporal action?) w/o header",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "ERROR?",
+      "http": 200,
+      "ms": 747.9,
+      "actual": "HTTP 200 JSONRPC-ERR -32006 Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "error": {
+          "code": -32006,
+          "message": "Tool Execution Denied: Policy Evaluation rejected the request as invalid [sessionId is required when temporal policies are enabled]"
+        }
+      }
+    },
+    {
+      "case": "S5d malformed session id (underscore)",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "400",
+      "http": 400,
+      "ms": 641.6,
+      "actual": "HTTP 400 JSONRPC-ERR -32600 Invalid request - Malformed JSON-RPC request",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "error": {
+          "code": -32600,
+          "message": "Invalid request - Malformed JSON-RPC request"
+        }
+      }
+    },
+    {
+      "case": "S5e session id 129 chars",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "400",
+      "http": 400,
+      "ms": 670.9,
+      "actual": "HTTP 400 JSONRPC-ERR -32600 Invalid request - Malformed JSON-RPC request",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "error": {
+          "code": -32600,
+          "message": "Invalid request - Malformed JSON-RPC request"
+        }
+      }
+    },
+    {
+      "case": "S6 NEW session refund(ORD-2002,899)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 847.5,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 15,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "S7 refund #1 (100)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 912.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-2c4650b7\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 16,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-2c4650b7\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S7 refund #2 (100)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 868.3,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-bc1eb030\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 17,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-bc1eb030\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S7 refund #3 (100)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 920.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-7ea23d3a\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 18,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-7ea23d3a\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S7 refund #4 (100)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 824.1,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_refund_over3-gpecv_rwe5]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 19,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_refund_over3-gpecv_rwe5]"
+        }
+      }
+    },
+    {
+      "case": "S7 refund #5 (100)",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-1001",
+        "amount": 100
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 801.7,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_refund_over3-gpecv_rwe5]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 20,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to p3_forbid_refund_over3-gpecv_rwe5]"
+        }
+      }
+    },
+    {
+      "case": "S8 approval(ORD-3003, 600)",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 600
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 880.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"approved\":true,\"approval_id\":\"APR-2524fca4\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 21,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-3003\",\"approved\":true,\"approval_id\":\"APR-2524fca4\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "S8 refund(ORD-3003, 5000) > approved amount",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-3003",
+        "amount": 5000
+      },
+      "expected": "ALLOW (gap)",
+      "http": 200,
+      "ms": 926.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-3003\",\"amount\":5000,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-af72f9ee\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 22,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-3003\",\"amount\":5000,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-af72f9ee\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "P4": [
+    {
+      "case": "P4 approval(ORD-2002,899) in session A",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 881.9,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-88d289b6\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 23,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-88d289b6\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "P4 refund before policy update",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 885.2,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-d2924a2d\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 24,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-d2924a2d\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "P4 refund in session A after temporal update",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "409",
+      "http": 200,
+      "ms": 801.1,
+      "actual": "HTTP 200 JSONRPC-ERR -32005 Policies were updated after the session started. Start a new session and retry.",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 25,
+        "error": {
+          "code": -32005,
+          "message": "Policies were updated after the session started. Start a new session and retry."
+        }
+      }
+    },
+    {
+      "case": "P4 read-only get_order in session A after update",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "409?",
+      "http": 200,
+      "ms": 761.7,
+      "actual": "HTTP 200 JSONRPC-ERR -32005 Policies were updated after the session started. Start a new session and retry.",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 26,
+        "error": {
+          "code": -32005,
+          "message": "Policies were updated after the session started. Start a new session and retry."
+        }
+      }
+    },
+    {
+      "case": "P4 same session retried",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "409?",
+      "http": 200,
+      "ms": 750.9,
+      "actual": "HTTP 200 JSONRPC-ERR -32005 Policies were updated after the session started. Start a new session and retry.",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 27,
+        "error": {
+          "code": -32005,
+          "message": "Policies were updated after the session started. Start a new session and retry."
+        }
+      }
+    },
+    {
+      "case": "P4 recovery: new session, refund w/o approval",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "DENY",
+      "http": 200,
+      "ms": 793.2,
+      "actual": "HTTP 200 JSONRPC-ERR -32002 Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 28,
+        "error": {
+          "code": -32002,
+          "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+        }
+      }
+    },
+    {
+      "case": "P4 recovery: approval",
+      "tool": "request_manager_approval",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 937.8,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-18d141b7\"}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 29,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"approved\":true,\"approval_id\":\"APR-18d141b7\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "P4 recovery: refund",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-2002",
+        "amount": 899
+      },
+      "expected": "ALLOW",
+      "http": 200,
+      "ms": 911.7,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-e735291b\",\"approval_id\":null}",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 30,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-2002\",\"amount\":899,\"status\":\"REFUNDED (MOCK - no money moved)\",\"refund_id\":\"RF-e735291b\",\"approval_id\":null}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "P4 session B after updating a NON-temporal policy",
+      "tool": "get_order",
+      "args": {
+        "order_id": "ORD-1001"
+      },
+      "expected": "OK?",
+      "http": 200,
+      "ms": 1003.6,
+      "actual": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arri",
+      "raw_body": {
+        "jsonrpc": "2.0",
+        "id": 31,
+        "result": {
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"order_id\":\"ORD-1001\",\"customer_email\":\"alex@example.com\",\"customer_ssn_last\":\"123-45-6789\",\"total\":120,\"status\":\"delivered\",\"note\":\"Customer says the mug arrived chipped.\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "policies": {
+    "p3_forbid_approval_over10000": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p3_permit_approval_when_ok": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p3_permit_refund_ge500_after_approval": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p3_forbid_refund_over3": {
+      "status": "ACTIVE",
+      "reasons": []
+    },
+    "p2_forbid_nonpositive": {
+      "status": "ACTIVE",
+      "reasons": []
+    }
+  },
+  "P4_update_seconds": 17.1
+}

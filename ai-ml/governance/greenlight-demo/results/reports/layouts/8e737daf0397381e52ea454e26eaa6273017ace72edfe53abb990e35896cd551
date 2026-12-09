@@ -1,0 +1,12 @@
+forbid (
+  principal,
+  action == AgentCore::Action::"HelpDesk___grant_access",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-east-1:ACCOUNT:gateway/greenlightdemo-helpdesk-gateway-g8f6pq9sue"
+)
+unless {
+  context.input.justification != ""
+  && !(
+    context.input.justification like " *"
+    && context.input.justification like "* "
+  )
+};

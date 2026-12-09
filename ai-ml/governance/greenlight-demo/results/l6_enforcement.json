@@ -1,0 +1,132 @@
+{
+  "question": {
+    "kind": "agentcore",
+    "run": "0002-enforce",
+    "deployment": "0002-deploy-v1",
+    "mode": "log-only",
+    "version": 1,
+    "policyCount": 9,
+    "asked": "How should AWS Greenlight deploy to greenlightdemo-helpdesk-gateway?",
+    "lede": "1 of your agent's 124 recorded tool calls would be denied by version 1's 9 policies, which you accepted.",
+    "options": [
+      {
+        "key": "log-only",
+        "label": "Log only (Recommended)",
+        "title": "Log only",
+        "detail": "9 new policies log only \u00b7 2 existing stay enforced",
+        "recommended": true
+      },
+      {
+        "key": "enforce",
+        "label": "Enforce",
+        "title": "Enforce",
+        "detail": "9 policies enforced \u00b7 each denies as soon as it's live, nothing recorded first"
+      },
+      {
+        "key": "log-only-engine",
+        "label": "Log only, whole engine",
+        "title": "Log only, whole engine",
+        "detail": "records everything \u00b7 the 2 existing stop enforcing"
+      },
+      {
+        "key": "per-policy",
+        "label": "Choose per policy",
+        "title": "Choose per policy",
+        "detail": "pick which new and changed ones log first \u00b7 the rest enforce"
+      },
+      {
+        "key": "export",
+        "label": null,
+        "title": "Manual",
+        "detail": "Export the policies for your CI/CD \u00b7 no changes to gateway"
+      }
+    ],
+    "facts": [
+      {
+        "key": "now",
+        "title": "Enforcing now",
+        "detail": "2 policies on greenlightdemo-helpdesk-gateway, denying calls on live traffic."
+      },
+      {
+        "key": "adding",
+        "title": "Adding",
+        "detail": "9 policies from greenlightdemo-helpdesk-gateway-v1, saved in your workspace.",
+        "version": 1,
+        "files": "verified/greenlightdemo-helpdesk-gateway-v1/"
+      },
+      {
+        "key": "conversations",
+        "title": "Ends conversations",
+        "detail": "6 of these policies look at earlier calls: turning them on ends the conversations in progress on greenlightdemo-helpdesk-gateway, and the agent starts new ones."
+      },
+      {
+        "key": "recommended",
+        "title": "Recommended",
+        "detail": "Deploy the 9 in log only for a day, then promote them with one command. Replaying 124 recorded calls against them denied 1, which you accepted; log only shows what else they would deny. \"Grant access only after the manager approved that request within 24 hours\" is the one to watch: it's the only new policy that denied any of the recorded calls."
+      }
+    ],
+    "chosen": "log-only",
+    "settled": "0002-deploy-v1"
+  },
+  "dashboard": {
+    "deployment": "0005-deploy-v1",
+    "updated": true,
+    "url": "https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=PolicyBuilder-greenlightdemo-helpdesk-gateway-g8f6pq9sue",
+    "message": null
+  },
+  "observed": {
+    "deployment": "0002-deploy-v1",
+    "mode": "log-only",
+    "calls": 189,
+    "denied": 12,
+    "blocked": 1,
+    "enforced": 0,
+    "byPolicy": [
+      [
+        "\"Reset a password only after the account was found in the directory within 24 hours\"",
+        2
+      ],
+      [
+        "\"Reset a password only after the account was verified within 15 minutes\"",
+        2
+      ],
+      [
+        "\"Grant access only after the manager approved that request within 24 hours\"",
+        2
+      ],
+      [
+        "\"Grant only the six groups in the access catalog\"",
+        2
+      ],
+      [
+        "\"Grant access only after the requester was found in the directory within 24 hours\"",
+        1
+      ],
+      [
+        "\"Grant Finance-Ledger-Users only after the Finance Systems lead approved it within 24 hours\"",
+        1
+      ],
+      [
+        "\"Grant access only with a business reason\"",
+        1
+      ],
+      [
+        "\"Close an incident only after a work note on it within 24 hours\"",
+        1
+      ]
+    ],
+    "refusedOtherwise": 1,
+    "refusedInDenied": 1,
+    "byReason": [
+      [
+        "Policy evaluation denied due to greenlightdemo_helpdesk_DenyPrivilegedGroups-w9i8ratjax",
+        1
+      ]
+    ],
+    "at": 1796792159096
+  },
+  "promotes": [
+    "0003-deploy-v1",
+    "0005-deploy-v1"
+  ]
+}

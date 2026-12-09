@@ -1,0 +1,9 @@
+{
+  "guardrailId": "bo1b53f5vje5",
+  "guardrailArn": "arn:aws:bedrock:us-east-1:ACCOUNT:guardrail/bo1b53f5vje5",
+  "version": "1",
+  "liveGuardrailId": "03r06szzacgb",
+  "liveGuardrailArn": "arn:aws:bedrock:us-east-1:ACCOUNT:guardrail/03r06szzacgb",
+  "liveVersion": "1",
+  "piiProfile": "explicit"
+}

@@ -1,0 +1,84 @@
+{
+  "configs": {
+    "A_no_engine": {
+      "n": 20,
+      "median_ms": 754.6,
+      "p95_ms": 977.2,
+      "min_ms": 697.2,
+      "max_ms": 6679.1,
+      "allowed": 20,
+      "start": "2026-12-09T04:23:30.692535+00:00",
+      "end": "2026-12-09T04:23:55.848315+00:00",
+      "sample_result": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"RE",
+      "gateway_span": {
+        "n_spans": 20,
+        "overhead_ms_median": 55.0,
+        "overhead_ms_p95": 62,
+        "latency_ms_median": 96.0,
+        "cost_total_per_call_usd": 5e-06
+      }
+    },
+    "B_enforce_cedar_only": {
+      "n": 20,
+      "median_ms": 805.1,
+      "p95_ms": 933.0,
+      "min_ms": 755.3,
+      "max_ms": 2354.5,
+      "allowed": 20,
+      "start": "2026-12-09T04:24:50.820374+00:00",
+      "end": "2026-12-09T04:25:12.580699+00:00",
+      "sample_result": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"RE",
+      "gateway_span": {
+        "n_spans": 20,
+        "overhead_ms_median": 111.0,
+        "overhead_ms_p95": 123,
+        "latency_ms_median": 150.0,
+        "cost_total_per_call_usd": 5e-06
+      }
+    },
+    "C_enforce_plus_temporal": {
+      "n": 20,
+      "median_ms": 870.1,
+      "p95_ms": 980.4,
+      "min_ms": 799.0,
+      "max_ms": 8385.3,
+      "allowed": 20,
+      "start": "2026-12-09T04:25:44.627876+00:00",
+      "end": "2026-12-09T04:26:13.733398+00:00",
+      "sample_result": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"RE",
+      "gateway_span": {
+        "n_spans": 20,
+        "overhead_ms_median": 135.5,
+        "overhead_ms_p95": 169,
+        "latency_ms_median": 206.0,
+        "cost_total_per_call_usd": 5e-06
+      }
+    },
+    "D_enforce_plus_temporal_plus_guardrail": {
+      "n": 20,
+      "median_ms": 1097.5,
+      "p95_ms": 1178.0,
+      "min_ms": 1036.3,
+      "max_ms": 1245.9,
+      "allowed": 20,
+      "start": "2026-12-09T04:26:52.300068+00:00",
+      "end": "2026-12-09T04:27:18.720718+00:00",
+      "sample_result": "HTTP 200 OK {\"order_id\":\"ORD-1001\",\"amount\":100,\"status\":\"RE",
+      "gateway_span": {
+        "n_spans": 20,
+        "overhead_ms_median": 367.5,
+        "overhead_ms_p95": 423,
+        "latency_ms_median": 434.5,
+        "cost_total_per_call_usd": 5e-06
+      }
+    }
+  },
+  "n": 20,
+  "cost_model": {
+    "calls_in_this_script": 80,
+    "policy_price_per_auth_usd": 2.5e-05,
+    "auth_requests_in_B_C_D": 60,
+    "policy_cost_usd_B_C_D": 0.0015,
+    "per_1M_auth_requests_usd": 25.0
+  }
+}

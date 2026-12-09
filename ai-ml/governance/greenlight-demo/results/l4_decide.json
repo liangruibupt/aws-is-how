@@ -1,0 +1,44 @@
+{
+  "after": 14,
+  "rows": [
+    {
+      "id": "Scenario 1",
+      "policy": "policy_9",
+      "title": "Close an incident only after a work note on it within 24 hours",
+      "situation": "The agent closes an incident without having added a work note to it earlier in the day.",
+      "parts": [
+        [
+          "Policy",
+          "Close an incident only after a work note on it within 24 hours"
+        ],
+        [
+          "Comes from",
+          "Your request"
+        ],
+        [
+          "Recorded calls",
+          "the agent didn't do this in 26 past incident closures"
+        ],
+        [
+          "Why it waits",
+          "it rests on a value AWS Greenlight chose: \"the same day is read as the last 24 hours\""
+        ]
+      ],
+      "options": [
+        "Deny it",
+        "Allow it",
+        "Not sure"
+      ],
+      "details": [
+        "the policy denies it: the agent didn't do this in 26 past incident closures",
+        "the policy is left out, nothing changes",
+        "the policy is left out, and Approval notes it"
+      ],
+      "sequence": {
+        "sessions": [],
+        "more": 0
+      },
+      "deniesPast": false
+    }
+  ]
+}

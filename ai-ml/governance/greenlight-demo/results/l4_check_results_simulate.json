@@ -1,0 +1,128 @@
+{
+  "check": "simulate",
+  "run": "0001-traces+author",
+  "engine": "greenlight",
+  "requestIds": [],
+  "reusedRequestIds": [
+    "54449025-3ae2-4839-afae-3740ca680fb1",
+    "c9220aee-b7a1-4694-af35-8d6dd9199b2c",
+    "ecd61e76-7ffa-4d7f-839b-cc711d4ae99e"
+  ],
+  "allowed": 123,
+  "denied": 1,
+  "notDecided": 0,
+  "refusedWhenRecorded": 0,
+  "historyOnly": 0,
+  "responsesDropped": 0,
+  "calls": 124,
+  "total": 124,
+  "nothingAllows": 0,
+  "nowAllowed": 0,
+  "settled": true,
+  "recommendations": [],
+  "existingDenying": [],
+  "undecided": [],
+  "nowAllowedBy": {},
+  "nowDeniedBy": {},
+  "accepted": [
+    {
+      "policy": "policy_3",
+      "deniedCalls": 1,
+      "calls": [
+        "call-0021"
+      ]
+    }
+  ],
+  "decisions": [],
+  "matches": [
+    {
+      "policy": "policy_1",
+      "label": "working",
+      "matched": 6,
+      "calls": 6,
+      "checked": 6
+    },
+    {
+      "policy": "policy_2",
+      "label": "dead",
+      "matched": 0,
+      "calls": 6,
+      "checked": 6
+    },
+    {
+      "policy": "policy_3",
+      "label": "working",
+      "matched": 7,
+      "calls": 7,
+      "checked": 7
+    },
+    {
+      "policy": "policy_4",
+      "label": "working",
+      "matched": 1,
+      "calls": 7,
+      "checked": 7
+    },
+    {
+      "policy": "policy_5",
+      "label": "working",
+      "matched": 7,
+      "calls": 7,
+      "checked": 7
+    },
+    {
+      "policy": "policy_6",
+      "label": "working",
+      "matched": 7,
+      "calls": 7,
+      "checked": 7
+    },
+    {
+      "policy": "policy_7",
+      "label": "working",
+      "matched": 7,
+      "calls": 7,
+      "checked": 7
+    },
+    {
+      "policy": "policy_8",
+      "label": "working",
+      "matched": 6,
+      "calls": 6,
+      "checked": 6
+    },
+    {
+      "policy": "policy_9",
+      "label": "working",
+      "matched": 26,
+      "calls": 26,
+      "checked": 26
+    }
+  ],
+  "passes": [
+    {
+      "pass": "first",
+      "requestIds": [],
+      "reusedRequestIds": [
+        "54449025-3ae2-4839-afae-3740ca680fb1",
+        "c9220aee-b7a1-4694-af35-8d6dd9199b2c"
+      ]
+    }
+  ],
+  "outcomesFile": "runs/0001-traces+author/checks/simulate-9794/outcomes.json",
+  "policySetFile": "runs/0001-traces+author/checks/simulate-9794/policy-set.dw",
+  "reusedResultObjects": [
+    {
+      "uri": "s3://greenlight-results-ACCOUNT-us-east-1/greenlight/simulations/01a2590f-c1b3-72fa-bbd8-ce903b9dbd53.json",
+      "version": "4tm9I75pHKGENZEMdEwiJyAbkfnvnokL"
+    },
+    {
+      "uri": "s3://greenlight-results-ACCOUNT-us-east-1/greenlight/simulations/01a2590f-c315-756b-aaf7-6f97ac0e1766.json",
+      "version": "2BLYeQBN0iToiELsGjuYTVJ3VRh2NFNr"
+    },
+    {
+      "uri": "s3://greenlight-results-ACCOUNT-us-east-1/greenlight/simulations/01a2590f-c5b7-77bc-ac8e-9c4c9f26aa06.json",
+      "version": "jtHXizVT2QzFT67ELhhTF83tOV2SYnFZ"
+    }
+  ]
+}

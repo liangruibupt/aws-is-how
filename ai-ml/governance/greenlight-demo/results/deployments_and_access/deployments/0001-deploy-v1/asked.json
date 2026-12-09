@@ -1,0 +1,23 @@
+{
+  "question": "sha256:07cac948385c1f22e155e075eab613ae8512777c38a41b14153a4176dc3bc6ad",
+  "text": "Enforce\n\nWhat's enforcing now\n\n2 policies on greenlightdemo-helpdesk-gateway, denying calls on live traffic.\n\nWhat you're adding\n\n9 policies from greenlightdemo-helpdesk-gateway-v1, saved in your workspace. If you want another look at what you approved before this goes out:\n\nVersion 1\n  file:///home/ec2-user/aws-greenlight-help-desk-sample/agentcore/.greenlight/report/index.html#/v1\n\nFiles\n  verified/greenlightdemo-helpdesk-gateway-v1/\n\n6 of these policies look at earlier calls in a conversation. Adding them ends the conversations in progress on greenlightdemo-helpdesk-gateway: the next call in each fails, and the agent starts a new one.\n\nLog only or enforce\n\nIn log only, a policy evaluates every call and records what it would have denied, without denying it. Your agent's behavior is unchanged, and you get a list of what would have been denied.\n\nIn enforce, a policy denies the calls that violate it. The agent's behavior changes the moment it's live.\n\nIn every option but Log only, whole engine, the 2 existing keep enforcing.\n\nRecommended\n\nDeploy the 9 in log only for a day, then promote them with one command. Replaying 124 recorded calls against them denied 1, which you accepted; log only shows what else they would deny. \"Grant access only after the manager approved that request within 24 hours\" is the one to watch: it's the only new policy that denied any of the recorded calls.\n\nLog only: This puts 9 policies on the gateway, one at a time, in about 55\nseconds.\n\nEnforce: This puts 9 policies on the gateway, one at a time, in about 55\nseconds. Blocks go on first. Until it finishes, your agent may be denied\nmore than usual, never less.\n\nLog only, whole engine: This puts 9 policies on the gateway, one at a time,\nin about a minute. The engine goes to log only first, so nothing is denied\nmeanwhile.\n\nSay export to write the files instead.\n\nHow should AWS Greenlight deploy to greenlightdemo-helpdesk-gateway?",
+  "options": [
+    "Log only (Recommended)",
+    "Enforce",
+    "Log only, whole engine",
+    "Choose per policy"
+  ],
+  "confirms": [
+    "Log only (Recommended)"
+  ],
+  "modes": {
+    "Log only (Recommended)": "log-only",
+    "Enforce": "enforce",
+    "Log only, whole engine": "log-only-engine"
+  },
+  "chose": {
+    "mode": "log-only",
+    "logOnly": [],
+    "stopEnforcing": false
+  }
+}

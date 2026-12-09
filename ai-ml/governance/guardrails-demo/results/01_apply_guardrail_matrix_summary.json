@@ -1,0 +1,22 @@
+{
+  "total": 38,
+  "should_intervene": 23,
+  "caught": 23,
+  "missed": [],
+  "should_pass": 15,
+  "passed": 14,
+  "false_positives": [
+    "B12"
+  ],
+  "exact_match": 37,
+  "p50_ms": 657,
+  "max_ms": 1088,
+  "mean_ms": 677,
+  "mismatches": [
+    [
+      "B12",
+      "NONE",
+      "BLOCKED"
+    ]
+  ]
+}
