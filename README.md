@@ -841,10 +841,17 @@
       - [相得益彰：Mem0 记忆框架与亚马逊云科技的企业级 AI 实践](https://aws.amazon.com/cn/blogs/china/complementary-strengths-mem0-memory-framework-and-amazon-cloud-technologys-enterprise-level-ai-practices/)
       - [AgentCore Memory 亚马逊云科技的托管记忆解决方案](https://aws.amazon.com/cn/blogs/china/amazon-bedrock-agentcore-memory-amazon-cloud-technologys-managed-memory-solution/)
       - [customerized Memory strategy](https://github.com/qingyuan18/demo_memory_customerized_strategy)
+    - [Agent 治理三件套：Bedrock Guardrails、AgentCore Policy 与 AWS Greenlight](ai-ml/governance/AI-Agent-Governance-overview.md) - 三者分别管文本安不安全、工具调用能不能执行、规则怎么写并证明；能力、对比、开发与运行各阶段解决的问题、如何配合，以及基于同一个退款客服 Agent 场景的三个真实 demo 和踩坑
+      - [Bedrock Guardrails 实测](ai-ml/governance/guardrails-demo/README.md) - 38 例拦截矩阵（漏报 0、误报 1）、`InvokeGuardrailChecks` 评分、Agent 循环里 Converse 原生 guardrail 看不到工具结果、"Guardrails 不是授权控制"的反例、异步流式泄漏等 13 个坑
+      - [Policy in AgentCore 实测](ai-ml/governance/agentcore-policy-demo/README.md) - 默认拒绝、Cedar 金额上限、Dogwood 时序审批、Guardrails 条件、LOG_ONLY 到 ENFORCE、绕过 Gateway 的检查、gateway 延迟开销，以及 23 个坑和响应形态表
+      - [AWS Greenlight（预览）实测](ai-ml/governance/greenlight-demo/README.md) - 在临时 EC2 上用 Claude Code 驱动：9 条策略、17 条不可执行要求、log only 到 enforce 的前后对比、回滚，以及无头模式不可行、示例 README 高估效果等坑
     - [Amazon Bedrock AgentCore Policy](https://aws.amazon.com/blogs/machine-learning/secure-ai-agents-with-policy-in-amazon-bedrock-agentcore/)
       - [Amazon Bedrock AgentCore adds quality evaluations and policy controls for deploying trusted AI agents](https://aws.amazon.com/blogs/aws/amazon-bedrock-agentcore-adds-quality-evaluations-and-policy-controls-for-deploying-trusted-ai-agents/)
       - [Amazon Bedrock AgentCore now supports Bedrock Guardrails in policy](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-policy-guardrails-generally-available/)
       - [Securing AI agents with temporal policies in Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/securing-ai-agents-with-temporal-policies-in-amazon-bedrock-agentcore/)
+    - [AWS Greenlight (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)
+      - [What is AWS Greenlight for Agents?](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html)
+      - [AWS builds for more ambitious agents](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/)
     - [Amazon Bedrock AgentCore Evaluation & Optimization](https://aws.github.io/bedrock-agentcore-starter-toolkit/user-guide/evaluation/quickstart.html)
       - [AgentCore introduces new optimization capabilities to continuously improve agents in production](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/)
       - [Eval-First: 基于 AgentCore 构建企业级 Agent](https://catalog.us-east-1.prod.workshops.aws/workshops/bdb5c2fd-86cc-4a86-b55f-fbc2a81c001a/zh-CN)
