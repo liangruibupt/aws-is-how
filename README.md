@@ -1655,6 +1655,8 @@
 
 - [VPC-Cross-Account-Connection](vpc/connectivity/VPC-Cross-Account-Connection.md)
 
+- [VPC Lattice](vpc/connectivity/VPC_Lattice.md) - 应用层服务网络：跨 VPC、跨账号用服务名互相调用，IAM 鉴权，不依赖 Peering / TGW，CIDR 重叠也可用；与 Peering、TGW、PrivateLink、ALB、服务网格的区别；以及 AgentCore Gateway 为什么要用它连接 VPC 里的私有 MCP Server 和 API（resource gateway，托管与自管两种模式）
+
 - [Building a Solution for China Cross-Border VPC Connection](https://aws.amazon.com/cn/blogs/apn/building-a-solution-for-china-cross-border-vpc-connection/)
 
 ### Acceleration network
