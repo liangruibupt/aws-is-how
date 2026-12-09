@@ -896,6 +896,7 @@
   - [Software Factory]
     - [CodeKB - Code understanding for the world of autonomous software factories for brownfield projects](https://github.com/awslabs/codekb)
     - [How we built a software factory with Kiro Crew to merge 1000 PRs in a week](https://kiro.dev/blog/software-factory-1000-prs/)
+    - [Kiro Factory Manual](https://github.com/kirodotdev-labs/sample-kiro-factory-manual) - 把团队任务板上的事项变成已发布变更的软件工厂手册：按真实代码分诊，需要时写 spec，带测试构建，答复评审意见与 CI 失败；合并后跟踪到发布、对照遥测检查，回归或无效的再提新单。人只在需要判断的环节介入（默认是批准 spec、评审并合并 PR），其余按计划逐项运行，状态留在看板和 PR 上。用法：写一个 instance（仓库、看板、规则），渲染成 bundle，在 host 上运行；每个 worker 默认是 Kiro CLI 无头运行的编码 agent，也可换其他 harness。仓库自述为早期、不接受贡献、无编号版本，instance 需固定到某个 commit
   - [Vibe Coding 作品与提示词库]
     - [Fable List](https://fablelist.000ooo.ooo/) - 用 Claude Fable 5.2（2026-11-09 发布）做出的可直接打开的作品索引：游戏、3D 世界、网页工具、代码驱动的动画短片，以及视频演示，每条链接人工打开核验、每 12 小时更新（截至 2026-12-04：286 个在线作品、165 个视频演示、279 位作者）。38 位作者公开了自己的提示词，其余作品由站方从代码或视频反推出 210 条提示词，打包成一个 Claude Skill；创作者自报成本从约 $30（1 小时 18 分，一句提示词做出火箭游戏）到约 $2,618（通宵构建《Rome, AD 320》）。姊妹站 Opus List 收录 Claude Opus 5.5 的作品
     - [VibeFather](https://vibefather.ai/) - 1,240 个在线网站模板，每个都附上生成它的完整提示词，并标注所用模型与工具（MiniMax M4、GLM-5.4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、Gemini 4 Carbon、Opus 5.5、GPT-6.1 Sol 等）；同一提示词由不同模型构建的并排对比页，以及 10 个前沿模型的「鹈鹕骑自行车」SVG 视觉基准。每个模板配 DESIGN.md 设计系统文件，可通过 Skill、MCP 或 `npx vibefather add <slug>` 在 Claude Code / Codex / Cursor 等工具里直接取用；个人非商用免费（CC BY-NC 4.0），商用与源码需 Pro
