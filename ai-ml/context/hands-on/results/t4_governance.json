@@ -1,0 +1,171 @@
+{
+  "admin": {
+    "SearchAgentContext": {
+      "allowed": true,
+      "seconds": 1.7,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"edgeId\":null,\"entityType\":\"NODE\",\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"properties\":{\"materializedViewStatus\":{\"stringValue\":\"NotMaterializedView\"},\"databaseName\":{\"stringValue\":\"ctxtest_loans\"},\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\\\"]\"},\"description\":{\"stringValue\":\"Loan portfolio, one row per loan. BUSINESS RULES: (R1) 'Average default risk' of any portfolio/segment/region is the EXPOSURE-WEIGHTED default rate = SUM(amount*default_flag)/SUM(amount), NOT the plain AVG(default_flag). (R2)"
+    },
+    "TraverseAgentContext": {
+      "allowed": true,
+      "seconds": 0.8,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"depth\":1,\"nodeId\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\",\"pathEdges\":[{\"edgeId\":{\"from\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"to\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\"},\"properties\":{\"vendor\":{\"stringValue\":\"GLUE\"},\"edgeType\":{\"stringValue\":\"AWS::CONTEXT::HAS_COLUMN\"}}}],\"properties\":{\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb245"
+    },
+    "ExecuteSql": {
+      "allowed": true,
+      "seconds": 1.2,
+      "response": "{\"columnMetadata\":[{\"name\":\"n\",\"nullable\":true,\"precision\":null,\"scale\":null,\"timeZone\":null,\"type\":\"BIGINT\",\"typeName\":\"Int(64, true)\"}],\"rows\":[{\"values\":[{\"longValue\":500}]}]}"
+    },
+    "GetAgentContext": {
+      "allowed": true,
+      "seconds": 0.6,
+      "response": "{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"connectionMappings\":[{\"connectionId\":\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\",\"dataFilter\":null,\"extractionDepth\":null,\"ontologyMappings\":[{\"ontologyId\":\"arn:aws:context:us-east-1::ontology/data\"}],\"pathSegments\":null,\"type\":\"GLUE_DATA_CATALOG\"}],\"createdAt\":1.796783329931E9,\"description\":null,\"encryptionConfig\":{\"encryptionMode\":\"AWS_OWNED\",\"keyArn\":null},\"entityResolutionConfig\":{\"status\":\"ENABLED\"},\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"mcpServerUrl\":null,\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"traceAnalysisConfig\":{\"includeContextAgent"
+    },
+    "ListAgentContexts": {
+      "allowed": true,
+      "seconds": 0.5,
+      "response": "{\"items\":[{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.796783329931E9,\"description\":null,\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"updatedAt\":1.796783829167E9,\"workforceSignInConfig\":{\"signInUrl\":null,\"status\":\"DISABLED\"}}],\"nextToken\":null}"
+    },
+    "ListChangeSets": {
+      "allowed": true,
+      "seconds": 0.6,
+      "response": "{\"items\":[{\"accessControl\":\"NO_ACL\",\"agentContextId\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.79678382882E9,\"generatedBy\":\"DATA_SOURCE_EXTRACTION\",\"id\":\"cs-3760106bf9e65934c65a564dec48317f\",\"status\":\"PUBLISHED\",\"statusReason\":null,\"updatedAt\":1.796783829229E9},{\"accessControl\":\"NO_ACL\",\"agentContextId\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.796783827161E9,\"generatedBy\":\"DATA_SOURCE_EXTRACTION\",\"id\":\"cs-9ede9c04026263643598567055a19b91\",\"status\":\"PUBLISHED\",\"statusReason\":null,\"updatedAt\":1.796783827551E9},{\"accessControl\":\"NO_ACL\",\"agentContextId\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.796783820294E9,\"generatedBy\":\"DATA_SOURCE_INGESTION\",\"id\":\"cs-77ad7da1"
+    },
+    "ListCurationProposals": {
+      "allowed": true,
+      "seconds": 0.5,
+      "response": "{\"items\":[],\"nextToken\":null}"
+    }
+  },
+  "ctxtest-reader": {
+    "SearchAgentContext": {
+      "allowed": true,
+      "seconds": 1.5,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"edgeId\":null,\"entityType\":\"NODE\",\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"properties\":{\"materializedViewStatus\":{\"stringValue\":\"NotMaterializedView\"},\"databaseName\":{\"stringValue\":\"ctxtest_loans\"},\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\\\"]\"},\"description\":{\"stringValue\":\"Loan portfolio, one row per loan. BUSINESS RULES: (R1) 'Average default risk' of any portfolio/segment/region is the EXPOSURE-WEIGHTED default rate = SUM(amount*default_flag)/SUM(amount), NOT the plain AVG(default_flag). (R2)"
+    },
+    "TraverseAgentContext": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:TraverseAgentContext on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:TraverseAgentContext action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"TraverseAgentContext\"}"
+    },
+    "ExecuteSql": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:ExecuteSql on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ExecuteSql action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ExecuteSql\"}"
+    },
+    "AgenticRetrieve": {
+      "allowed": true,
+      "seconds": 6.7,
+      "response": "{\"answer\":\"I couldn't get the row count for the loans table. The query failed with a permissions error, so I have no number to give you.\\n\\nThe table is `ctxtest_loans.ctxtest_loans`, described as \\\"Loan portfolio, one row per loan\\\". I ran a `COUNT(*)` against it. Glue rejected the query because the role `ctxtest-reader` isn't allowed to call `glue:GetTable` on the catalog. Retrying the same query won't change that.\\n\\nOnce that role has `glue:GetTable` access, or you give me a role that does, I can rerun the count. A count of `loan_id`, the primary key, would give the same figure.\",\"authorizationRequired\":null,\"citations\":[{\"endIndex\":219,\"references\":[{\"documentId\":null,\"edgeId\":null,\"nod"
+    },
+    "GetAgentContext": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:GetAgentContext on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:GetAgentContext action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"GetAgentContext\"}"
+    },
+    "ListAgentContexts": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:ListAgentContexts because no identity-based policy allows the context:ListAgentContexts action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListAgentContexts\"}"
+    },
+    "ListChangeSets": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:ListChangeSets on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListChangeSets action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListChangeSets\"}"
+    },
+    "ListCurationProposals": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-reader/ctxtest is not authorized to perform: context:ListCurationProposals on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListCurationProposals action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListCurationProposals\"}"
+    }
+  },
+  "ctxtest-denied": {
+    "_session": {
+      "allowed": false,
+      "exception": "McpError: Access denied"
+    }
+  },
+  "ctxtest-nodata": {
+    "SearchAgentContext": {
+      "allowed": true,
+      "seconds": 1.5,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"edgeId\":null,\"entityType\":\"NODE\",\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"properties\":{\"materializedViewStatus\":{\"stringValue\":\"NotMaterializedView\"},\"databaseName\":{\"stringValue\":\"ctxtest_loans\"},\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\\\"]\"},\"description\":{\"stringValue\":\"Loan portfolio, one row per loan. BUSINESS RULES: (R1) 'Average default risk' of any portfolio/segment/region is the EXPOSURE-WEIGHTED default rate = SUM(amount*default_flag)/SUM(amount), NOT the plain AVG(default_flag). (R2)"
+    },
+    "TraverseAgentContext": {
+      "allowed": true,
+      "seconds": 0.8,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"depth\":1,\"nodeId\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\",\"pathEdges\":[{\"edgeId\":{\"from\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"to\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\"},\"properties\":{\"vendor\":{\"stringValue\":\"GLUE\"},\"edgeType\":{\"stringValue\":\"AWS::CONTEXT::HAS_COLUMN\"}}}],\"properties\":{\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb245"
+    },
+    "ExecuteSql": {
+      "allowed": false,
+      "seconds": 0.5,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"The query engine denied access for this query. The connection has no DataAccessRole, so the tables are read with the caller's credentials: check that the caller can read the listed tables.\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ExecuteSql\"}"
+    },
+    "AgenticRetrieve": {
+      "allowed": true,
+      "seconds": 6.7,
+      "response": "{\"answer\":\"I couldn't get the row count for the loans table. The query failed with a permissions error. The role running it (`ctxtest-nodata`) isn't allowed to call `glue:GetTable` on the Glue catalog, so the table couldn't be read.\\n\\nThe table is `ctxtest_loans` in the `ctxtest_loans` database. It holds one row per loan, with `loan_id` as the primary key. Because of that, `COUNT(*)` would equal the number of loans. I won't estimate the count.\\n\\nTo get the number, grant that role `glue:GetTable` on the catalog (plus the usual read access to the table's data). I can then rerun the count.\",\"authorizationRequired\":null,\"citations\":[{\"endIndex\":346,\"references\":[{\"documentId\":null,\"edgeId\":nul"
+    },
+    "GetAgentContext": {
+      "allowed": true,
+      "seconds": 0.7,
+      "response": "{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"connectionMappings\":[{\"connectionId\":\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\",\"dataFilter\":null,\"extractionDepth\":null,\"ontologyMappings\":[{\"ontologyId\":\"arn:aws:context:us-east-1::ontology/data\"}],\"pathSegments\":null,\"type\":\"GLUE_DATA_CATALOG\"}],\"createdAt\":1.796783329931E9,\"description\":null,\"encryptionConfig\":{\"encryptionMode\":\"AWS_OWNED\",\"keyArn\":null},\"entityResolutionConfig\":{\"status\":\"ENABLED\"},\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"mcpServerUrl\":null,\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"traceAnalysisConfig\":{\"includeContextAgent"
+    },
+    "ListAgentContexts": {
+      "allowed": true,
+      "seconds": 0.6,
+      "response": "{\"items\":[{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.796783329931E9,\"description\":null,\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"updatedAt\":1.796783829167E9,\"workforceSignInConfig\":{\"signInUrl\":null,\"status\":\"DISABLED\"}}],\"nextToken\":null}"
+    },
+    "ListChangeSets": {
+      "allowed": false,
+      "seconds": 0.4,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-nodata/ctxtest is not authorized to perform: context:ListChangeSets on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListChangeSets action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListChangeSets\"}"
+    },
+    "ListCurationProposals": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-nodata/ctxtest is not authorized to perform: context:ListCurationProposals on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListCurationProposals action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListCurationProposals\"}"
+    }
+  },
+  "ctxtest-dataread": {
+    "SearchAgentContext": {
+      "allowed": true,
+      "seconds": 1.4,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"edgeId\":null,\"entityType\":\"NODE\",\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"properties\":{\"materializedViewStatus\":{\"stringValue\":\"NotMaterializedView\"},\"databaseName\":{\"stringValue\":\"ctxtest_loans\"},\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\\\"]\"},\"description\":{\"stringValue\":\"Loan portfolio, one row per loan. BUSINESS RULES: (R1) 'Average default risk' of any portfolio/segment/region is the EXPOSURE-WEIGHTED default rate = SUM(amount*default_flag)/SUM(amount), NOT the plain AVG(default_flag). (R2)"
+    },
+    "TraverseAgentContext": {
+      "allowed": true,
+      "seconds": 0.9,
+      "response": "{\"authorizationRequired\":null,\"items\":[{\"depth\":1,\"nodeId\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\",\"pathEdges\":[{\"edgeId\":{\"from\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"to\":\"glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253AACCOUNT%253Atable%252Fctxtest_loans%252Fctxtest_loans:amount\"},\"properties\":{\"vendor\":{\"stringValue\":\"GLUE\"},\"edgeType\":{\"stringValue\":\"AWS::CONTEXT::HAS_COLUMN\"}}}],\"properties\":{\"aws:context:connection-arns\":{\"stringValue\":\"[\\\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb245"
+    },
+    "ExecuteSql": {
+      "allowed": true,
+      "seconds": 1.1,
+      "response": "{\"columnMetadata\":[{\"name\":\"n\",\"nullable\":true,\"precision\":null,\"scale\":null,\"timeZone\":null,\"type\":\"BIGINT\",\"typeName\":\"Int(64, true)\"}],\"rows\":[{\"values\":[{\"longValue\":500}]}]}"
+    },
+    "AgenticRetrieve": {
+      "allowed": true,
+      "seconds": 5.6,
+      "response": "{\"answer\":\"The loans table (`ctxtest_loans`) has **500 rows**. The table is described as one row per loan.\",\"authorizationRequired\":null,\"citations\":[{\"endIndex\":51,\"references\":[{\"documentId\":null,\"edgeId\":null,\"nodeId\":\"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans\"}],\"startIndex\":0},{\"endIndex\":95,\"references\":[{\"documentId\":null,\"edgeId\":null,\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\"}],\"startIndex\":52}],\"retrievedContext\":[{\"content\":null,\"documentId\":null,\"edgeId\":null,\"entityType\":\"NODE\",\"nodeId\":\"glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3AACCOUNT%3Atable%2Fctxtest_loans%2Fctxtest_loans\",\"properti"
+    },
+    "GetAgentContext": {
+      "allowed": true,
+      "seconds": 0.6,
+      "response": "{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"connectionMappings\":[{\"connectionId\":\"arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228\",\"dataFilter\":null,\"extractionDepth\":null,\"ontologyMappings\":[{\"ontologyId\":\"arn:aws:context:us-east-1::ontology/data\"}],\"pathSegments\":null,\"type\":\"GLUE_DATA_CATALOG\"}],\"createdAt\":1.796783329931E9,\"description\":null,\"encryptionConfig\":{\"encryptionMode\":\"AWS_OWNED\",\"keyArn\":null},\"entityResolutionConfig\":{\"status\":\"ENABLED\"},\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"mcpServerUrl\":null,\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"traceAnalysisConfig\":{\"includeContextAgent"
+    },
+    "ListAgentContexts": {
+      "allowed": true,
+      "seconds": 0.5,
+      "response": "{\"items\":[{\"arn\":\"arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9\",\"createdAt\":1.796783329931E9,\"description\":null,\"id\":\"ac-13c2fdfe5d8e4295b091899e76e757f9\",\"name\":\"ctxtest-probe\",\"status\":\"ACTIVE\",\"updatedAt\":1.796783829167E9,\"workforceSignInConfig\":{\"signInUrl\":null,\"status\":\"DISABLED\"}}],\"nextToken\":null}"
+    },
+    "ListChangeSets": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-dataread/ctxtest is not authorized to perform: context:ListChangeSets on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListChangeSets action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListChangeSets\"}"
+    },
+    "ListCurationProposals": {
+      "allowed": false,
+      "seconds": 0.3,
+      "response": "DependencyFailedException - {\"errorType\":\"UnknownError\",\"errorMessage\":\"User: arn:aws:sts::ACCOUNT:assumed-role/ctxtest-dataread/ctxtest is not authorized to perform: context:ListCurationProposals on resource: arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9 because no identity-based policy allows the context:ListCurationProposals action\",\"statusCode\":403,\"service\":\"context\",\"operation\":\"ListCurationProposals\"}"
+    }
+  }
+}

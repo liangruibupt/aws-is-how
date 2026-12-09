@@ -599,6 +599,7 @@
     - [CV Labeling: VOTT](https://github.com/microsoft/VoTT/releases)
 
 ### Knowledge Base
+  - [AWS Context 整体介绍：让 Agent 懂业务、口径一致、结果可追溯](ai-ml/context/AWS-Context-overview.md) - 2026-12-01 GA 的 AWS Context：Context Graph 的核心概念（Agent Context / Connection / Ontology / Curation Policy）、架构与生命周期、数据源与 GA / preview 边界、MCP 工具与接入、身份感知治理、定价（AWS 一方结构化源建图免费，$0.04 / agent unit，首 30 天 3,750 个）、BBVA 等客户证据及口径
   - [AWS Context 与 Knowledge Base 的差异和集成](ai-ml/context/AWS-Context-and-KnowledgeBase.md) - 两者的定位与选型（"跑鞋挤脚能不能退"该走哪条路）、退货 Agent 参考架构、退货场景本体（实体 / 关系 / 本体关系图 / Turtle / SHACL 规则 / 一次问答的图遍历），以及可运行的 Demo：本体推理脚本、Strands Agent 版、接入 Bedrock KB（metadata filter 精确取条款原文）、AgentCore Runtime 部署
 #### RAG - retrieval-augmented generation
   - [Smart Search 基于智能搜索的大语言模型增强方案](https://catalog.us-east-1.prod.workshops.aws/workshops/486e5ddd-b414-4e7f-9bfd-3884a89353e3/zh-CN)

@@ -1,0 +1,28 @@
+{
+  "disassociate_policy": "ok",
+  "delete_agent_context_ac-13c2fdfe5d8e4295b091899e76e757f9": "ok",
+  "delete_connection_conn-e72eb5c3a7aa4ba48ecb62eb2454b228": "ok",
+  "delete_policy_pol-b312e6c9f8d74ff0a97728358e9af718": "ok",
+  "athena_wg": "ok",
+  "s3_bucket": "ok",
+  "glue_table_ctxtest_loans": "ok",
+  "glue_table_ctxtest_customers": "ok",
+  "glue_db": "ok",
+  "glue_discovery_restore": "ok",
+  "role_ctxtest-ingestion": "ok",
+  "role_ctxtest-reader": "ok",
+  "role_ctxtest-denied": "ok",
+  "role_ctxtest-nodata": "ok",
+  "role_ctxtest-dataread": "ok",
+  "verification": {
+    "agent_contexts": [],
+    "connections": [],
+    "curation_policies": [],
+    "ontologies": [],
+    "s3_buckets": [],
+    "glue_databases": [],
+    "athena_workgroups": [],
+    "iam_roles": [],
+    "glue_catalog_discovery": "OPTED_OUT"
+  }
+}

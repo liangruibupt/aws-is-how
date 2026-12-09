@@ -1,0 +1,85 @@
+{
+  "started": "2026-12-09T02:29:00.047922+00:00",
+  "steps": {
+    "GetConnection": {
+      "id": "conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+      "arn": "arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+      "name": "ctxtest-glue-loans",
+      "dataSource": {
+        "type": "GLUE_DATA_CATALOG",
+        "location": {
+          "arn": "arn:aws:glue:us-east-1:ACCOUNT:catalog"
+        }
+      },
+      "scope": {
+        "selectors": [
+          {
+            "path": [
+              {
+                "level": "glueService",
+                "id": "GLUE"
+              },
+              {
+                "level": "glueDatabase",
+                "id": "ctxtest_loans"
+              }
+            ]
+          }
+        ]
+      },
+      "ingestionConfig": {
+        "roleArn": "arn:aws:iam::ACCOUNT:role/ctxtest-ingestion"
+      },
+      "status": "ACTIVE",
+      "createdAt": "2026-12-09 10:28:29.074000+08:00",
+      "updatedAt": "2026-12-09 10:28:29.074000+08:00"
+    },
+    "GetAgentContext_final": {
+      "id": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+      "arn": "arn:aws:context:us-east-1:ACCOUNT:agent-context/ac-13c2fdfe5d8e4295b091899e76e757f9",
+      "name": "ctxtest-probe",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-09 10:28:49.931000+08:00",
+      "updatedAt": "2026-12-09 10:29:53.202000+08:00",
+      "connectionMappings": [
+        {
+          "connectionId": "arn:aws:context:us-east-1:ACCOUNT:connection/conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+          "ontologyMappings": [
+            {
+              "ontologyId": "arn:aws:context:us-east-1::ontology/data"
+            }
+          ],
+          "type": "GLUE_DATA_CATALOG"
+        }
+      ],
+      "encryptionConfig": {
+        "encryptionMode": "AWS_OWNED"
+      },
+      "traceAnalysisConfig": {
+        "status": "DISABLED",
+        "includeContextAgentTraces": "ENABLED"
+      },
+      "workforceSignInConfig": {
+        "status": "DISABLED"
+      },
+      "entityResolutionConfig": {
+        "status": "ENABLED"
+      }
+    }
+  },
+  "polls": [
+    {
+      "t": 37.7,
+      "status": "CREATING"
+    },
+    {
+      "t": 53.0,
+      "status": "CREATING"
+    },
+    {
+      "t": 68.3,
+      "status": "ACTIVE"
+    }
+  ],
+  "time_to_active_sec": 68.3
+}

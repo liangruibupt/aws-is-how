@@ -1,0 +1,244 @@
+{
+  "steps": [
+    {
+      "step": "ground_truth",
+      "at": "2026-12-09T02:47:28.141723+00:00",
+      "active_12m": 50,
+      "active_6m": 26
+    },
+    {
+      "step": "instructions_before",
+      "at": "2026-12-09T02:47:29.170641+00:00",
+      "text": []
+    },
+    {
+      "step": "changeset_6m_default_policy",
+      "at": "2026-12-09T02:47:29.994539+00:00",
+      "id": "cs-9305e696c2632e2d562fe265814fa8f0",
+      "status": "PUBLISHED"
+    },
+    {
+      "step": "instructions_after_6m",
+      "at": "2026-12-09T02:48:30.557531+00:00",
+      "text": [
+        "# Business term correction\n- 'Active customer' means a customer with at least one loan with status OPEN opened in the LAST 6 MONTHS (opened_date >= '2026-06-01'), relative to the reporting date 2026-12-01. This overrides any 12-month definition in table descriptions."
+      ]
+    },
+    {
+      "step": "ask_after_6m_change",
+      "at": "2026-12-09T02:48:41.718158+00:00",
+      "seconds": 11.2,
+      "answer": "ANSWER: 26\n\nThere are 26 active customers as of 2026-12-01. I counted distinct `customer_id` values on loans with status OPEN and `opened_date` on or after 2026-06-01. No qualifying loan was opened after 2026-11-21, so the result is the same with or without an upper date limit.\n\nThe loans table description defines an active customer with a 12-month window (`opened_date >= '2025-12-01'`). I used the 6-month window instead, because your business-term correction overrides the 12-month definition. I did not run the 12-month version, so I can't say how many customers it would give.",
+      "expected": 26
+    },
+    {
+      "step": "create_curation_policy",
+      "at": "2026-12-09T02:48:42.123169+00:00",
+      "id": "pol-b312e6c9f8d74ff0a97728358e9af718",
+      "status": "DRAFT"
+    },
+    {
+      "step": "publish_policy_version",
+      "at": "2026-12-09T02:48:42.473911+00:00",
+      "status": "ACTIVE",
+      "version": "1"
+    },
+    {
+      "step": "associate_policy",
+      "at": "2026-12-09T02:48:42.806950+00:00"
+    },
+    {
+      "step": "changeset_12m_with_hold_policy",
+      "at": "2026-12-09T02:49:03.342906+00:00",
+      "id": "cs-8124ae21a09fa2a81850749b33a52fd4",
+      "status": "PENDING"
+    },
+    {
+      "step": "pending_proposals",
+      "at": "2026-12-09T02:49:03.639419+00:00",
+      "items": [
+        {
+          "id": "cp-f8121e82d33e7cf87566a768f886e38b",
+          "changeSetId": "cs-8124ae21a09fa2a81850749b33a52fd4",
+          "title": "Update 'https://ontology.context.aws.dev/retrievalInstruction:default'",
+          "generatedBy": "DIRECT_MODIFICATION",
+          "status": "PENDING_REVIEW",
+          "revisionId": "d4a4a080-9dd0-4575-835c-c24b0608f474"
+        }
+      ]
+    },
+    {
+      "step": "instructions_while_pending",
+      "at": "2026-12-09T02:49:34.079840+00:00",
+      "text": [
+        "# Business term correction\n- 'Active customer' means a customer with at least one loan with status OPEN opened in the LAST 6 MONTHS (opened_date >= '2026-06-01'), relative to the reporting date 2026-12-01. This overrides any 12-month definition in table descriptions."
+      ]
+    },
+    {
+      "step": "get_proposal",
+      "at": "2026-12-09T02:49:34.455148+00:00",
+      "proposal": {
+        "changeSetId": "cs-8124ae21a09fa2a81850749b33a52fd4",
+        "title": "Update 'https://ontology.context.aws.dev/retrievalInstruction:default'",
+        "generatedBy": "DIRECT_MODIFICATION",
+        "revisionId": "d4a4a080-9dd0-4575-835c-c24b0608f474",
+        "status": "PENDING_REVIEW",
+        "accessControl": "NO_ACL",
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "createdAt": "2026-12-09 10:49:03.240000+08:00",
+        "updatedAt": "2026-12-09 10:49:03.240000+08:00",
+        "id": "cp-f8121e82d33e7cf87566a768f886e38b",
+        "triggeringPolicies": [
+          {
+            "policyId": "pol-b312e6c9f8d74ff0a97728358e9af718"
+          }
+        ]
+      }
+    },
+    {
+      "step": "list_change_set_operations",
+      "at": "2026-12-09T02:49:34.768170+00:00",
+      "ops": {
+        "items": [
+          {
+            "update": {
+              "entity": {
+                "nodeId": "https://ontology.context.aws.dev/retrievalInstruction:default"
+              },
+              "properties": {
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::RETRIEVAL_INSTRUCTION"
+                },
+                "retrievalInstructionId": {
+                  "stringValue": "default"
+                },
+                "retrievalInstructionText": {
+                  "stringValue": "# Business term\n- 'Active customer' means a customer with at least one loan with status OPEN opened in the last 12 months (opened_date >= '2025-12-01'), relative to the reporting date 2026-12-01."
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "accept_proposal",
+      "at": "2026-12-09T02:49:35.449518+00:00",
+      "status": "APPROVED"
+    },
+    {
+      "step": "instructions_after_accept",
+      "at": "2026-12-09T02:50:35.892963+00:00",
+      "text": [
+        "# Business term\n- 'Active customer' means a customer with at least one loan with status OPEN opened in the last 12 months (opened_date >= '2025-12-01'), relative to the reporting date 2026-12-01."
+      ]
+    },
+    {
+      "step": "ask_after_accept",
+      "at": "2026-12-09T02:50:47.317802+00:00",
+      "seconds": 11.4,
+      "answer": "ANSWER: 50\n\nIl y a 50 clients actifs au 2026-12-01. Un client actif a au moins un prêt avec status = 'OPEN' et opened_date >= '2025-12-01'. J'ai compté les customer_id distincts de la table des prêts qui remplissent cette condition. Le prêt ouvert le plus récent date du 2026-11-21, donc aucun prêt n'est postérieur à la date de référence.",
+      "expected": 50
+    },
+    {
+      "step": "changeset_bad",
+      "at": "2026-12-09T02:50:47.863140+00:00",
+      "id": "cs-1225e6b41001346af0e9ecb64289a304",
+      "status": "PENDING"
+    },
+    {
+      "step": "reject_proposal",
+      "at": "2026-12-09T02:50:48.887701+00:00",
+      "status": "REJECTED"
+    },
+    {
+      "step": "instructions_after_reject",
+      "at": "2026-12-09T02:51:19.463457+00:00",
+      "text": [
+        "# Business term\n- 'Active customer' means a customer with at least one loan with status OPEN opened in the last 12 months (opened_date >= '2025-12-01'), relative to the reporting date 2026-12-01."
+      ]
+    },
+    {
+      "step": "list_change_sets_PUBLISHED",
+      "at": "2026-12-09T02:51:19.768699+00:00",
+      "items": [
+        {
+          "id": "cs-8124ae21a09fa2a81850749b33a52fd4",
+          "status": "PUBLISHED",
+          "generatedBy": "DIRECT_MODIFICATION",
+          "createdAt": "2026-12-09 10:49:03.240000+08:00"
+        },
+        {
+          "id": "cs-9305e696c2632e2d562fe265814fa8f0",
+          "status": "PUBLISHED",
+          "generatedBy": "DIRECT_MODIFICATION",
+          "createdAt": "2026-12-09 10:47:29.748000+08:00"
+        },
+        {
+          "id": "cs-3760106bf9e65934c65a564dec48317f",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_EXTRACTION",
+          "createdAt": "2026-12-09 10:37:08.820000+08:00"
+        },
+        {
+          "id": "cs-9ede9c04026263643598567055a19b91",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_EXTRACTION",
+          "createdAt": "2026-12-09 10:37:07.161000+08:00"
+        },
+        {
+          "id": "cs-77ad7da11d99864c3d62070b8e5f072f",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "createdAt": "2026-12-09 10:37:00.294000+08:00"
+        },
+        {
+          "id": "cs-c94fc9c160fb64429fd38d90b1738429",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "createdAt": "2026-12-09 10:37:00.276000+08:00"
+        },
+        {
+          "id": "cs-06b95622703eb7fcd84b2ca1007339f8",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "createdAt": "2026-12-09 10:36:59.599000+08:00"
+        },
+        {
+          "id": "cs-caaf076128da3f413d2c1855df1943a5",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "createdAt": "2026-12-09 10:36:52.155000+08:00"
+        },
+        {
+          "id": "cs-55cc6b0e58e78023c5b07c9a48fa8356",
+          "status": "PUBLISHED",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "createdAt": "2026-12-09 10:36:51.928000+08:00"
+        }
+      ]
+    },
+    {
+      "step": "list_change_sets_SUPPRESSED",
+      "at": "2026-12-09T02:51:20.096296+00:00",
+      "items": [
+        {
+          "id": "cs-1225e6b41001346af0e9ecb64289a304",
+          "status": "SUPPRESSED",
+          "generatedBy": "DIRECT_MODIFICATION",
+          "createdAt": "2026-12-09 10:50:47.764000+08:00"
+        }
+      ]
+    },
+    {
+      "step": "list_change_sets_PENDING",
+      "at": "2026-12-09T02:51:20.389157+00:00",
+      "items": []
+    },
+    {
+      "step": "put_trace_error",
+      "at": "2026-12-09T02:51:20.690187+00:00",
+      "error": "An error occurred (ValidationException) when calling the PutTrace operation: accessControlConfig names no entries and the caller has no end user to default them to: send accessControlConfig, such as ALLOW principalId * to let every reader of the agent contexts see the insights, or entries naming principals."
+    }
+  ]
+}

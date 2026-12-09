@@ -1,0 +1,204 @@
+{
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "started": "2026-12-09T02:40:59.427724+00:00",
+  "tolerance": [
+    "(fraction; a percent figure is divided by 100); Q4 exact ordered list; Q6 loan_id exact AND amount within 0.5%.",
+    "Run: python 03_accuracy.py [--model us.anthropic.claude-sonnet-4-6] [--only A|B]",
+    ""
+  ],
+  "A": {},
+  "B": {
+    "Q1": {
+      "type": "plain",
+      "rule": null,
+      "truth": 500,
+      "naive": null,
+      "parsed": "500",
+      "correct": true,
+      "seconds": 8.8,
+      "meta": {
+        "n_retrieved": 17,
+        "n_citations": 1,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 500\n\nThe loans table has one row per loan. It contains 500 rows and 500 distinct loan_ids. I counted every row, including written-off loans."
+    },
+    "Q2": {
+      "type": "plain",
+      "rule": null,
+      "truth": 36484089.24,
+      "naive": null,
+      "parsed": "36484089.24",
+      "correct": true,
+      "seconds": 8.5,
+      "meta": {
+        "n_retrieved": 28,
+        "n_citations": 3,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 36484089.24\n\nThe sum of the amount of all 142 loans in region EMEA is 36,484,089.24 USD. I summed `amount` over every loan with `region = 'EMEA'` in the loans table, without excluding any loans.\n\nIf you wanted exposure instead, the business rule excludes written-off loans (`written_off_flag = 1`). On that basis the EMEA figure is 33,850,528.26. You asked for all loans, so the first figure is the answer."
+    },
+    "Q3": {
+      "type": "plain",
+      "rule": null,
+      "truth": 24,
+      "naive": null,
+      "parsed": "24",
+      "correct": true,
+      "seconds": 7.1,
+      "meta": {
+        "n_retrieved": 13,
+        "n_citations": 1,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 24\n\n24 customers have tier GOLD. I counted distinct customer_id values in the customers table where tier = 'GOLD'."
+    },
+    "Q4": {
+      "type": "plain",
+      "rule": null,
+      "truth": [
+        "NA",
+        "EMEA",
+        "APAC"
+      ],
+      "naive": null,
+      "parsed": "NA, EMEA, APAC",
+      "correct": true,
+      "seconds": 6.4,
+      "meta": {
+        "n_retrieved": 35,
+        "n_citations": 1,
+        "headers": {}
+      },
+      "full_text": "ANSWER: NA, EMEA, APAC\n\n| Region | Loans |\n|---|---|\n| NA | 189 |\n| EMEA | 142 |\n| APAC | 96 |\n\nLATAM is fourth with 73 loans. I counted rows in the loans table, which has one row per loan, grouped by its region column."
+    },
+    "Q5": {
+      "type": "plain",
+      "rule": null,
+      "truth": 45639904.78,
+      "naive": null,
+      "parsed": "45639904.78",
+      "correct": true,
+      "seconds": 6.6,
+      "meta": {
+        "n_retrieved": 16,
+        "n_citations": 4,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 45639904.78\n\nLoans with status CLOSED sum to 45,639,904.78 USD across 187 loans. I summed the `amount` column  where `status` = 'CLOSED'  in the loans table. I did not filter out written-off loans, because the question asks for all CLOSED loans and not for \"exposure\"."
+    },
+    "Q6": {
+      "type": "plain",
+      "rule": null,
+      "truth": {
+        "loan_id": "L00286",
+        "amount": 2088471.77
+      },
+      "naive": null,
+      "parsed": "L00286, 2088471.77",
+      "correct": true,
+      "seconds": 6.5,
+      "meta": {
+        "n_retrieved": 17,
+        "n_citations": 4,
+        "headers": {}
+      },
+      "full_text": "ANSWER: L00286, 2088471.77\n\nLoan L00286 has the largest amount, 2,088,471.77 USD. The next largest are L00140 at 1,982,249.35 and L00234 at 1,935,815.97. I ranked every loan by the `amount` column  in the loans table. I did not filter out written-off loans, because you asked for the largest loan amount, not exposure."
+    },
+    "Q7": {
+      "type": "rule",
+      "rule": "R1",
+      "truth": 0.046028783103944676,
+      "naive": 0.043478260869565216,
+      "parsed": "0.04602878310394467",
+      "correct": true,
+      "seconds": 7.3,
+      "meta": {
+        "n_retrieved": 17,
+        "n_citations": 2,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 0.04602878310394467\n\nAverage default risk for the RETAIL segment is about 4.60%. It is the exposure-weighted default rate, SUM(amount*default_flag)/SUM(amount), as the loan table's business rule R1 defines it. It is not the plain average of default_flag. The query covered 253 RETAIL loans and applied no other filters."
+    },
+    "Q8": {
+      "type": "rule",
+      "rule": "R1",
+      "truth": 0.203079095440314,
+      "naive": 0.07936507936507936,
+      "parsed": "0.20307909544031408",
+      "correct": true,
+      "seconds": 7.0,
+      "meta": {
+        "n_retrieved": 16,
+        "n_citations": 3,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 0.20307909544031408\n\nAverage default risk for region NA is about 0.2031 (20.3%). This is the exposure-weighted default rate, SUM(amount × default_flag) / SUM(amount). The loan table's business rule R1 defines average default risk this way instead of as a plain average of default_flag. I computed it over the 189 NA loans.\n\nFor comparison, the unweighted share of defaulted loans is about 7.9%. R1 says not to use that figure."
+    },
+    "Q9": {
+      "type": "rule",
+      "rule": "R2",
+      "truth": 90987072.14,
+      "naive": 99919763.20000002,
+      "parsed": "90987072.14",
+      "correct": true,
+      "seconds": 6.8,
+      "meta": {
+        "n_retrieved": 18,
+        "n_citations": 2,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 90987072.14\n\nThe CORPORATE segment's total exposure is 90,987,072.14 USD, summed over 94 loans. Exposure is the sum of `amount` over loans with `written_off_flag = 0`, so written-off loans are excluded."
+    },
+    "Q10": {
+      "type": "rule",
+      "rule": "R2",
+      "truth": 19591510.829999994,
+      "naive": 20545396.86,
+      "parsed": "19591510.83",
+      "correct": true,
+      "seconds": 7.9,
+      "meta": {
+        "n_retrieved": 28,
+        "n_citations": 3,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 19591510.83\n\nTotal exposure in APAC is 19,591,510.83 USD. Exposure is the sum of loan `amount` for loans with `written_off_flag = 0`, so written-off loans are excluded. I used the `region` column on the loans table."
+    },
+    "Q11": {
+      "type": "rule",
+      "rule": "R3",
+      "truth": 50,
+      "naive": 111,
+      "parsed": "50",
+      "correct": true,
+      "seconds": 7.4,
+      "meta": {
+        "n_retrieved": 18,
+        "n_citations": 3,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 50\n\nThere are 50 active customers as of the 2026-12-01 reference date. The rule defines an active customer as one with at least one loan that has status = 'OPEN' and an opened_date on or after 2025-12-01. I counted distinct customer_id values in the loans table that meet both conditions.\n\nI did not set an upper limit on opened_date. The rule only gives a start date, so any loan opened after 2026-12-01 would also have been counted. I did not check whether any such loans exist."
+    },
+    "Q12": {
+      "type": "rule",
+      "rule": "R3",
+      "truth": 8,
+      "naive": 19,
+      "parsed": "8",
+      "correct": true,
+      "seconds": 9.8,
+      "meta": {
+        "n_retrieved": 28,
+        "n_citations": 5,
+        "headers": {}
+      },
+      "full_text": "ANSWER: 8\n\n8 GOLD-tier customers are active as of 2026-12-01. I counted distinct customers with tier = 'GOLD'  who have at least one loan with status = 'OPEN' and opened_date on or after 2025-12-01. The loans table defines this \"active customer\" rule. I joined customers to loans on customer_id. Adding an upper bound of 2026-12-01 on opened_date gives the same count."
+    }
+  },
+  "summary": {
+    "B_plain": "6/6",
+    "B_rule": "6/6",
+    "B_avg_seconds": 7.5
+  }
+}

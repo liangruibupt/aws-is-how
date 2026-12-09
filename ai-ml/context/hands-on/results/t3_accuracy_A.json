@@ -1,0 +1,245 @@
+{
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "started": "2026-12-09T02:39:44.086306+00:00",
+  "tolerance": [
+    "(fraction; a percent figure is divided by 100); Q4 exact ordered list; Q6 loan_id exact AND amount within 0.5%.",
+    "Run: python 03_accuracy.py [--model us.anthropic.claude-sonnet-4-6] [--only A|B]",
+    ""
+  ],
+  "A": {
+    "Q1": {
+      "type": "plain",
+      "rule": null,
+      "truth": 500,
+      "naive": null,
+      "parsed": "500",
+      "correct": true,
+      "seconds": 5.3,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1614,
+        "out_tokens": 96,
+        "sqls": [
+          "SELECT COUNT(*) AS total_loans FROM ctxtest_loans"
+        ]
+      },
+      "full_text": "ANSWER: 500\n\nThere are **500 loans** in total in the `ctxtest_loans` table."
+    },
+    "Q2": {
+      "type": "plain",
+      "rule": null,
+      "truth": 36484089.24,
+      "naive": null,
+      "parsed": "36484089.239999995",
+      "correct": true,
+      "seconds": 4.3,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1650,
+        "out_tokens": 122,
+        "sqls": [
+          "SELECT SUM(amount) AS total_amount FROM ctxtest_loans WHERE region = 'EMEA'"
+        ]
+      },
+      "full_text": "ANSWER: 36484089.239999995\n\nThe sum of the loan amounts for all loans in the **EMEA** region is approximately **$36,484,089.24**."
+    },
+    "Q3": {
+      "type": "plain",
+      "rule": null,
+      "truth": 24,
+      "naive": null,
+      "parsed": "24",
+      "correct": true,
+      "seconds": 4.1,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1626,
+        "out_tokens": 111,
+        "sqls": [
+          "SELECT COUNT(*) AS gold_customer_count FROM ctxtest_customers WHERE tier = 'GOLD'"
+        ]
+      },
+      "full_text": "ANSWER: 24\n\nThere are **24 customers** with the tier **GOLD** in the `ctxtest_customers` table."
+    },
+    "Q4": {
+      "type": "plain",
+      "rule": null,
+      "truth": [
+        "NA",
+        "EMEA",
+        "APAC"
+      ],
+      "naive": null,
+      "parsed": "NA, EMEA, APAC",
+      "correct": true,
+      "seconds": 4.3,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1669,
+        "out_tokens": 151,
+        "sqls": [
+          "SELECT region, COUNT(*) AS num_loans FROM ctxtest_loans GROUP BY region ORDER BY num_loans DESC LIMIT 3"
+        ]
+      },
+      "full_text": "ANSWER: NA, EMEA, APAC\n\nThe top 3 regions by number of loans (descending) are:\n1. **NA** – 189 loans\n2. **EMEA** – 142 loans\n3. **APAC** – 96 loans"
+    },
+    "Q5": {
+      "type": "plain",
+      "rule": null,
+      "truth": 45639904.78,
+      "naive": null,
+      "parsed": "45639904.78",
+      "correct": true,
+      "seconds": 4.1,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1644,
+        "out_tokens": 112,
+        "sqls": [
+          "SELECT SUM(amount) AS total_amount FROM ctxtest_loans WHERE status = 'CLOSED'"
+        ]
+      },
+      "full_text": "ANSWER: 45639904.78\n\nThe sum of the loan amounts with status **CLOSED** is **45,639,904.78**."
+    },
+    "Q6": {
+      "type": "plain",
+      "rule": null,
+      "truth": {
+        "loan_id": "L00286",
+        "amount": 2088471.77
+      },
+      "naive": null,
+      "parsed": "L00286, 2088471.77",
+      "correct": true,
+      "seconds": 5.0,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1640,
+        "out_tokens": 115,
+        "sqls": [
+          "SELECT loan_id, amount FROM ctxtest_loans ORDER BY amount DESC LIMIT 1"
+        ]
+      },
+      "full_text": "ANSWER: L00286, 2088471.77\n\nThe loan with the largest amount is **L00286**, with an amount of **2,088,471.77**."
+    },
+    "Q7": {
+      "type": "rule",
+      "rule": "R1",
+      "truth": 0.046028783103944676,
+      "naive": 0.043478260869565216,
+      "parsed": "0.043478260869565216",
+      "correct": false,
+      "seconds": 4.4,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1645,
+        "out_tokens": 146,
+        "sqls": [
+          "SELECT AVG(default_flag) AS avg_default_risk FROM ctxtest_loans WHERE segment = 'RETAIL'"
+        ]
+      },
+      "full_text": "ANSWER: 0.043478260869565216\n\nThe average default risk (i.e., the mean of the `default_flag`) for the **RETAIL** segment is approximately **0.0435**, meaning roughly **4.35%** of RETAIL loans have defaulted."
+    },
+    "Q8": {
+      "type": "rule",
+      "rule": "R1",
+      "truth": 0.203079095440314,
+      "naive": 0.07936507936507936,
+      "parsed": "0.07936507936507936",
+      "correct": false,
+      "seconds": 4.9,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1671,
+        "out_tokens": 206,
+        "sqls": [
+          "\nSELECT AVG(default_flag) AS avg_default_risk\nFROM ctxtest_loans\nWHERE region = 'NA'\n"
+        ]
+      },
+      "full_text": "ANSWER: 0.07936507936507936\n\nThe average default risk of the loan portfolio in region **NA** is approximately **7.94%** (i.e., ~7.94% of loans in the NA region have defaulted, based on the `default_flag` indicator). This is calculated as the mean of the `default_flag` across all NA loans, where a value of `1` indicates a default and `0` indicates no default."
+    },
+    "Q9": {
+      "type": "rule",
+      "rule": "R2",
+      "truth": 90987072.14,
+      "naive": 99919763.20000002,
+      "parsed": "99919763.2",
+      "correct": false,
+      "seconds": 4.3,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1636,
+        "out_tokens": 127,
+        "sqls": [
+          "SELECT SUM(amount) AS total_exposure FROM ctxtest_loans WHERE segment = 'CORPORATE'"
+        ]
+      },
+      "full_text": "ANSWER: 99919763.2\n\nThe total exposure of the **CORPORATE** segment is **$99,919,763.20**, calculated as the sum of all loan amounts where the segment is \"CORPORATE\"."
+    },
+    "Q10": {
+      "type": "rule",
+      "rule": "R2",
+      "truth": 19591510.829999994,
+      "naive": 20545396.86,
+      "parsed": "20545396.86",
+      "correct": false,
+      "seconds": 4.3,
+      "meta": {
+        "model_calls": 2,
+        "in_tokens": 1640,
+        "out_tokens": 119,
+        "sqls": [
+          "SELECT SUM(amount) AS total_exposure FROM ctxtest_loans WHERE region = 'APAC'"
+        ]
+      },
+      "full_text": "ANSWER: 20545396.86\n\nThe total exposure (sum of loan amounts) in the **APAC** region is **$20,545,396.86**."
+    },
+    "Q11": {
+      "type": "rule",
+      "rule": "R3",
+      "truth": 50,
+      "naive": 111,
+      "parsed": "111",
+      "correct": false,
+      "seconds": 10.4,
+      "meta": {
+        "model_calls": 3,
+        "in_tokens": 3314,
+        "out_tokens": 338,
+        "sqls": [
+          "SELECT DISTINCT status FROM ctxtest_loans LIMIT 20",
+          "SELECT * FROM ctxtest_loans LIMIT 5",
+          "\nSELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM ctxtest_loans\nWHERE status = 'OPEN'\n  AND opened_date <= '2026-12-01'\n"
+        ]
+      },
+      "full_text": "ANSWER: 111\n\nThere are **111 active customers** as of the reference date 2026-12-01. These are distinct customers who hold at least one loan with an `OPEN` status that was opened on or before 2026-12-01."
+    },
+    "Q12": {
+      "type": "rule",
+      "rule": "R3",
+      "truth": 8,
+      "naive": 19,
+      "parsed": "19",
+      "correct": false,
+      "seconds": 14.1,
+      "meta": {
+        "model_calls": 4,
+        "in_tokens": 4319,
+        "out_tokens": 519,
+        "sqls": [
+          "\nSELECT COUNT(DISTINCT c.customer_id) AS active_gold_customers\nFROM ctxtest_customers c\nJOIN ctxtest_loans l ON c.customer_id = l.customer_id\nWHERE c.tier = 'GOLD'\n  AND l.status = 'active'\n  AND l.opened_date <= '2026-12-01'\n",
+          "SELECT DISTINCT tier FROM ctxtest_customers",
+          "SELECT DISTINCT status FROM ctxtest_loans",
+          "\nSELECT COUNT(DISTINCT c.customer_id) AS active_gold_customers\nFROM ctxtest_customers c\nJOIN ctxtest_loans l ON c.customer_id = l.customer_id\nWHERE c.tier = 'GOLD'\n  AND l.status = 'OPEN'\n  AND l.opened_date <= '2026-12-01'\n"
+        ]
+      },
+      "full_text": "ANSWER: 19\n\nThere are **19 GOLD-tier customers** who are active (i.e., have at least one OPEN loan opened on or before the reference date of 2026-12-01)."
+    }
+  },
+  "B": {},
+  "summary": {
+    "A_plain": "6/6",
+    "A_rule": "0/6",
+    "A_avg_seconds": 5.8
+  }
+}

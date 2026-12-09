@@ -1,0 +1,101 @@
+{
+  "question": "How many GOLD-tier customers are active customers (reference date 2026-12-01)?",
+  "truth": 8,
+  "answer": "There are **8 active GOLD-tier customers** as of the reference date 2026-12-01.\n\n**How this was determined:**\n- **GOLD tier**: sourced from the `ctxtest_customers` table (`tier = 'GOLD'`), joined to loans via `customer_id`.\n- **Active customer**: defined as having at least one loan with `status = 'OPEN'` and `opened_date >= 2025-12-01` (the business rule from the data context).",
+  "tool_calls": [
+    {
+      "tool": "context___ExecuteSql",
+      "input": {
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "connectionId": "conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+        "query": {
+          "sql": {
+            "statement": "SELECT COUNT(DISTINCT \"customer_id\") AS active_gold_customers FROM \"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans\" WHERE \"customer_tier\" = 'GOLD' AND \"loan_start_date\" <= '2026-12-01' AND \"loan_end_date\" >= '2026-12-01'",
+            "tables": [
+              {
+                "glueTableArn": "arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 0.6,
+      "is_error": true
+    },
+    {
+      "tool": "context___ExecuteSql",
+      "input": {
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "connectionId": "conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+        "query": {
+          "sql": {
+            "statement": "SELECT * FROM \"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans\" LIMIT 3",
+            "tables": [
+              {
+                "glueTableArn": "arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 1.0,
+      "is_error": false
+    },
+    {
+      "tool": "context___ExecuteSql",
+      "input": {
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "connectionId": "conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+        "query": {
+          "sql": {
+            "statement": "SELECT DISTINCT \"segment\" FROM \"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans\"",
+            "tables": [
+              {
+                "glueTableArn": "arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 1.0,
+      "is_error": false
+    },
+    {
+      "tool": "context___AgenticRetrieve",
+      "input": {
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "messages": [
+          {
+            "role": "USER",
+            "content": "What is the GOLD tier customer definition? How is customer tier or GOLD tier determined from the loans data? What columns represent customer tier?"
+          }
+        ]
+      },
+      "seconds": 10.0,
+      "is_error": false
+    },
+    {
+      "tool": "context___ExecuteSql",
+      "input": {
+        "agentContextId": "ac-13c2fdfe5d8e4295b091899e76e757f9",
+        "connectionId": "conn-e72eb5c3a7aa4ba48ecb62eb2454b228",
+        "query": {
+          "sql": {
+            "statement": "SELECT COUNT(DISTINCT l.\"customer_id\") AS active_gold_customers FROM \"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans\" l JOIN \"arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_customers\" c ON l.\"customer_id\" = c.\"customer_id\" WHERE c.\"tier\" = 'GOLD' AND l.\"status\" = 'OPEN' AND l.\"opened_date\" >= '2025-12-01'",
+            "tables": [
+              {
+                "glueTableArn": "arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_loans"
+              },
+              {
+                "glueTableArn": "arn:aws:glue:us-east-1:ACCOUNT:table/ctxtest_loans/ctxtest_customers"
+              }
+            ]
+          }
+        }
+      },
+      "seconds": 1.2,
+      "is_error": false
+    }
+  ],
+  "total_seconds": 30.5
+}

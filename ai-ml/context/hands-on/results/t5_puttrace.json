@@ -1,0 +1,5 @@
+{
+  "BEDROCK_CONVERSE": {
+    "error": "An error occurred (ValidationException) when calling the PutTrace operation: Trace analysis is disabled for agent context ac-13c2fdfe5d8e4295b091899e76e757f9."
+  }
+}

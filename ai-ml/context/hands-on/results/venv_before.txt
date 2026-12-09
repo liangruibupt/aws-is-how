@@ -1,0 +1,10 @@
+Name: boto3
+Version: 1.43.34
+Name: botocore
+Version: 1.43.34
+Name: mcp
+Version: 1.28.0
+Name: pandas
+Version: 2.3.1
+Name: pyarrow
+Version: 23.0.1

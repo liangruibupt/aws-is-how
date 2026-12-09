@@ -1,0 +1,82 @@
+{
+  "ref_date": "2026-12-01",
+  "Q1": {
+    "type": "plain",
+    "q": "How many loans are there in total?",
+    "answer": 500
+  },
+  "Q2": {
+    "type": "plain",
+    "q": "What is the sum of the amount of all loans in region EMEA?",
+    "answer": 36484089.24
+  },
+  "Q3": {
+    "type": "plain",
+    "q": "How many customers have tier GOLD?",
+    "answer": 24
+  },
+  "Q4": {
+    "type": "plain",
+    "q": "Which 3 regions have the most loans (by number of loans), in descending order?",
+    "answer": [
+      "NA",
+      "EMEA",
+      "APAC"
+    ]
+  },
+  "Q5": {
+    "type": "plain",
+    "q": "What is the sum of the amount of loans with status CLOSED?",
+    "answer": 45639904.78
+  },
+  "Q6": {
+    "type": "plain",
+    "q": "Which loan has the largest amount, and what is that amount?",
+    "answer": {
+      "loan_id": "L00286",
+      "amount": 2088471.77
+    }
+  },
+  "Q7": {
+    "type": "rule",
+    "rule": "R1",
+    "q": "What is the average default risk of the RETAIL segment?",
+    "answer": 0.046028783103944676,
+    "naive": 0.043478260869565216
+  },
+  "Q8": {
+    "type": "rule",
+    "rule": "R1",
+    "q": "What is the average default risk of the loan portfolio in region NA?",
+    "answer": 0.203079095440314,
+    "naive": 0.07936507936507936
+  },
+  "Q9": {
+    "type": "rule",
+    "rule": "R2",
+    "q": "What is the total exposure of the CORPORATE segment?",
+    "answer": 90987072.14,
+    "naive": 99919763.20000002
+  },
+  "Q10": {
+    "type": "rule",
+    "rule": "R2",
+    "q": "What is the total exposure in region APAC?",
+    "answer": 19591510.829999994,
+    "naive": 20545396.86
+  },
+  "Q11": {
+    "type": "rule",
+    "rule": "R3",
+    "q": "How many active customers are there (reference date 2026-12-01)?",
+    "answer": 50,
+    "naive": 111
+  },
+  "Q12": {
+    "type": "rule",
+    "rule": "R3",
+    "q": "How many GOLD-tier customers are active customers (reference date 2026-12-01)?",
+    "answer": 8,
+    "naive": 19
+  }
+}
