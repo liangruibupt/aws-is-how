@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>交易所后量子密码（PQC）迁移应对 · 一页简报</title>
+<style>
+:root{
+  --ink:#232F3E; --orange:#FF9900; --bg2:#F7F8FA; --line:#D9DEE5; --muted:#5B6878;
+  --red:#D64545; --amber:#E8A317; --purple:#7B5CC4; --green:#2E9E6A; --grey:#8A94A6;
+  --aws:#1F6FEB; --cust:#3B4656;
+  --red-t:#FCEDED; --amber-t:#FDF5E3; --purple-t:#F2EEFA; --green-t:#EAF6F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--ink);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{width:1680px;margin:0 auto;padding:28px 32px 26px}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em}
+
+/* header */
+.hdr{background:var(--ink);color:#fff;border-radius:10px;padding:20px 26px 16px;border-bottom:5px solid var(--orange)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hdr h1{font-size:28px;font-weight:800;letter-spacing:.3px}
+.hdr .sub{font-size:13px;color:#C9D2DE;margin-top:4px}
+.hdr .tag{background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;padding:6px 14px;border-radius:6px;white-space:nowrap}
+.judge{margin-top:14px;background:rgba(255,255,255,.07);border-left:4px solid var(--orange);border-radius:6px;padding:10px 14px;font-size:15px;line-height:1.6}
+.judge b{color:#FFC266}
+.legends{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#E5EAF0}
+.legends .lg-t{font-weight:700;color:#fff;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.resp{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;line-height:17px;white-space:nowrap}
+.r-aws{border:1.6px solid var(--aws);color:var(--aws);background:#fff}
+.r-cust{background:var(--cust);color:#fff;border:1.6px solid var(--cust)}
+.r-chain{border:1.6px dashed #6B7686;color:#4A5566;background:#fff}
+
+/* section */
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-left:5px solid var(--orange);padding-left:12px;margin-bottom:10px}
+.sec-h h2{font-size:19px;font-weight:800}
+.sec-h span{font-size:12.5px;color:var(--muted)}
+
+/* background cards */
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cx{border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;background:#fff;border-top:4px solid var(--ink)}
+.cx h3{font-size:15px;margin-bottom:6px}
+.cx p{font-size:13px;color:#334155;line-height:1.6}
+.cx .big{display:flex;gap:18px;margin-top:8px}
+.cx .big div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+.cx .big b{display:block;font-size:18px;font-weight:900;color:var(--ink);line-height:1.2}
+.cx .big span{font-size:11.5px;color:var(--muted)}
+.cx.hot{border-top-color:var(--orange)}
+
+/* layered risk map */
+.map{display:grid;grid-template-columns:1fr 330px;gap:14px}
+.layers{border:1.5px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;background:#fff}
+.ly{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:stretch}
+.ly .lb{background:var(--ink);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;text-align:center;padding:4px}
+.ly.wal .lb{background:var(--orange);color:var(--ink)}
+.ly.wal .row{outline:2px solid var(--orange);outline-offset:2px;border-radius:7px}
+.ly.chain .lb{background:#5B6878}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tp{border:1px solid var(--line);border-left:4px solid var(--grey);border-radius:7px;padding:6px 10px;background:#fff;position:relative}
+.tp .t{font-weight:800;font-size:13px}
+.tp .a{font-size:11.8px;color:var(--muted);margin-top:1px}
+.tp .ds{position:absolute;top:6px;right:8px;display:flex;gap:3px}
+.d{width:17px;height:17px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.d1{background:var(--red)}.d2{background:var(--amber)}.d3{background:var(--purple)}.d4{background:var(--green)}.d0{background:var(--grey)}
+.l1{border-left-color:var(--red)}.l2{border-left-color:var(--amber)}.l3{border-left-color:var(--purple)}.l4{border-left-color:var(--green)}
+.tp.dash{border-style:dashed;border-left-style:solid}
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{border-radius:10px;padding:12px 14px;border:1.5px solid var(--line);background:#fff}
+.rk .k{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--muted)}
+.rk h4{font-size:15.5px;margin:2px 0 4px}
+.rk p{font-size:12.5px;color:#334155;line-height:1.55}
+.rk.r1{border-left:6px solid var(--red)}
+.rk.r2{border-left:6px solid var(--orange);background:#FFF8EB}
+.rk.r3{border-left:6px solid var(--purple)}
+.rk.base{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rk.base p{color:#D6DDE6}.rk.base .k{color:#FFC266}
+.maplg{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-top:6px;align-items:center}
+.maplg .d{width:15px;height:15px;font-size:9.5px;margin-right:4px;vertical-align:-3px}
+
+/* shared responsibility */
+.sr{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px}
+.col{border-radius:10px;padding:12px 16px;border:1.5px solid var(--line);background:#fff}
+.col h3{font-size:15.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.col.aws{border-top:5px solid var(--aws)}
+.col.cust{border-top:5px solid var(--cust)}
+.col.chn{border-top:5px dashed #6B7686}
+.col ul{list-style:none}
+.col li{position:relative;padding:6px 0 6px 16px;border-bottom:1px dashed #E2E6EC;font-size:12.8px;line-height:1.55}
+.col li:last-child{border-bottom:none}
+.col li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.col.aws li::before{background:var(--aws)}
+.col li b{font-weight:800}
+.col .ok{margin-top:8px;font-size:12px;background:var(--green-t);color:#1E7450;border-radius:6px;padding:5px 9px}
+table.t{width:100%;border-collapse:collapse;font-size:12.3px}
+table.t th{background:var(--ink);color:#fff;text-align:left;padding:6px 8px;font-weight:700;white-space:nowrap}
+table.t td{padding:6px 8px;border-bottom:1px solid #E5E9EE;vertical-align:top;line-height:1.45}
+table.t td.c{font-weight:800;white-space:nowrap}
+.st{display:inline-block;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:4px;line-height:17px;white-space:nowrap}
+.s-prop{background:#F1F3F6;color:#5B6878;border:1px solid #D9DEE5}
+.s-road{background:var(--amber-t);color:#9A6A00;border:1px solid #F2D58E}
+.s-test{background:var(--purple-t);color:#5B3FA3;border:1px solid #D3C7EF}
+.col .nt{font-size:11.8px;color:var(--muted);margin-top:7px}
+
+/* roadmap */
+.rm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.ph{border-radius:10px;border:1.5px solid var(--line);background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.ph .hd{padding:9px 14px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.ph .hd span{font-size:12px;font-weight:600;opacity:.85}
+.ph.p0 .hd{background:var(--ink);color:#fff}
+.ph.p1 .hd{background:var(--orange);color:var(--ink)}
+.ph.p2 .hd{background:#5B6B7D;color:#fff}
+.ph.p3 .hd{background:#fff;color:#5B6B7D;border-bottom:1.5px dashed #6B7686}
+.ph ul{list-style:none;padding:8px 14px 4px;flex:1}
+.ph li{padding:5px 0 5px 14px;position:relative;font-size:12.8px;line-height:1.5;border-bottom:1px dashed #E2E6EC}
+.ph li:last-child{border-bottom:none}
+.ph li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:1px;background:var(--orange)}
+.ph li .w{display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:var(--orange);color:var(--ink);border-radius:3px;padding:0 5px;margin-right:4px;line-height:16px}
+.ph .acc{margin:4px 12px 12px;background:var(--green-t);border:1px solid #B8E0CC;border-radius:6px;padding:6px 10px;font-size:12px;color:#1E5A40;line-height:1.5}
+.ph .acc b{color:#1E7450}
+.deadline{position:absolute;left:0;top:-13px;width:25%;display:flex;justify-content:flex-end;pointer-events:none}
+.deadline span{background:var(--orange);color:var(--ink);font-weight:800;font-size:11.5px;border-radius:5px;padding:1px 9px;margin-right:8px;box-shadow:0 0 0 2px #fff}
+.next{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next div{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55}
+.next b{font-size:13.5px}
+
+.foot{margin-top:20px;border-top:2px solid var(--ink);padding-top:10px;font-size:10.8px;color:#5B6878}
+.foot h5{font-size:12px;color:var(--ink);margin-bottom:5px}
+.refs{columns:3;column-gap:26px}
+.refs div{break-inside:avoid;margin-bottom:2px;word-break:break-all;line-height:1.45}
+.disc{margin-top:8px;font-size:11px;color:#6B7686}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- 1. HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <h1>交易所后量子密码（PQC）迁移应对 · 一页简报</h1>
+      <div class="sub">面向交易所技术负责人 · 全栈视角（传输 / 身份与 PKI / 数据 / 钱包签名 / 公链）· 信息截至 2026-12-04</div>
+    </div>
+    <div class="tag">技术负责人 · 一页简报</div>
+  </div>
+  <div class="judge"><b>核心判断：</b>量子计算机尚未出现，但迁移提前期已经开始计算。<b>传输层今天就升级</b>（防「先存后解」）；<b>信任根做到可插拔</b>（证书、审批、代码签名、钱包控制面）；<b>链上资产先缩暴露面</b>（签名算法由公链决定）。三条线同时启动。</div>
+  <div class="legends">
+    <span class="lg-t">威胁分类</span>
+    <span class="chip"><i class="sw" style="background:var(--red)"></i>① HNDL·今天即发生（机密性）</span>
+    <span class="chip"><i class="sw" style="background:var(--amber)"></i>② 公钥已暴露·Q-day 可利用（链上）</span>
+    <span class="chip"><i class="sw" style="background:var(--purple)"></i>③ 未来实时伪造（认证 / 签名）</span>
+    <span class="chip"><i class="sw" style="background:var(--green)"></i>④ 已抗量子（对称 / 哈希）</span>
+    <span class="lg-t" style="margin-left:18px">负责方</span>
+    <span class="resp r-aws">AWS</span><span class="resp r-cust">客户</span><span class="resp r-chain">公链 / 第三方</span>
+  </div>
+</div>
+
+<!-- 2. BACKGROUND -->
+<div class="sec">
+  <div class="sec-h"><h2>近期背景与时间锚点</h2><span>时间表被压缩，但密码今天并未被攻破；交易所的资产、长保密期数据与信任根迁移提前期以年计</span></div>
+  <div class="ctx">
+    <div class="cx">
+      <h3>为什么是现在</h3>
+      <p>2026-12-02 NSA 建议国家安全系统（NSS）加速 PQC 迁移；同日 ONCD / NSA / CISA 联合声明定调相关进展 "do not present an immediate and widespread threat"。</p>
+      <div class="big"><div><b>&lt;1450</b><span>破解 secp256k1 的逻辑比特估计（2026-03）</span></div><div><b>2019</b><span>AWS 端点开始部署 PQ 混合密钥交换</span></div></div>
+    </div>
+    <div class="cx hot">
+      <h3>两条硬时间线</h3>
+      <p>Chrome 拟于 2027-03-15 起停止信任使用 ECDSA P-256 的 CA 密钥（整页拦截）；NIST IR 8547 终版：全强度 RSA / ECDSA / EdDSA / (EC)DH 2030 年后弃用、2035 年后禁用。</p>
+      <div class="big"><div><b>2027-03-15</b><span>Chrome P-256 CA，距今约 100 天</span></div><div><b>2030 / 2035</b><span>NIST 弃用 / 禁用</span></div></div>
+    </div>
+    <div class="cx">
+      <h3>平衡口径</h3>
+      <p>截至 2026-12-04，没有公开结果证明 secp256k1 已被实用攻破，SHA-256 也未被牵连；AES-256 等对称算法在量子时代仍然安全。需要防的是「今天录包、明天解密」与公钥长期暴露。</p>
+      <div class="big"><div><b>AES-256</b><span>静态加密一般无需重加密</span></div><div><b>SigV4</b><span>HMAC-SHA256，对称</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. LAYERED RISK MAP -->
+<div class="sec">
+  <div class="sec-h"><h2>交易所全栈分层风险图</h2><span>每一层都有公钥密码；圆点 = 威胁分类，左色条 = 主要威胁。钱包签名域细节见配套「钱包签名体系 PQC 一页全景」</span></div>
+  <div class="map">
+    <div>
+      <div class="layers">
+        <div class="ly"><div class="lb">用户与客户端</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">Web / App 用户</div><div class="a">浏览器与移动端 TLS</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">API 交易客户端</div><div class="a">HMAC / RSA / Ed25519 key</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">FIX / 做市专线</div><div class="a">自建 TLS 或专线</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">网络互联</div><div class="a">S2S VPN ML-KEM opt-in · DX MACsec</div></div>
+        </div></div>
+        <div class="ly"><div class="lb">边缘与入口</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">CloudFront</div><div class="a">viewer 默认 hybrid PQ</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">ALB / NLB · API Gateway</div><div class="a">PQ 策略需 opt-in</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i></div><div class="t">公有证书链</div><div class="a">P-256 CA · Chrome 截止</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">Classic LB</div><div class="a">建议迁移至 ALB / NLB</div></div>
+        </div></div>
+        <div class="ly"><div class="lb">交易与认证</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">交易 API</div><div class="a">REST / WebSocket / FIX</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">自建 TLS 终结点</div><div class="a">FIX / WS 网关</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">用户认证</div><div class="a">TOTP / Passkey</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i></div><div class="t">JWT / 会话令牌</div><div class="a">RS256 / ES256 等</div></div>
+        </div></div>
+        <div class="ly"><div class="lb">内部服务</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">服务网格</div><div class="a">mTLS · ECDHE + 证书</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i></div><div class="t">私有 PKI</div><div class="a">Private CA 已支持 ML-DSA</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d0">?</i><i class="d d1">1</i></div><div class="t">MSK / 缓存层</div><div class="a">PQ 状态文档未明确</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">调用 AWS API</div><div class="a">SDK / 运行时版本决定</div></div>
+        </div></div>
+        <div class="ly"><div class="lb">数据层</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">Aurora / RDS / DocDB</div><div class="a">按引擎版本 opt-in</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">长寿数据外发</div><div class="a">审计 / 监管 / SIEM / 备份</div></div>
+          <div class="tp l4"><div class="ds"><i class="d d4">4</i></div><div class="t">S3 / 静态数据</div><div class="a">AES-256</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i></div><div class="t">供应链签名</div><div class="a">代码 / 镜像 / SBOM：RSA / ECDSA</div></div>
+        </div></div>
+        <div class="ly wal"><div class="lb">钱包签名域</div><div class="row">
+          <div class="tp l1"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">Nitro Enclave MPC</div><div class="a">enclave ↔ KMS TLS</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">KMS 份额封装</div><div class="a">Recipient：RSAES_OAEP_SHA_256</div></div>
+          <div class="tp l3"><div class="ds"><i class="d d3">3</i></div><div class="t">审批 Quorum</div><div class="a">FIDO2 / IdP 签名</div></div>
+          <div class="tp l1"><div class="ds"><i class="d d1">1</i></div><div class="t">离线 DR</div><div class="a">去 RSA/PGP → AES-256 + Shamir</div></div>
+        </div></div>
+        <div class="ly chain"><div class="lb">公链与第三方</div><div class="row">
+          <div class="tp l2 dash"><div class="ds"><i class="d d2">2</i></div><div class="t">BTC / ETH / TRON</div><div class="a">secp256k1</div></div>
+          <div class="tp l2 dash"><div class="ds"><i class="d d2">2</i></div><div class="t">Solana</div><div class="a">Ed25519 · 地址即公钥</div></div>
+          <div class="tp l2 dash"><div class="ds"><i class="d d2">2</i></div><div class="t">HD 派生 / xpub</div><div class="a">非硬化派生</div></div>
+          <div class="tp l1 dash"><div class="ds"><i class="d d3">3</i><i class="d d1">1</i></div><div class="t">银行 / KYT / 托管</div><div class="a">出站链路与供应商条款</div></div>
+        </div></div>
+      </div>
+      <div class="maplg"><span><i class="d d1">1</i>HNDL·今天即发生</span><span><i class="d d2">2</i>公钥已暴露</span><span><i class="d d3">3</i>未来实时伪造</span><span><i class="d d4">4</i>已抗量子</span><span><i class="d d0">?</i>文档未明确说明</span></div>
+    </div>
+    <div class="rank">
+      <div class="rk r1"><div class="k">最紧迫</div><h4>全站传输层 + 证书截止</h4><p>对外 API、长寿数据、内部与第三方链路升级 ML-KEM；2027-03-15 前排除 P-256 CA。钱包侧的 HNDL 大半也由这套通用工程解决。</p></div>
+      <div class="rk r2"><div class="k">最重要 · 最复杂</div><h4>钱包签名域</h4><p>爆炸半径最大，外部依赖最多：公链协议升级、门限 PQ 生态、云厂商信任根演进。</p></div>
+      <div class="rk r3"><div class="k">并列高优先</div><h4>身份与 PKI 控制面</h4><p>IdP 令牌、审批签名或代码签名被伪造，可在钱包密码学完好的情况下冒用授权链。</p></div>
+      <div class="rk base"><div class="k">前提</div><h4>CBOM 与密码敏捷性</h4><p>先盘清每一处公钥密码，再按保密寿命 × 暴露面排序。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. SHARED RESPONSIBILITY -->
+<div class="sec">
+  <div class="sec-h"><h2>共担责任模型下的分工</h2><span>AWS 负责服务端与托管能力，客户负责启用、升级与举证，链上签名算法由公链决定</span></div>
+  <div class="sr">
+    <div class="col aws">
+      <h3><span class="resp r-aws">AWS</span>已做 / 负责</h3>
+      <ul>
+        <li><b>公共 API 端点</b>：KMS、STS、S3、Secrets Manager、Payment Cryptography 等服务端已部署 hybrid ML-KEM。</li>
+        <li><b>托管终结点</b>：ALB / NLB（<code>*-PQ-2025-09</code>）、API Gateway、S2S VPN、RDS 系提供 PQ 策略；CloudFront viewer 默认 hybrid PQ。</li>
+        <li><b>签名与信任根</b>：KMS ML-DSA（2025-06 GA）、Private CA ML-DSA、CloudHSM ML-DSA；KMS ML-KEM（2026-10 GA）。</li>
+        <li><b>盘点与举证</b>：Config 跨账号查询、KMS 密钥用量、ACM 证书检索、CloudTrail <code>tlsDetails.keyExchange</code>。</li>
+      </ul>
+      <div class="nt">Nitro attestation 与 KMS Recipient 的 PQ 化需 AWS 侧演进，持续关注。</div>
+    </div>
+    <div class="col cust">
+      <h3><span class="resp r-cust">客户</span>必须做</h3>
+      <ul>
+        <li><b>升级客户端</b>：SDK / 运行时 / OpenSSL ≥3.5，用 CloudTrail 证明 MLKEM 生效。</li>
+        <li><b>显式 opt-in 并防回退</b>：IaC 写死 PQ 策略（IaC 默认非 PQ），SCP 条件键拒绝非 PQ 策略。</li>
+        <li><b>证书链排查</b>：逐域名导出全链，排除 P-256 CA；App pinning 先发备用 pin。</li>
+        <li><b>长寿数据与外发</b>：清除 RSA / PGP 封装，改 KMS ML-KEM 信封或 PQ 通道。</li>
+        <li><b>钱包与签名</b>：enclave 内 PQ-TLS、密文不出 enclave、key policy 多维绑定；签名服务"链 × 算法"可插拔，签名字段 ≥64 KB。</li>
+      </ul>
+    </div>
+    <div class="col chn">
+      <h3><span class="resp r-chain">公链 / 第三方</span>路线与状态</h3>
+      <table class="t">
+        <tr><th>公链</th><th>PQ 方案</th><th>状态</th></tr>
+        <tr><td class="c">Bitcoin</td><td>BIP-360 P2MR（只防长暴露，不含 PQ 签名）</td><td><span class="st s-prop">提案 · Draft</span></td></tr>
+        <tr><td class="c">Ethereum</td><td>EIP-8141 Frame Transaction：账户与 ECDSA 解绑，可轮换密钥</td><td><span class="st s-prop">Draft · 开发网</span></td></tr>
+        <tr><td class="c">Solana</td><td>PQ Key Registry：地址不变，目标 2027-03-31 主网</td><td><span class="st s-road">已公布路线</span></td></tr>
+        <tr><td class="c">TRON</td><td>协议层 FN-DSA-512 + ML-DSA-44</td><td><span class="st s-test">测试网 Nile</span></td></tr>
+      </table>
+      <div class="nt">门限 PQ（MPC）尚无生产方案；稳定币发行方合约升级、银行与 KYT 等第三方链路需纳入供应商条款。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. ROADMAP -->
+<div class="sec">
+  <div class="sec-h"><h2>分优先级迁移路线图</h2><span>P0 聚焦今天即发生的 HNDL 与硬截止，链上迁移随公链节奏推进</span></div>
+  <div class="rm">
+    <div class="deadline"><span>2027-03-15 Chrome</span></div>
+    <div class="ph p0"><div class="hd">P0<span>0–3 个月</span></div>
+      <ul>
+        <li><span class="w">截止</span>证书链排查：2027-03-15 前全链无 P-256 CA</li>
+        <li>建 CBOM v1：Config + KMS 用量 + ACM 检索，补齐非 AWS 组件</li>
+        <li>对外入口切 PQ 策略、迁出 Classic LB；SDK / 运行时升级</li>
+        <li>钱包关键路径：enclave PQ-TLS、冷热分根、离线 DR 去 RSA</li>
+      </ul>
+      <div class="acc"><b>验收：</b>keyExchange 中 MLKEM 占比 ≥95%（建议值）；Readiness Scanner 无 Tier 3；非 PQ 策略建监听器被拒</div>
+    </div>
+    <div class="ph p1"><div class="hd">P1<span>3–12 个月</span></div>
+      <ul>
+        <li>数据库、MSK、VPN、交易 API 推进 PQ；大 ClientHello 回归</li>
+        <li>供应链 ML-DSA 双签试点；EIF 以 PCR0/1/2 为主绑定</li>
+        <li>外发数据改 KMS ML-KEM 信封或 PQ 通道</li>
+        <li>审批与签名服务算法可插拔；测试网验证签名</li>
+      </ul>
+      <div class="acc"><b>验收：</b>会话可见 PQ 组；生产镜像带 ML-DSA 签名；外发包算法清单合规</div>
+    </div>
+    <div class="ph p2"><div class="hd">P2<span>12–36 个月</span></div>
+      <ul>
+        <li>内部 mTLS / 服务网格切 PQ KEX，并行建 ML-DSA 私有 CA</li>
+        <li>JWT / Passkey 验证端支持 ML-DSA</li>
+        <li>第三方 PQC 问卷与合同条款</li>
+        <li>公网证书 PQ 认证、attestation / Recipient PQ 化随支持接入</li>
+      </ul>
+      <div class="acc"><b>验收：</b>网格 PQ 协商占比；支持发布后 90 天内切换</div>
+    </div>
+    <div class="ph p3"><div class="hd">P3<span>随公链节奏</span></div>
+      <ul>
+        <li>Solana Registry 上线后批量登记托管地址</li>
+        <li>TRON 主网 PQ 激活后执行迁移</li>
+        <li>ETH EIP-8141 落地后迁移归集与热钱包账户</li>
+        <li>BTC PQ 输出类型 / 签名激活后搬迁冷钱包</li>
+      </ul>
+      <div class="acc"><b>验收：</b>登记覆盖率；迁移 runbook 演练通过</div>
+    </div>
+  </div>
+  <div class="next">
+    <div><b>建议的下一步：</b>围绕 CBOM 范围、对外入口 PQ 切换与钱包关键路径，开展联合架构评审与 PoC。</div>
+    <div><b>持续跟踪：</b>公链 PQ 方案进展，以及 attestation、Recipient 等需 AWS 侧演进的能力。</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <h5>参考资料（公开来源）</h5>
+  <div class="refs">
+    <div>ONCD / NSA / CISA 联合声明：https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities</div>
+    <div>Chrome：Keeping HTTPS connections safe：https://blog.google/security/keeping-https-connections-safe-in-chrome/</div>
+    <div>NIST IR 8547（final）：https://csrc.nist.gov/pubs/ir/8547/final</div>
+    <div>AWS：Accelerating the adoption of PQC：https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/</div>
+    <div>AWS PQ readiness：https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/</div>
+    <div>AWS KMS hybrid PQ TLS：https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html</div>
+    <div>ALB security policies：https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html</div>
+    <div>BIP-360（P2MR）：https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki</div>
+    <div>EIP-8141：https://eips.ethereum.org/EIPS/eip-8141</div>
+    <div>Solana post-quantum path：https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era</div>
+  </div>
+  <div class="disc">状态信息截至 2026-12-04，公链与生态节点为各方公布的目标或当前状态；完整论证与验收标准见配套 slides「交易所后量子密码（PQC）迁移应对」。</div>
+</div>
+
+</div>
+</body>
+</html>

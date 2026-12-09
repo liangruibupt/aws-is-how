@@ -1469,6 +1469,9 @@
 #### Cryptography
   - [post-quantum cryptography - PQC]
     - [AWS post-quantum cryptography migration plan](https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/)
+    - [后量子密码（PQC）研究：监管时间表、AWS 服务就绪状态与行业共识](security/ai_security/PQC-research.md) - 汇总 AWS 迁移指南、AWS PQ 就绪页（约 100 项服务：70 项控制面透明升级、多项需 opt-in、Classic LB 无计划）、NIST IR 8547 终版（2030 弃用 / 2035 禁用）与九家公司联合声明，含迁移步骤、AWS 客户检查清单和 AI 场景的关系
+    - [交易所后量子密码迁移应对：一页简报](security/ai_security/后量子密码PQC%20-%20交易所后量子密码迁移应对-一页简报.html)
+    - [交易所钱包签名后量子风险与加固：一页图](security/ai_security/后量子密码PQC%20-%20交易所钱包签名后量子风险与加固-一页图.html)
 
 ### Credential - Secret Manager
 - [Secret Manager quick start demo](security/data-protection/secret-mgr/README.md)

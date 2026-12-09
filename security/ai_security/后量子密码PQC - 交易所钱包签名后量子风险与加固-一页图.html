@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1680">
+<title>交易所钱包签名体系的后量子（PQC）风险与加固全景</title>
+<style>
+:root{
+  --ink:#232F3E; --orange:#FF9900; --bg2:#F7F8FA; --line:#D9DEE5; --muted:#5B6878;
+  --red:#D64545; --amber:#E8A317; --purple:#7B5CC4; --green:#2E9E6A; --grey:#8A94A6;
+  --aws:#1F6FEB; --cust:#3B4656;
+  --red-t:#FCEDED; --amber-t:#FDF5E3; --purple-t:#F2EEFA; --green-t:#EAF6F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#FFFFFF}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:var(--ink);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{width:1680px;margin:0 auto;padding:28px 32px 26px;background:#fff}
+code,.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+
+/* header */
+.hdr{background:var(--ink);color:#fff;border-radius:10px;padding:20px 26px 16px;border-bottom:5px solid var(--orange)}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hdr h1{font-size:28px;font-weight:800;letter-spacing:.3px}
+.hdr .sub{font-size:13px;color:#C9D2DE;margin-top:4px}
+.hdr .tag{background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;padding:6px 14px;border-radius:6px;white-space:nowrap}
+.judge{margin-top:14px;background:rgba(255,255,255,.07);border-left:4px solid var(--orange);border-radius:6px;padding:10px 14px;font-size:15px;line-height:1.6}
+.judge b{color:#FFC266}
+.legends{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#E5EAF0}
+.legends .lg-t{font-weight:700;color:#fff;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.resp{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;line-height:17px;white-space:nowrap}
+.r-aws{border:1.6px solid var(--aws);color:var(--aws);background:#fff}
+.r-cust{background:var(--cust);color:#fff;border:1.6px solid var(--cust)}
+.r-chain{border:1.6px dashed #6B7686;color:#4A5566;background:#fff}
+
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ctx div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12.5px;color:#334155}
+.ctx b{color:var(--ink)}
+
+/* section */
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;gap:14px;border-left:5px solid var(--orange);padding-left:12px;margin-bottom:10px}
+.sec-h h2{font-size:19px;font-weight:800}
+.sec-h span{font-size:12.5px;color:var(--muted)}
+.card{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:14px}
+
+/* touchpoint key */
+.tpk{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:10px}
+.tp{border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff;border-top:4px solid var(--grey)}
+.tp .n{display:inline-flex;width:20px;height:20px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;align-items:center;justify-content:center;margin-right:5px;vertical-align:-4px}
+.tp .t{font-weight:800;font-size:12.5px}
+.tp .a{font-size:11.5px;color:#334155;margin-top:4px;line-height:1.45}
+.tp .m{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+.cls{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:4px;line-height:17px;white-space:nowrap}
+.c1{background:var(--red-t);color:#B23131;border:1px solid #F0BDBD}
+.c2{background:var(--amber-t);color:#9A6A00;border:1px solid #F2D58E}
+.c3{background:var(--purple-t);color:#5B3FA3;border:1px solid #D3C7EF}
+.c4{background:var(--green-t);color:#1E7450;border:1px solid #B8E0CC}
+.c0{background:#F1F3F6;color:#5B6878;border:1px solid #D9DEE5}
+.pri{display:inline-block;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:4px;line-height:17px;white-space:nowrap}
+.p0{background:var(--ink);color:#fff}.p1{background:#5B6878;color:#fff}.p2{background:#C4CBD5;color:var(--ink)}.p3{background:#fff;color:var(--ink);border:1px dashed #6B7686}
+.bd-1{border-top-color:var(--red)}.bd-2{border-top-color:var(--amber)}.bd-3{border-top-color:var(--purple)}.bd-4{border-top-color:var(--green)}
+.bg-1{background:var(--red)}.bg-2{background:var(--amber)}.bg-3{background:var(--purple)}.bg-4{background:var(--green)}
+
+/* verdict */
+.verdict{display:grid;grid-template-columns:420px 1fr 520px;gap:14px}
+.vd{background:#FFF8EB;border:1px solid #F5D5A0;border-left:5px solid var(--orange);border-radius:8px;padding:14px 16px}
+.vd h3{font-size:16px;margin-bottom:8px}
+.vd ul{list-style:none}
+.vd li{padding:6px 0;border-bottom:1px dashed #EAD9B8;font-size:13px}
+.vd li:last-child{border-bottom:none}
+.vd li b{display:block;font-size:13.5px}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{background:var(--ink);color:#fff;text-align:left;padding:7px 8px;font-weight:700;white-space:nowrap}
+table.t td{padding:7px 8px;border-bottom:1px solid #E5E9EE;vertical-align:top}
+table.t tr:nth-child(even) td{background:#FAFBFC}
+.star{color:var(--orange);letter-spacing:1px;white-space:nowrap}
+.star i{color:#D9DEE5;font-style:normal}
+tr.hl td{background:#FFF8EB !important;font-weight:600}
+
+/* attack chains */
+.chains{display:flex;flex-direction:column;gap:10px}
+.chain{display:grid;grid-template-columns:200px 1fr 400px;gap:12px;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.ch-l{border-radius:8px;padding:10px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.ch-l .id{font-size:20px;font-weight:900;line-height:1}
+.ch-l .nm{font-size:14.5px;font-weight:800;line-height:1.35}
+.ch-l .tlc{font-size:11.5px;background:rgba(255,255,255,.2);border-radius:4px;padding:2px 6px;align-self:flex-start}
+.steps{display:flex;align-items:stretch;gap:0}
+.st{flex:1;position:relative;border:1.5px solid;border-radius:8px;padding:8px 10px 8px;font-size:12.3px;line-height:1.45;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.st .sn{font-size:10.5px;font-weight:800;letter-spacing:.5px;margin-bottom:2px}
+.st .when{font-size:10px;font-weight:700;color:#fff;border-radius:3px;padding:0 5px;margin-left:6px}
+.st.cut::after{content:"✕ 断点";position:absolute;top:-9px;right:6px;background:#B42318;color:#fff;font-size:10.5px;font-weight:800;border-radius:4px;padding:0 6px;line-height:17px}
+.arr{width:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center}
+.arr svg{display:block}
+.brk{border:2px solid #B42318;border-radius:8px;background:#FFF6F5;padding:8px 12px}
+.brk h4{font-size:12.5px;color:#B42318;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.brk h4::before{content:"⛔";font-size:12px}
+.brk ul{list-style:none;font-size:12px;line-height:1.5}
+.brk li{padding-left:12px;position:relative;margin:1px 0}
+.brk li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#B42318}
+.brk li em{font-style:normal;font-weight:700;color:#7A1A12}
+.variant{grid-column:2 / 4;background:#FCEDED;border:1px dashed #E6A3A3;border-radius:8px;padding:7px 12px;font-size:12.3px}
+.variant b{color:#B23131}
+.note{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* checklist */
+table.ck{width:100%;border-collapse:collapse;font-size:12.3px}
+table.ck th{background:var(--ink);color:#fff;text-align:left;padding:8px 9px;white-space:nowrap}
+table.ck td{padding:8px 9px;border-bottom:1px solid #E5E9EE;vertical-align:top;line-height:1.5}
+table.ck tr.grp td{background:#EEF1F5;font-weight:800;padding:5px 9px;font-size:12px;color:var(--ink)}
+table.ck td.n{white-space:nowrap;font-weight:700}
+.nb{display:inline-flex;width:19px;height:19px;border-radius:50%;color:#fff;font-weight:800;font-size:11.5px;align-items:center;justify-content:center;margin-right:3px}
+
+/* timeline */
+.tl-wrap{position:relative;padding:8px 4px 2px}
+.tl-line{position:absolute;left:10px;right:10px;top:31px;height:3px;background:#C4CBD5;border-radius:2px}
+.tl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;position:relative}
+.ev{text-align:center}
+.ev .d{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ev .dot{width:14px;height:14px;border-radius:50%;margin:5px auto 6px;border:3px solid #fff;box-shadow:0 0 0 2px currentColor;background:currentColor}
+.ev .x{font-size:11.5px;line-height:1.4;color:#334155;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:5px 6px;min-height:58px}
+.ev.std{color:var(--ink)} .ev.aws{color:var(--aws)} .ev.chn{color:#8A94A6} .ev.eco{color:var(--orange)}
+.ev.now .x{border:1.5px solid var(--orange);background:#FFF8EB}
+.tl-lg{display:flex;gap:18px;font-size:11.5px;color:var(--muted);margin-top:8px}
+.tl-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.act{border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;background:#fff;position:relative}
+.act .k{position:absolute;top:-12px;left:12px;background:var(--orange);color:var(--ink);font-weight:900;font-size:12px;padding:1px 10px;border-radius:5px}
+.act h4{font-size:14px;margin:4px 0 5px}
+.act p{font-size:12.3px;color:#334155}
+.act .ok{margin-top:6px;font-size:11.8px;color:#1E7450;background:var(--green-t);border-radius:5px;padding:4px 8px}
+
+.foot{margin-top:20px;border-top:2px solid var(--ink);padding-top:10px;font-size:10.8px;color:#5B6878}
+.foot h5{font-size:12px;color:var(--ink);margin-bottom:5px}
+.refs{columns:3;column-gap:26px}
+.refs div{break-inside:avoid;margin-bottom:2px;word-break:break-all;line-height:1.45}
+.disc{margin-top:8px;font-size:11px;color:#6B7686}
+
+/* svg */
+svg text{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.tpb{cursor:help}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============ 1. HEADER ============ -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <h1>交易所钱包签名体系的后量子（PQC）风险与加固全景</h1>
+      <div class="sub">参考架构：Parent EC2 + Nitro Enclave + AWS KMS + 跨账号 MPC（门限签名）· 面向钱包 / 托管技术团队 · 信息截至 2026-12-04</div>
+    </div>
+    <div class="tag">钱包团队 · 一页全景</div>
+  </div>
+  <div class="judge"><b>核心判断：</b>钱包是交易所 PQC 中<b>爆炸半径最大、外部依赖最多</b>的一块，但不是唯一的 P0。今天就要封堵的是「先存后解」（Enclave↔KMS、MPC 信道、离线 DR 封装）；签名与信任根要建好<b>密码敏捷性</b>；链上资产要先做<b>地址卫生与迁移预案</b>，节奏随公链协议演进。</div>
+  <div class="legends">
+    <span class="lg-t">威胁分类</span>
+    <span class="chip"><span class="sw" style="background:#D64545"></span>① HNDL·今天即发生（机密性）</span>
+    <span class="chip"><span class="sw" style="background:#E8A317"></span>② 公钥已暴露·Q-day 可利用（链上）</span>
+    <span class="chip"><span class="sw" style="background:#7B5CC4"></span>③ 未来实时伪造（认证 / 签名）</span>
+    <span class="chip"><span class="sw" style="background:#2E9E6A"></span>④ 已抗量子（对称 / 哈希）</span>
+    <span style="width:18px"></span>
+    <span class="lg-t">负责方</span>
+    <span class="resp r-aws">AWS</span><span class="resp r-cust">客户</span><span class="resp r-chain">公链 / 第三方</span>
+  </div>
+</div>
+
+<div class="ctx">
+  <div><b>为什么是现在：</b>2026-12-02 NSA 建议国家安全系统（NSS）"immediately accelerate" PQC 迁移；同日 ONCD/NSA/CISA 联合声明定调 "do not present an immediate and widespread threat"——时间表被压缩，但密码今天并没有被攻破。</div>
+  <div><b>平衡口径：</b>截至 2026-12-04，没有公开结果证明 secp256k1 已被实用攻击，SHA-256 也未被牵连；破解 256-bit ECDLP 所需量子资源低于 RSA-2048（2026-03 公开估计约 1200–1450 个逻辑比特）。</div>
+  <div><b>两条硬时间线：</b>NIST IR 8547 终版：所有强度的 RSA / ECDSA / EdDSA / (EC)DH 2030 年后 deprecated、2035 年后 disallowed；Chrome 拟自 2027-03-15 起停止信任 ECDSA P-256 CA 密钥。</div>
+</div>
+
+<!-- ============ 2. HERO DIAGRAM ============ -->
+<div class="sec">
+  <div class="sec-h"><h2>钱包签名参考架构与 9 个密码学触点</h2><span>编号 = 密码学触点，颜色 = 威胁分类；框线：蓝实线 = AWS 托管边界，深灰 = 客户控制，虚线 = 公链 / 外部</span></div>
+  <div class="card" style="padding:10px 10px 12px">
+<svg viewBox="0 0 1600 760" width="1590" height="756" xmlns="http://www.w3.org/2000/svg" style="display:block">
+  <defs>
+    <marker id="mR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#D64545"/></marker>
+    <marker id="mP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#7B5CC4"/></marker>
+    <marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#2E9E6A"/></marker>
+    <marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#E8A317"/></marker>
+  </defs>
+
+  <!-- ===== Zones ===== -->
+  <rect x="10" y="10" width="1150" height="160" rx="10" fill="#F7F8FA" stroke="#3B4656" stroke-width="1.6"/>
+  <text x="26" y="32" font-size="13.5" font-weight="800" fill="#3B4656">客户控制面 · 审批 / 身份 / 发版</text>
+  <rect x="1190" y="10" width="400" height="160" rx="10" fill="#F7F8FA" stroke="#3B4656" stroke-width="1.6"/>
+  <text x="1206" y="32" font-size="13.5" font-weight="800" fill="#3B4656">离线灾备（DR）</text>
+
+  <rect x="10" y="200" width="1150" height="345" rx="10" fill="#F4F8FF" stroke="#1F6FEB" stroke-width="2.2"/>
+  <text x="26" y="537" font-size="13.5" font-weight="800" fill="#1F6FEB">AWS 托管签名边界 · 客户账号 VPC（Parent EC2 + Nitro Enclave + AWS KMS）</text>
+
+  <rect x="1190" y="200" width="400" height="345" rx="10" fill="#F7F8FA" stroke="#3B4656" stroke-width="1.6"/>
+  <text x="1206" y="222" font-size="13.5" font-weight="800" fill="#3B4656">MPC 对等节点 · 跨账号 / 跨区 / 异构</text>
+
+  <rect x="10" y="575" width="1580" height="177" rx="10" fill="#FFFFFF" stroke="#6B7686" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="26" y="598" font-size="13.5" font-weight="800" fill="#4A5566">公链 · 签名算法由协议决定（交易所不能单方修复）</text>
+
+  <!-- ===== Connectors (drawn before boxes) ===== -->
+  <!-- N2 IdP -> Parent -->
+  <path d="M190 158 V186 H410 V226" fill="none" stroke="#7B5CC4" stroke-width="2.2" marker-end="url(#mP)"/>
+  <text x="420" y="220" font-size="11.5" fill="#5B3FA3" font-weight="700">IAM 角色凭证</text>
+  <!-- N3 CI/CD -> Parent -->
+  <path d="M560 158 V226" fill="none" stroke="#7B5CC4" stroke-width="2.2" marker-end="url(#mP)"/>
+  <text x="574" y="220" font-size="11.5" fill="#5B3FA3" font-weight="700">部署 EIF</text>
+  <!-- N1 Policy -> Enclave -->
+  <path d="M955 158 V260" fill="none" stroke="#7B5CC4" stroke-width="2.2" marker-end="url(#mP)"/>
+  <text x="970" y="220" font-size="11.5" fill="#5B3FA3" font-weight="700">提币指令 + 审批签名</text>
+  <!-- DR link -->
+  <path d="M1500 158 V238" fill="none" stroke="#D64545" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#mR)"/>
+  <text x="1482" y="190" font-size="11.5" fill="#B23131" font-weight="700" text-anchor="end">离线仪式备份份额</text>
+
+  <!-- Enclave <-> KMS lines (pass under vsock-proxy) -->
+  <line x1="790" y1="280" x2="313" y2="280" stroke="#7B5CC4" stroke-width="2.2" marker-end="url(#mP)"/>
+  <line x1="790" y1="325" x2="310" y2="325" stroke="#D64545" stroke-width="5" stroke-opacity=".35"/>
+  <line x1="790" y1="325" x2="310" y2="325" stroke="#D64545" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <line x1="310" y1="375" x2="787" y2="375" stroke="#D64545" stroke-width="2.2" marker-end="url(#mR)"/>
+  <line x1="790" y1="465" x2="313" y2="465" stroke="#2E9E6A" stroke-width="2.2" marker-end="url(#mG)"/>
+
+  <!-- MPC link -->
+  <path d="M1120 335 H1212" fill="none" stroke="#D64545" stroke-width="2.4"/>
+  <path d="M1212 282 V382 M1212 282 H1226 M1212 382 H1226" fill="none" stroke="#D64545" stroke-width="2.4"/>
+  <!-- Chain link -->
+  <path d="M955 506 V612" fill="none" stroke="#E8A317" stroke-width="2.4"/>
+  <path d="M535 612 H1425 M535 612 V626 M830 612 V626 M1125 612 V626 M1425 612 V626" fill="none" stroke="#E8A317" stroke-width="2.4"/>
+  <text x="973" y="566" font-size="11.5" fill="#9A6A00" font-weight="700">已签名交易 → 经 parent 出网广播</text>
+
+  <!-- ===== Control plane nodes ===== -->
+  <g>
+    <rect x="30" y="44" width="320" height="114" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="46" y="70" font-size="14.5" font-weight="800" fill="#232F3E">内部 IdP · 凭证联邦</text>
+    <text x="46" y="92" font-size="12" fill="#5B6878">OIDC / SAML · 微服务 JWT / mTLS</text>
+    <text x="46" y="116" font-size="12" fill="#5B3FA3" font-weight="700">断言 / JWT：RS256 / ES256</text>
+    <text x="46" y="138" font-size="12" fill="#5B6878">STS 联邦取凭证 → IAM 角色</text>
+    <rect x="296" y="52" width="44" height="18" rx="9" fill="#3B4656"/><text x="318" y="65" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">客户</text>
+  </g>
+  <g>
+    <rect x="380" y="44" width="360" height="114" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="396" y="70" font-size="14.5" font-weight="800" fill="#232F3E">发版供应链 CI/CD</text>
+    <text x="396" y="92" font-size="12" fill="#5B6878">构建 EIF · PCR0/1/2 = SHA-384 可复现度量</text>
+    <text x="396" y="116" font-size="12" fill="#5B3FA3" font-weight="700">EIF 签名（PCR8）：仅支持 ECDSA</text>
+    <text x="396" y="138" font-size="12" fill="#5B6878">可追加：KMS ML-DSA 签制品 / SBOM</text>
+    <rect x="686" y="52" width="44" height="18" rx="9" fill="#3B4656"/><text x="708" y="65" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">客户</text>
+  </g>
+  <g>
+    <rect x="770" y="44" width="370" height="114" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="786" y="70" font-size="14.5" font-weight="800" fill="#232F3E">提币审批与风控</text>
+    <text x="786" y="92" font-size="12" fill="#5B6878">Policy Engine · 管理员 Quorum（FIDO2 / 硬件 Key）</text>
+    <text x="786" y="116" font-size="12" fill="#5B3FA3" font-weight="700">审批签名：ES256 / EdDSA / RS256</text>
+    <text x="786" y="138" font-size="12" fill="#5B6878">P-256 passkey 为主 · PQ passkey 尚处早期</text>
+    <rect x="1086" y="52" width="44" height="18" rx="9" fill="#3B4656"/><text x="1108" y="65" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">客户</text>
+  </g>
+  <g>
+    <rect x="1210" y="44" width="360" height="114" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="1226" y="70" font-size="14.5" font-weight="800" fill="#232F3E">离线灾备库</text>
+    <text x="1226" y="92" font-size="12" fill="#5B6878">份额备份 · 物理 / 异地隔离</text>
+    <text x="1226" y="116" font-size="12" fill="#B23131" font-weight="700">风险：RSA / PGP 封装 → 先存后解</text>
+    <text x="1226" y="138" font-size="12" fill="#1E7450" font-weight="700">安全：AES-256 + Shamir / ML-KEM 混合</text>
+    <rect x="1516" y="52" width="44" height="18" rx="9" fill="#3B4656"/><text x="1538" y="65" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">客户</text>
+  </g>
+
+  <!-- ===== AWS zone nodes ===== -->
+  <g>
+    <rect x="30" y="236" width="280" height="168" rx="8" fill="#fff" stroke="#1F6FEB" stroke-width="1.8"/>
+    <text x="46" y="262" font-size="15" font-weight="800" fill="#232F3E">AWS KMS</text>
+    <rect x="252" y="246" width="48" height="18" rx="9" fill="#fff" stroke="#1F6FEB" stroke-width="1.5"/><text x="276" y="259" font-size="11" fill="#1F6FEB" font-weight="700" text-anchor="middle">AWS</text>
+    <text x="46" y="300" font-size="12" fill="#5B6878">FIPS 140-3 HSM · 对称 key</text>
+    <text x="46" y="345" font-size="12" fill="#5B6878">校验 Nitro PKI 签名 + key policy</text>
+    <text x="46" y="392" font-size="12" fill="#1E7450" font-weight="700">端点：hybrid PQ TLS 已就绪</text>
+  </g>
+  <g>
+    <rect x="30" y="424" width="280" height="96" rx="8" fill="#fff" stroke="#1F6FEB" stroke-width="1.8"/>
+    <text x="46" y="450" font-size="15" font-weight="800" fill="#232F3E">S3 / DynamoDB</text>
+    <rect x="252" y="434" width="48" height="18" rx="9" fill="#fff" stroke="#1F6FEB" stroke-width="1.5"/><text x="276" y="447" font-size="11" fill="#1F6FEB" font-weight="700" text-anchor="middle">AWS</text>
+    <text x="46" y="490" font-size="12" fill="#5B6878">份额密文 + 元数据</text>
+    <text x="46" y="510" font-size="12" fill="#1E7450" font-weight="700">静态 AES-256 · 无需重加密</text>
+  </g>
+
+  <!-- Parent EC2 (outline only so lines stay visible) -->
+  <rect x="350" y="228" width="790" height="292" rx="8" fill="none" stroke="#3B4656" stroke-width="1.8"/>
+  <text x="366" y="250" font-size="13.5" font-weight="800" fill="#232F3E">Parent EC2（不可信宿主）</text>
+  <rect x="1086" y="236" width="44" height="18" rx="9" fill="#3B4656"/><text x="1108" y="249" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">客户</text>
+
+  <!-- vsock-proxy (covers lines) -->
+  <g>
+    <rect x="370" y="262" width="124" height="244" rx="8" fill="#FFFFFF" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="432" y="298" font-size="13" font-weight="800" fill="#232F3E" text-anchor="middle">vsock-proxy</text>
+    <text x="432" y="320" font-size="12" fill="#5B6878" text-anchor="middle">L4 转发</text>
+    <text x="432" y="338" font-size="12" fill="#5B6878" text-anchor="middle">不终止 TLS</text>
+    <line x1="388" y1="356" x2="476" y2="356" stroke="#E5E9EE"/>
+    <text x="432" y="380" font-size="11.5" fill="#5B6878" text-anchor="middle">allowlist 收窄：</text>
+    <text x="432" y="398" font-size="11.5" fill="#5B6878" text-anchor="middle">本区 KMS</text>
+    <text x="432" y="416" font-size="11.5" fill="#5B6878" text-anchor="middle">+ 对端节点</text>
+    <text x="432" y="448" font-size="11" fill="#B23131" text-anchor="middle" font-weight="700">宿主可录下</text>
+    <text x="432" y="464" font-size="11" fill="#B23131" text-anchor="middle" font-weight="700">TLS 密文流</text>
+  </g>
+
+  <!-- gap labels -->
+  <text x="545" y="273" font-size="11.8" fill="#5B3FA3" font-weight="700">attestation 文档 · ES384</text>
+  <text x="545" y="297" font-size="11" fill="#5B6878">COSE_Sign1，内含 RSA 公钥 + PCR</text>
+  <text x="545" y="318" font-size="11.8" fill="#B23131" font-weight="700">TLS（enclave 内终结）</text>
+  <text x="545" y="343" font-size="11" fill="#5B6878">ECDHE → 目标 X25519MLKEM768</text>
+  <text x="545" y="368" font-size="11.8" fill="#B23131" font-weight="700" class="mono">CiphertextForRecipient</text>
+  <text x="545" y="392" font-size="11" fill="#5B6878">RSAES_OAEP_SHA_256 + AES-256-CBC</text>
+  <text x="545" y="458" font-size="11.8" fill="#1E7450" font-weight="700">份额密文写入 · AES-256-GCM</text>
+  <text x="545" y="482" font-size="11" fill="#5B6878">SigV4 = HMAC-SHA256（对称）</text>
+
+  <!-- Enclave -->
+  <g>
+    <rect x="790" y="262" width="330" height="244" rx="8" fill="#FFF9EF" stroke="#FF9900" stroke-width="2.4"/>
+    <text x="806" y="290" font-size="15" font-weight="800" fill="#232F3E">Nitro Enclave · MPC 节点 1</text>
+    <text x="806" y="312" font-size="11.8" fill="#5B6878">无网卡 · 仅 vsock · TLS 在 enclave 内终结</text>
+    <text x="806" y="350" font-size="12" fill="#232F3E">• enclave 内生成临时 RSA 密钥对</text>
+    <text x="806" y="374" font-size="12" fill="#232F3E">• 生成 attestation（PCR0/1/2/8）</text>
+    <text x="806" y="398" font-size="12" fill="#232F3E">• 解出份额 → 门限签名</text>
+    <text x="806" y="422" font-size="12" fill="#232F3E">• 交易按策略解析后再签</text>
+    <text x="806" y="456" font-size="12" fill="#9A6A00" font-weight="700">链上签名：secp256k1 ECDSA /</text>
+    <text x="806" y="474" font-size="12" fill="#9A6A00" font-weight="700">Schnorr / Ed25519</text>
+  </g>
+
+  <!-- MPC peers -->
+  <g>
+    <rect x="1228" y="240" width="342" height="84" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="1244" y="268" font-size="14" font-weight="800" fill="#232F3E">MPC 节点 2</text>
+    <text x="1244" y="292" font-size="12" fill="#5B6878">跨账号 / 跨 Region · Nitro Enclave</text>
+    <text x="1244" y="311" font-size="12" fill="#5B6878">与节点 1 不同运维域</text>
+  </g>
+  <g>
+    <rect x="1228" y="340" width="342" height="84" rx="8" fill="#fff" stroke="#3B4656" stroke-width="1.5"/>
+    <text x="1244" y="368" font-size="14" font-weight="800" fill="#232F3E">MPC 节点 3</text>
+    <text x="1244" y="392" font-size="12" fill="#5B6878">异构安全域：本地 HSM 或独立账号</text>
+    <text x="1244" y="411" font-size="12" fill="#5B6878">防单一运维域凑齐门限</text>
+  </g>
+  <g>
+    <rect x="1206" y="436" width="368" height="98" rx="8" fill="#FCEDED" stroke="#D64545" stroke-width="1.4"/>
+    <text x="1220" y="458" font-size="12" fill="#B23131" font-weight="700">信道：mTLS ECDHE + RSA/ECDSA 证书</text>
+    <text x="1220" y="479" font-size="12" fill="#232F3E">协议：GG18/GG20/CGGMP21 = Paillier + ZK</text>
+    <text x="1220" y="499" font-size="12" fill="#232F3E">DKLs23 = OT（不用 Paillier）</text>
+    <text x="1220" y="521" font-size="11.5" fill="#B23131" font-weight="700">另：BitForge / TSSHOCK 类实现漏洞今天就存在</text>
+  </g>
+
+  <!-- Chain zone -->
+  <g>
+    <rect x="30" y="612" width="345" height="128" rx="8" fill="#FDF5E3" stroke="#E8A317" stroke-width="1.6"/>
+    <text x="46" y="636" font-size="13.5" font-weight="800" fill="#232F3E">HD 派生 · 冷热分根（BIP32）</text>
+    <text x="46" y="660" font-size="12" fill="#232F3E">xpub + 任一非硬化子私钥 = 父私钥</text>
+    <text x="46" y="680" font-size="12" fill="#9A6A00" font-weight="700">一点被破 → 整棵子树失守</text>
+    <text x="46" y="704" font-size="12" fill="#5B6878">对策：冷钱包独立根、独立仪式、</text>
+    <text x="46" y="722" font-size="12" fill="#5B6878">不共享 xpub；xpub 按机密管理</text>
+  </g>
+  <g>
+    <rect x="395" y="626" width="280" height="114" rx="8" fill="#fff" stroke="#6B7686" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="410" y="648" font-size="13.5" font-weight="800" fill="#232F3E">Bitcoin</text>
+    <text x="474" y="648" font-size="11.5" fill="#5B6878">secp256k1 ECDSA / Schnorr</text>
+    <text x="410" y="670" font-size="11.8" fill="#9A6A00">长暴露：P2PK / P2TR / 复用地址</text>
+    <text x="410" y="690" font-size="11.8" fill="#5B6878">bc1q 花费时才揭示公钥</text>
+    <text x="410" y="716" font-size="11.8" fill="#232F3E" font-weight="700">BIP-360（P2MR）等：提案</text>
+    <text x="410" y="733" font-size="11" fill="#5B6878">全部 Draft，无激活参数</text>
+  </g>
+  <g>
+    <rect x="690" y="626" width="280" height="114" rx="8" fill="#fff" stroke="#6B7686" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="705" y="648" font-size="13.5" font-weight="800" fill="#232F3E">Ethereum / EVM</text>
+    <text x="826" y="648" font-size="11.5" fill="#5B6878">secp256k1</text>
+    <text x="705" y="670" font-size="11.8" fill="#9A6A00">EOA 首次签名后公钥暴露</text>
+    <text x="705" y="690" font-size="11.8" fill="#5B6878">EIP-7702 不是 PQ 方案</text>
+    <text x="705" y="716" font-size="11.8" fill="#232F3E" font-weight="700">EIP-8141：已排入 Hegotá（SFI）</text>
+    <text x="705" y="733" font-size="11" fill="#5B6878">激活时间未定 · 账户与 ECDSA 解绑</text>
+  </g>
+  <g>
+    <rect x="985" y="626" width="280" height="114" rx="8" fill="#fff" stroke="#6B7686" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1000" y="648" font-size="13.5" font-weight="800" fill="#232F3E">Solana</text>
+    <text x="1056" y="648" font-size="11.5" fill="#5B6878">Ed25519</text>
+    <text x="1000" y="670" font-size="11.8" fill="#9A6A00">地址即公钥，全部暴露</text>
+    <text x="1000" y="690" font-size="11.8" fill="#5B6878">「只进不出」对 Solana 无效</text>
+    <text x="1000" y="716" font-size="11.8" fill="#232F3E" font-weight="700">PQ Key Registry：已公布路线</text>
+    <text x="1000" y="733" font-size="11" fill="#5B6878">目标 2027-03-31 主网，地址不变</text>
+  </g>
+  <g>
+    <rect x="1280" y="626" width="290" height="114" rx="8" fill="#fff" stroke="#6B7686" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="1295" y="648" font-size="13.5" font-weight="800" fill="#232F3E">TRON</text>
+    <text x="1346" y="648" font-size="11.5" fill="#5B6878">secp256k1</text>
+    <text x="1295" y="670" font-size="11.8" fill="#9A6A00">公钥暴露特征同 ETH</text>
+    <text x="1295" y="690" font-size="11.8" fill="#5B6878">USDT 主要发行链，优先跟进</text>
+    <text x="1295" y="716" font-size="11.8" fill="#232F3E" font-weight="700">FN-DSA-512 + ML-DSA-44：测试网</text>
+    <text x="1295" y="733" font-size="11" fill="#5B6878">Nile 测试网，2026-07-02 起</text>
+  </g>
+
+  <!-- ===== Touchpoint badges (on top) ===== -->
+  <g class="tpb"><title>触点 1 · Enclave ↔ KMS TLS：取决于 enclave 内 TLS 栈（ECDHE 或 X25519MLKEM768）。HNDL·今天即发生，P0。</title>
+    <circle cx="520" cy="325" r="14" fill="#D64545" stroke="#fff" stroke-width="2.5"/><text x="520" y="330" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">1</text></g>
+  <g class="tpb"><title>触点 2 · KMS Recipient 封装 CiphertextForRecipient：RSAES_OAEP_SHA_256 包裹内容密钥 + AES-256-CBC。HNDL，P0。</title>
+    <circle cx="520" cy="375" r="14" fill="#D64545" stroke="#fff" stroke-width="2.5"/><text x="520" y="380" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">2</text></g>
+  <g class="tpb"><title>触点 3 · Nitro attestation：COSE_Sign1 ES384，Nitro PKI 根 ecdsa-with-SHA384（至 2049-10-28）。未来实时伪造。</title>
+    <circle cx="520" cy="280" r="14" fill="#7B5CC4" stroke="#fff" stroke-width="2.5"/><text x="520" y="285" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">3</text></g>
+  <g class="tpb"><title>触点 4 · MPC 节点间信道 + 协议：mTLS ECDHE；Paillier（GG18/GG20/CGGMP21）或 OT（DKLs23）。HNDL + 经典实现漏洞，P0。</title>
+    <circle cx="1175" cy="335" r="14" fill="#D64545" stroke="#fff" stroke-width="2.5"/><text x="1175" y="340" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">4</text></g>
+  <g class="tpb"><title>触点 5 · 链上签名 + HD 派生：secp256k1 ECDSA / Schnorr / Ed25519；BIP32 xpub。公钥已暴露·Q-day 可利用。</title>
+    <circle cx="955" cy="560" r="14" fill="#E8A317" stroke="#fff" stroke-width="2.5"/><text x="955" y="565" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">5</text></g>
+  <g class="tpb"><title>触点 6 · 凭证联邦：SAML/OIDC 断言、JWT（RS256/ES256）。未来实时伪造，P1。</title>
+    <circle cx="300" cy="186" r="14" fill="#7B5CC4" stroke="#fff" stroke-width="2.5"/><text x="300" y="191" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">6</text></g>
+  <g class="tpb"><title>触点 6 · 审批签名：FIDO2 ES256 / EdDSA / RS256。未来实时伪造，P1。</title>
+    <circle cx="955" cy="186" r="14" fill="#7B5CC4" stroke="#fff" stroke-width="2.5"/><text x="955" y="191" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">6</text></g>
+  <g class="tpb"><title>触点 7 · EIF 签名（PCR8）：仅支持 ECDSA。未来实时伪造，P1。</title>
+    <circle cx="560" cy="186" r="14" fill="#7B5CC4" stroke="#fff" stroke-width="2.5"/><text x="560" y="191" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">7</text></g>
+  <g class="tpb"><title>触点 8 · 离线 DR 封装：RSA/PGP 封装受 HNDL 威胁；AES-256 + Shamir 安全。P0。</title>
+    <circle cx="1500" cy="186" r="14" fill="#D64545" stroke="#fff" stroke-width="2.5"/><text x="1500" y="191" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">8</text></g>
+  <g class="tpb"><title>触点 9 · 份额静态加密 AES-256-GCM（KMS 对称）+ SigV4 HMAC-SHA256。已抗量子，确认即可。</title>
+    <circle cx="520" cy="465" r="14" fill="#2E9E6A" stroke="#fff" stroke-width="2.5"/><text x="520" y="470" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">9</text></g>
+</svg>
+
+    <div class="tpk">
+      <div class="tp bd-1"><span class="n bg-1">1</span><span class="t">Enclave ↔ KMS TLS</span><div class="a">取决于 enclave 内 TLS 栈：ECDHE → 目标 X25519MLKEM768（KMS 端点已支持）</div><div class="m"><span class="cls c1">① HNDL</span><span class="pri p0">P0</span></div></div>
+      <div class="tp bd-1"><span class="n bg-1">2</span><span class="t">KMS Recipient 封装</span><div class="a"><span class="mono">CiphertextForRecipient</span>：RSAES_OAEP_SHA_256 + AES-256-CBC</div><div class="m"><span class="cls c1">① HNDL</span><span class="pri p0">P0</span></div></div>
+      <div class="tp bd-3"><span class="n bg-3">3</span><span class="t">Nitro attestation</span><div class="a">COSE_Sign1 ES384；Nitro PKI 根证书 ecdsa-with-SHA384（有效期至 2049）</div><div class="m"><span class="cls c3">③ 实时伪造</span><span class="pri p0">P0 缓解</span></div></div>
+      <div class="tp bd-1"><span class="n bg-1">4</span><span class="t">MPC 信道 + 协议</span><div class="a">mTLS ECDHE + RSA/ECDSA 证书；Paillier（GG/CGGMP）或 OT（DKLs23）</div><div class="m"><span class="cls c1">① HNDL</span><span class="cls c0">+实现漏洞</span><span class="pri p0">P0</span></div></div>
+      <div class="tp bd-2"><span class="n bg-2">5</span><span class="t">链上签名 + HD 派生</span><div class="a">secp256k1 ECDSA / Schnorr / Ed25519；BIP32 xpub 非硬化派生</div><div class="m"><span class="cls c2">② 公钥暴露</span><span class="pri p0">P0 准备</span></div></div>
+      <div class="tp bd-3"><span class="n bg-3">6</span><span class="t">审批 · JWT · 联邦</span><div class="a">FIDO2 ES256 / EdDSA / RS256；JWT RS256 / ES256；SAML/OIDC 断言</div><div class="m"><span class="cls c3">③ 实时伪造</span><span class="pri p1">P1</span></div></div>
+      <div class="tp bd-3"><span class="n bg-3">7</span><span class="t">EIF 镜像签名</span><div class="a">PCR8 签名仅支持 ECDSA；PCR0/1/2 为 SHA-384 度量</div><div class="m"><span class="cls c3">③ 实时伪造</span><span class="pri p1">P1</span></div></div>
+      <div class="tp bd-1"><span class="n bg-1">8</span><span class="t">离线 DR 封装</span><div class="a">RSA / PGP 封装受威胁；AES-256 + Shamir 安全</div><div class="m"><span class="cls c1">① HNDL</span><span class="pri p0">P0</span></div></div>
+      <div class="tp bd-4"><span class="n bg-4">9</span><span class="t">静态份额 · SigV4</span><div class="a">AES-256-GCM（KMS 对称 key）；SigV4 = HMAC-SHA256</div><div class="m"><span class="cls c4">④ 已抗量子</span><span class="pri p2">确认</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. ATTACK CHAINS ============ -->
+<div class="sec">
+  <div class="sec-h"><h2>钱包签名域重点攻击链与断点</h2><span>✕ 标记 = 被右侧控制切断的步骤；时间标签区分「今天录包 / 今天暴露」与「Q-day 后利用」</span></div>
+  <div class="chains">
+
+    <div class="chain">
+      <div class="ch-l" style="background:#D64545"><div class="id">A</div><div class="nm">经典 TLS 录包<br>（先存后解）</div><div class="tlc">① 今天录包 → Q-day 解密</div></div>
+      <div class="steps">
+        <div class="st cut" style="border-color:#D64545"><div class="sn" style="color:#B23131">S1<span class="when" style="background:#D64545">今天</span></div>控制 parent 或在网络路径上录下 Enclave↔KMS 的 TLS 密文流（触点 1）；vsock-proxy 只转发，录包无需特权</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st" style="border-color:#D64545"><div class="sn" style="color:#B23131">S2<span class="when" style="background:#D64545">今天</span></div>流量中含 attestation 里的 RSA 公钥与 <span class="mono">CiphertextForRecipient</span>（触点 2）</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st cut" style="border-color:#D64545;background:#FCEDED"><div class="sn" style="color:#B23131">S3<span class="when" style="background:#232F3E">Q-day</span></div>Shor 破 ECDHE 解开 TLS，再用 Shor 破 RSA 得到份额</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st cut" style="border-color:#D64545;background:#FCEDED"><div class="sn" style="color:#B23131">S4<span class="when" style="background:#232F3E">Q-day</span></div>对其他 MPC 节点重复（触点 4），凑齐门限即得根私钥</div>
+      </div>
+      <div class="brk"><h4>断点控制</h4><ul>
+        <li><em>切 S1/S3：</em>enclave 内 hybrid PQ-TLS，用 PQ 默认的官方 SDK 重建 KMS 客户端</li>
+        <li><em>证据：</em>CloudTrail <span class="mono">tlsDetails.keyExchange</span> 含 MLKEM，配告警</li>
+        <li><em>切 S4：</em>MPC 节点间同样上 ML-KEM 混合 KEX；冷热分根限制爆炸半径</li>
+      </ul></div>
+      <div class="variant"><b>变体 A2 · 宿主代调 KMS（设计反模式）：</b>parent 代 enclave 调用 KMS 并拿到 <span class="mono">CiphertextForRecipient</span>，被控后长期保存 RSA 密文，无需破 TLS，Q-day 一次 Shor 即得明文。<b>断点：</b>KMS 调用只从 enclave 内发起；<span class="mono">CiphertextForRecipient</span> 不出 enclave、不落盘、不进日志；代码审计——这一项 PQ-TLS 帮不上忙。</div>
+    </div>
+
+    <div class="chain">
+      <div class="ch-l" style="background:#7B5CC4"><div class="id">B</div><div class="nm">伪造 attestation</div><div class="tlc">③ 仅 Q-day 后 · 实时</div></div>
+      <div class="steps">
+        <div class="st" style="border-color:#7B5CC4"><div class="sn" style="color:#5B3FA3">S1<span class="when" style="background:#232F3E">Q-day</span></div>从公开的 Nitro PKI 证书（ES384）用 Shor 恢复签发私钥（触点 3）</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st" style="border-color:#7B5CC4"><div class="sn" style="color:#5B3FA3">S2</div>伪造 attestation：PCR 全部填合法值，公钥换成攻击者的——仅靠 PCR 条件挡不住</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st cut" style="border-color:#7B5CC4;background:#F2EEFA"><div class="sn" style="color:#5B3FA3">S3</div><b>还必须</b>以授权 IAM principal（SigV4）身份、从允许的 VPCE、带正确 EncryptionContext 发起调用</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st" style="border-color:#7B5CC4"><div class="sn" style="color:#5B3FA3">S4</div>KMS 用攻击者公钥加密份额后返回</div>
+      </div>
+      <div class="brk"><h4>断点控制</h4><ul>
+        <li><em>切 S3：</em>授权建在 attestation 以外：IAM principal 只授 enclave 宿主角色、凭证不落地、<span class="mono">aws:SourceVpce</span>、EncryptionContext</li>
+        <li><em>检测：</em>频次 / 来源异常告警；凭证联邦链路（触点 6）同步 PQ 化</li>
+        <li><em>根治：</em>attestation PQ 化需 AWS 侧演进，持续关注</li>
+      </ul></div>
+    </div>
+
+    <div class="chain">
+      <div class="ch-l" style="background:#7B5CC4"><div class="id">C</div><div class="nm">控制面<br>授权冒用</div><div class="tlc">③ Q-day 后 · 部分今天即存在</div></div>
+      <div class="steps">
+        <div class="st cut" style="border-color:#7B5CC4"><div class="sn" style="color:#5B3FA3">S1</div>伪造 IdP 令牌（RS256/ES256）或审批人 FIDO2 签名（触点 6），或伪造 EIF 的 ECDSA 签名得到相同 PCR8（触点 7）</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st cut" style="border-color:#7B5CC4;background:#F2EEFA"><div class="sn" style="color:#5B3FA3">S2</div>以「合法」审批 Quorum 下发提币指令，或部署后门镜像</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st" style="border-color:#7B5CC4"><div class="sn" style="color:#5B3FA3">S3</div>合法的 enclave / MPC 完成签名并广播——钱包密码学本身未被攻破</div>
+      </div>
+      <div class="brk"><h4>断点控制</h4><ul>
+        <li><em>切 S1：</em>KMS 授权以 PCR0/1/2 为主、PCR8 为辅；制品追加 KMS ML-DSA 签名；审批验签算法可插拔（为 ML-DSA 预留）</li>
+        <li><em>切 S2：</em>大额提币走带外人工确认 + Timelock + enclave 内按策略解析交易</li>
+      </ul></div>
+    </div>
+
+    <div class="chain">
+      <div class="ch-l" style="background:#E8A317"><div class="id">D</div><div class="nm">链上公钥暴露</div><div class="tlc">② 今天暴露 → Q-day 利用</div></div>
+      <div class="steps">
+        <div class="st cut" style="border-color:#E8A317"><div class="sn" style="color:#9A6A00">S1<span class="when" style="background:#E8A317">今天</span></div>收集已暴露公钥：Solana 全部地址、ETH 发过交易的 EOA、BTC P2TR / P2PK / 复用地址、外泄的 xpub（触点 5）</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st cut" style="border-color:#E8A317;background:#FDF5E3"><div class="sn" style="color:#9A6A00">S2<span class="when" style="background:#232F3E">Q-day</span></div>恢复私钥；借 xpub 非硬化派生推出兄弟地址</div>
+        <div class="arr"><svg width="22" height="14"><path d="M0 7H16M11 2L18 7L11 12" fill="none" stroke="#8A94A6" stroke-width="2"/></svg></div>
+        <div class="st" style="border-color:#E8A317"><div class="sn" style="color:#9A6A00">S3<span class="when" style="background:#232F3E">Q-day</span></div>转走资金。花费时 mempool 中的短暴露是更后期、更难防的威胁</div>
+      </div>
+      <div class="brk"><h4>断点控制（缓解，根治依赖公链）</h4><ul>
+        <li><em>切 S1：</em>BTC 冷存用 bc1q、一址一用，不用 P2TR 承接大额；ETH 冷存密钥不签任何东西；盘点链上已暴露余额</li>
+        <li><em>切 S2：</em>冷热分根、xpub 视同机密</li>
+        <li><em>为迁移做准备：</em>签名字段改变长 + 搬迁 runbook，跟进各链方案</li>
+      </ul></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ 5. CHECKLIST ============ -->
+<div class="sec">
+  <div class="sec-h"><h2>钱包加固检查清单</h2><span>按优先级排序：P0 = 0–3 个月 · P1 = 3–12 个月 · P2 = 12–36 个月 · P3 = 随公链节奏</span></div>
+  <div class="card" style="padding:0;overflow:hidden">
+  <table class="ck">
+    <colgroup><col style="width:70px"><col style="width:200px"><col style="width:250px"><col style="width:120px"><col><col style="width:130px"><col style="width:290px"></colgroup>
+    <tr><th>优先级</th><th>环节（编号）</th><th>当前算法</th><th>威胁类型</th><th>加固方案</th><th>负责方</th><th>验收方法</th></tr>
+    <tr class="grp"><td colspan="7">P0 · 0–3 个月：封堵「先存后解」，收紧授权，冻结暴露面</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-1">1</span>Enclave ↔ KMS TLS</td><td>取决于 enclave 内 TLS 栈：ECDHE 或 X25519MLKEM768</td><td><span class="cls c1">① HNDL</span></td><td>enclave 内用 nsm-api + PQ 默认的官方 AWS SDK 重建 KMS 客户端（SDK-C / kmstool 为示例级，生产不直接依赖）；parent 只做 L4 转发</td><td><span class="resp r-cust">客户</span> <span class="resp r-aws">AWS</span><div class="note">KMS 全端点已支持</div></td><td>attested 调用的 CloudTrail <span class="mono">tlsDetails.keyExchange</span> 全为 MLKEM；非 MLKEM 调用 metric filter 告警已配置</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-1">2</span>KMS Recipient 封装</td><td><span class="mono">RSAES_OAEP_SHA_256</span>（唯一值）+ AES-256-CBC</td><td><span class="cls c1">① HNDL</span></td><td>KMS 调用只从 enclave 发起；<span class="mono">CiphertextForRecipient</span> 不出 enclave、不落盘、不进日志；外层必须已是 PQ-TLS（触点 1）</td><td><span class="resp r-cust">客户</span></td><td>代码审计：无 parent 代调路径；日志 / 落盘扫描无该密文</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-3">3</span>KMS key policy（防 attestation 伪造）</td><td>attestation：COSE_Sign1 ES384</td><td><span class="cls c3">③ 实时伪造</span></td><td>key policy 多维绑定：PCR0/1/2 + IAM principal + <span class="mono">aws:SourceVpce</span> + EncryptionContext，并显式 Deny 非 attested 的 Decrypt</td><td><span class="resp r-cust">客户</span></td><td>策略评审通过；越权调用演练被拒</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-1">4</span>MPC 信道 + 协议</td><td>mTLS ECDHE + RSA/ECDSA 证书；Paillier + ZK（GG18/GG20/CGGMP21）或 OT（DKLs23）</td><td><span class="cls c1">① HNDL</span><br><span class="cls c0" style="margin-top:3px">经典实现漏洞</span></td><td>节点间上 ML-KEM 混合 KEX；做实现审计（BitForge CVE-2023-33241、TSSHOCK 类）；选用经审计、已修复的 CGGMP21 或基于 OT 的 DKLs23 实现</td><td><span class="resp r-cust">客户</span> <span class="resp r-chain">MPC 供应商</span></td><td>跨节点协商 X25519MLKEM768；审计报告无未修复项</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-2">5</span>链上地址卫生 + HD 派生</td><td>secp256k1 ECDSA / Schnorr、Ed25519；BIP32 非硬化派生</td><td><span class="cls c2">② 公钥暴露</span></td><td>冷热分根（独立根、独立仪式、不共享 xpub），xpub 按机密管理；BTC 一址一用、不用 P2TR 承接大额；ETH 冷存密钥不签任何东西；盘点链上已暴露余额</td><td><span class="resp r-cust">客户</span> <span class="resp r-chain">公链</span></td><td>地址复用率 0%；已暴露余额清单</td></tr>
+    <tr><td><span class="pri p0">P0</span></td><td class="n"><span class="nb bg-1">8</span>离线 DR 封装</td><td>RSA / PGP（如使用）；或 AES-256 + Shamir</td><td><span class="cls c1">① HNDL</span></td><td>清除 RSA / PGP 封装，改为 AES-256 + Shamir 分持，或 ML-KEM 混合封装</td><td><span class="resp r-cust">客户</span></td><td>归档无 RSA / ECC 封装</td></tr>
+    <tr class="grp"><td colspan="7">P1 · 3–12 个月：签名与信任根的密码敏捷性</td></tr>
+    <tr><td><span class="pri p1">P1</span></td><td class="n"><span class="nb bg-3">6</span>审批签名 · JWT · 凭证联邦</td><td>FIDO2 ES256 / EdDSA / RS256；JWT RS256 / ES256；SAML / OIDC 断言</td><td><span class="cls c3">③ 实时伪造</span></td><td>审批验签模块算法可插拔（为 ML-DSA 预留，RFC 9964 已定义 COSE 标识）；大额提币带外人工确认 + Timelock；评估 IdP / STS 联邦链路</td><td><span class="resp r-cust">客户</span> <span class="resp r-chain">FIDO 生态</span></td><td>演练通过：伪造审批无法单独触发大额提币</td></tr>
+    <tr><td><span class="pri p1">P1</span></td><td class="n"><span class="nb bg-3">7</span>EIF 镜像签名</td><td>PCR8 签名仅支持 ECDSA</td><td><span class="cls c3">③ 实时伪造</span></td><td>KMS 授权以 PCR0/1/2 为主绑定、PCR8 为辅；制品 / SBOM 追加 KMS ML-DSA 签名（双签过渡）</td><td><span class="resp r-cust">客户</span> <span class="resp r-aws">AWS 工具</span></td><td>生产镜像带 ML-DSA 签名，admission 校验通过</td></tr>
+    <tr><td><span class="pri p1">P1</span></td><td class="n"><span class="nb bg-2">5</span>签名服务敏捷性</td><td>固定长度签名 / 公钥字段</td><td><span class="cls c0">敏捷性缺口</span></td><td>签名服务做到「链 × 算法」可插拔；签名字段改变长 BLOB（≥64 KB），公钥 ≥4 KB（ML-DSA-87 签名 4627 B，SLH-DSA 最大 49,856 B）；在 TRON Nile 等测试网验证</td><td><span class="resp r-cust">客户</span></td><td>测试网签名验证通过</td></tr>
+    <tr class="grp"><td colspan="7">P2 · 12–36 个月：确认与跟进</td></tr>
+    <tr><td><span class="pri p2">P2</span></td><td class="n"><span class="nb bg-4">9</span>静态份额 · SigV4 · S3/DDB 传输</td><td>AES-256-GCM；HMAC-SHA256；S3/DDB API TLS</td><td><span class="cls c4">④ 已抗量子</span></td><td>静态 AES-256 确认即可、无需重加密；S3 端点与 DynamoDB 非 FIPS 端点已支持 PQ TLS，客户端随 SDK 升级即可；盘点 SigV4a（ECDSA P-256）使用场景</td><td><span class="resp r-aws">AWS</span> <span class="resp r-cust">客户</span></td><td>S3 调用的 CloudTrail <span class="mono">keyExchange</span> 含 MLKEM；SigV4a 场景清单</td></tr>
+    <tr><td><span class="pri p2">P2</span></td><td class="n"><span class="nb bg-3">3</span><span class="nb bg-1">2</span>attestation / Recipient PQ 化</td><td>ES384 / RSAES_OAEP_SHA_256</td><td><span class="cls c3">③</span> <span class="cls c1">①</span></td><td>需 AWS 侧演进，持续关注（时间表文档未明确说明）；一旦发布即接入</td><td><span class="resp r-aws">AWS</span> <span class="resp r-cust">客户</span></td><td>发布后完成接入与回归</td></tr>
+    <tr class="grp"><td colspan="7">P3 · 随公链节奏：链上签名迁移</td></tr>
+    <tr><td><span class="pri p3">P3</span></td><td class="n"><span class="nb bg-2">5</span>链上签名迁移</td><td>secp256k1 / Ed25519</td><td><span class="cls c2">② 公钥暴露</span></td><td>Solana PQ Key Registry 上线（目标 2027-03-31）后批量登记托管地址；TRON 主网 PQ 激活后迁移；ETH EIP-8141 落地后迁移归集 / 热钱包账户；BTC PQ 输出类型 / 签名激活后搬迁冷钱包</td><td><span class="resp r-chain">公链</span> <span class="resp r-cust">客户</span></td><td>登记覆盖率；迁移 runbook 演练</td></tr>
+  </table>
+  </div>
+</div>
+
+<!-- ============ 6. TIMELINE + ACTIONS ============ -->
+<div class="sec">
+  <div class="sec-h"><h2>关键里程碑与近期行动</h2><span>标准 / 监管、AWS、公链与生态的已公布节点（公链节点均为各方公布的目标或当前状态）</span></div>
+  <div class="card">
+    <div class="tl-wrap">
+      <div class="tl-line"></div>
+      <div class="tl">
+        <div class="ev std"><div class="d">2024-08-13</div><div class="dot"></div><div class="x">NIST 发布 FIPS 203 / 204 / 205（ML-KEM / ML-DSA / SLH-DSA）</div></div>
+        <div class="ev aws"><div class="d">2025-06-13</div><div class="dot"></div><div class="x">AWS KMS ML-DSA 签名 GA</div></div>
+        <div class="ev std"><div class="d">2026-01-20</div><div class="dot"></div><div class="x">NIST 门限密码方案征集（IR 8214C）发布；门限 PQ 仍处标准征集阶段</div></div>
+        <div class="ev chn"><div class="d">2026-07-02</div><div class="dot"></div><div class="x">TRON Nile 测试网上线 PQ 签名</div></div>
+        <div class="ev aws"><div class="d">2026-10-26</div><div class="dot"></div><div class="x">AWS KMS ML-KEM GA</div></div>
+        <div class="ev std"><div class="d">2026-10-27</div><div class="dot"></div><div class="x">NIST IR 8547 终版发布</div></div>
+        <div class="ev std now"><div class="d">2026-12-02</div><div class="dot"></div><div class="x">NSA 新闻稿；ONCD / NSA / CISA 联合声明</div></div>
+        <div class="ev chn"><div class="d">2027-01（目标）</div><div class="dot"></div><div class="x">9 名 Bitcoin 开发者计划 1 月底前起草 PQ 签名提案</div></div>
+        <div class="ev eco"><div class="d">2027-03-15</div><div class="dot"></div><div class="x">Chrome 拟停止信任 ECDSA P-256 CA 密钥</div></div>
+        <div class="ev chn"><div class="d">2027-03-31（目标）</div><div class="dot"></div><div class="x">Solana PQ Key Registry 主网</div></div>
+        <div class="ev std"><div class="d">2030 / 2035</div><div class="dot"></div><div class="x">RSA / ECDSA / EdDSA deprecated / disallowed（NIST）</div></div>
+      </div>
+    </div>
+    <div class="tl-lg"><span><i style="background:#232F3E"></i>标准 / 监管</span><span><i style="background:#1F6FEB"></i>AWS</span><span><i style="background:#8A94A6"></i>公链</span><span><i style="background:#FF9900"></i>浏览器生态</span></div>
+  </div>
+
+  <div class="acts">
+    <div class="act"><span class="k">下周就能做 · 1</span><h4>拉一份 KMS 传输层 PQ 报表</h4><p>按 CloudTrail <span class="mono">tlsDetails.keyExchange</span> 统计钱包相关 KMS 调用（尤其带 Recipient 的 attested 调用）中 MLKEM 的占比，并按 KMS 文档模板配置「非 MLKEM 调用」metric filter 告警。</p><div class="ok">产出：触点 1 的现状基线与告警</div></div>
+    <div class="act"><span class="k">下周就能做 · 2</span><h4>审一遍 KMS 调用路径与 key policy</h4><p>代码审计确认 KMS 调用只从 enclave 发起、<span class="mono">CiphertextForRecipient</span> 不出 enclave；导出 key policy，检查是否同时绑定 PCR0/1/2、IAM principal、<span class="mono">aws:SourceVpce</span>、EncryptionContext。</p><div class="ok">产出：触点 2 / 3 的差距清单</div></div>
+    <div class="act"><span class="k">下周就能做 · 3</span><h4>盘点链上暴露面与 DR 封装</h4><p>列出冷热钱包是否同根派生、xpub 分发到了哪些系统、BTC 地址复用与 P2TR 承接余额、ETH 冷存是否签过名；同时核查离线 DR 是否存在 RSA / PGP 封装。</p><div class="ok">产出：触点 5 / 8 的暴露清单</div></div>
+  </div>
+</div>
+
+<!-- ============ 7. FOOTER ============ -->
+<div class="foot">
+  <h5>参考资料（公开来源）</h5>
+  <div class="refs">
+    <div>CISA/ONCD/NSA 联合声明 · https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities</div>
+    <div>NIST IR 8547 终版 · https://csrc.nist.gov/pubs/ir/8547/final</div>
+    <div>Chrome：Keeping HTTPS connections safe · https://blog.google/security/keeping-https-connections-safe-in-chrome/</div>
+    <div>Bitcoin Security Consortium · https://bitcoinmagazine.com/news/bitcoin-security-consortium-valsorda</div>
+    <div>secp256k1 量子资源估计 · https://arxiv.org/abs/2603.28846</div>
+    <div>AWS：Accelerating the adoption of PQC · https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/</div>
+    <div>AWS PQC 迁移计划 · https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/</div>
+    <div>AWS PQ 就绪页 · https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/</div>
+    <div>KMS hybrid PQ TLS · https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html</div>
+    <div>KMS ML-DSA / ML-KEM 密钥 · https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html</div>
+    <div>KMS ML-KEM GA · https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/</div>
+    <div>KMS RecipientInfo API · https://docs.aws.amazon.com/kms/latest/APIReference/API_RecipientInfo.html</div>
+    <div>KMS attested 调用 · https://docs.aws.amazon.com/kms/latest/developerguide/attested-calls.html</div>
+    <div>KMS Nitro Enclaves 条件键 · https://docs.aws.amazon.com/kms/latest/developerguide/conditions-nitro-enclave.html</div>
+    <div>Nitro attestation 根证书 · https://docs.aws.amazon.com/enclaves/latest/user/verify-root.html</div>
+    <div>Nitro Enclaves 连接 KMS · https://docs.aws.amazon.com/enclaves/latest/user/connect-enclave-kms.html</div>
+    <div>nitro-cli build-enclave（EIF 签名）· https://docs.aws.amazon.com/enclaves/latest/user/cmd-nitro-build-enclave.html</div>
+    <div>NSM API attestation 流程 · https://github.com/aws/aws-nitro-enclaves-nsm-api/blob/main/docs/attestation_process.md</div>
+    <div>AWS SDK PQ TLS 矩阵 · https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html</div>
+    <div>ML-DSA 软件供应链签名 · https://aws.amazon.com/blogs/security/quantum-resistant-signing-on-aws-part-1-build-a-software-supply-chain-with-ml-dsa/</div>
+    <div>IAM SigV4 / SigV4a · https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html</div>
+    <div>BIP-32 · https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki</div>
+    <div>BIP-360（P2MR）· https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki</div>
+    <div>EIP-8141 · https://eips.ethereum.org/EIPS/eip-8141</div>
+    <div>Solana PQ 路线（Anza）· https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era</div>
+    <div>TRON PQ 测试网 · https://cryptobriefing.com/tron-post-quantum-signatures-testnet/</div>
+    <div>NIST 门限密码项目 · https://csrc.nist.gov/projects/threshold-cryptography</div>
+    <div>GG18/GG20 Paillier 漏洞报告 · https://www.fireblocks.com/blog/gg18-and-gg20-paillier-key-vulnerability-technical-report</div>
+    <div>TSSHOCK · https://verichains.io/tsshock/</div>
+    <div>DKLs23 · https://eprint.iacr.org/2023/765</div>
+    <div>FIPS 204 / 205 · https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf · https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf</div>
+    <div>RFC 9964（ML-DSA JOSE/COSE）· https://www.rfc-editor.org/rfc/rfc9964.html</div>
+    <div>WebAuthn 算法（Yubico）· https://developers.yubico.com/WebAuthn/WebAuthn_Developer_Guide/Algorithms.html</div>
+  </div>
+  <div class="disc">说明：本页为通用参考架构下的风险分析与建议，信息截至 2026-12-04。标注「提案 / 讨论中 / 目标」的公链计划以各项目方后续公告为准；标注「需 AWS 侧演进」的事项，其时间表文档未明确说明，建议与 AWS 确认。</div>
+</div>
+
+</div>
+</body>
+</html>
