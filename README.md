@@ -348,6 +348,7 @@
 - [云端机器人研发：在 AWS 实现 ROS 2 设备与 Isaac Sim 的 Lerobot 仿真及数据流](https://aws.amazon.com/cn/blogs/china/cloud-robotics-development-aws-ros2-isaac/)
 - [Accelerate Physical AI Development from Prototype to Production with Amazon Kiro](https://aws.amazon.com/blogs/physical-ai/accelerate-physical-ai-development-from-prototype-to-production-with-amazon-kiro/)
 - [Physical AI at AWS re:Invent 2026: the recap](https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/)
+  - [re:Invent 2026 Physical AI 进展 Brief](ai-ml/physical-ai/reInvent2026_PhysicalAI_Brief.md) - 上面这篇 recap 的中文整理：模型层（Odyssey-3、FAR-1、Ergo）、算力（P7-Rubin、Trainium4）、工具链与数据层、Agent 管控（Strands Box、Greenlight）
 
 ### World Models
 - [Learn World Models](https://github.com/datawhalechina/learn-world-model/blob/main/README-CN.md)
