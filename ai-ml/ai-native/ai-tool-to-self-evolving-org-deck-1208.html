@@ -468,6 +468,8 @@ html.notrans *{transition:none!important}
 .rt3>.node{padding:12px 18px 14px}
 .rt3 h3{font-size:21px;margin-top:5px}
 .rt3 .tx{font-size:16px;line-height:1.45;margin-top:3px}
+.rt3 .ex{font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:8px;padding-top:7px;border-top:1px solid var(--hair)}
+.rt3 .ex b{color:var(--teal);font-weight:600}
 @media print{.fx,#hint{display:none!important}}
 </style>
 </head>
@@ -781,7 +783,7 @@ html.notrans *{transition:none!important}
   </div>
   <aside class="nt"><b>备注</b>　Coding 之所以成为企业探索 Agent 的第一站，在于三项条件同时具备：代码库本身就是 Agent 可以读取的上下文；编译、测试与运行的结果即时返回，Agent 可据此自行修正；测试与评审给出了明确的验收标准。后文第 15 页的团队实践与第 16 页的十原则，都建立在这三项条件之上。选其他试点任务时，可把这三项条件改写为三问，它们与前文的底座一一对应：业务信息对应第 6 页的技能包与业务上下文，以及第 7 页的知识底座；工具与反馈对应第 7 页的权限底座与第 16 页的“快速反馈环”；交付结果能否验证，对应第 7 页的评测底座与第 15 页的约束与检查。我们的建议：三问中有任何一问的回答为否，先补齐对应的底座，再将该任务列为试点。三项条件中，验证是重测任务边界的前提：交付结果能被自动判定，才能在每次模型升级时重新跑一遍，见第 9 页。</aside>
 </section>
-<section class="slide" data-sec="试点与重测" data-ch="2" data-src="">
+<section class="slide" data-sec="试点与重测" data-ch="2" data-src="120">
   <h2>有了验证，每逢模型升级都应<em>重测任务边界</em>：<br>先守住回归任务，再试能力边界任务</h2>
   <div class="stage g2" style="grid-template-columns:760px 1fr;gap:56px;align-items:center">
     <div class="rt12">
@@ -814,12 +816,12 @@ html.notrans *{transition:none!important}
       <div class="rt3">
         <div class="node blue rise" style="--i:1"><span class="tag">Regression Tasks</span><h3>回归任务</h3><p class="tx">验证已经进入日常工作流的任务，能否保持原有的交付质量；未通过则暂缓切换。</p></div>
         <div class="node gap rise" style="--i:2"><span class="tag">Frontier Tasks</span><h3>能力边界任务</h3><p class="tx">重新尝试过去未通过验收、需要人接手的任务；通过验收并经 DRI 批准，转入日常工作流，并补入回归任务集。</p></div>
-        <div class="node teal rise" style="--i:3"><span class="tag">Cheaper Model</span><h3>更便宜的模型</h3><p class="tx">用同一套回归任务试更小、更便宜的模型；守得住，就换下更贵的模型，见第 11 页。</p></div>
+        <div class="node teal rise" style="--i:3"><span class="tag">Cheaper Model</span><h3>更便宜的模型</h3><p class="tx">用同一套回归任务试更小、更便宜的模型；守得住，就换下更贵的模型。</p><p class="ex"><b>公开案例 · 联合利华贸易理赔</b>　先以前沿模型建立基准、收集轨迹，再在同一基准上验证调优的开放权重模型：结果相当，成本只占一小部分。微软首席执行官自述，见第 11 页。</p></div>
       </div>
       <p class="note rise" style="--i:5;margin-top:14px;font-size:16px">两类任务集与第 17 页的晋级闸门共用同一套评测与批准流程；边界外移之后，第 14 页的放权层级随之重审。</p>
     </div>
   </div>
-  <aside class="nt"><b>备注</b>　重测之所以可行，是因为第 8 页的第三项条件：交付结果能被有效验证，模型一升级就能把同一批任务重新跑一遍，用结果而不是印象判断边界是否外移。模型升级后的两类重测：回归任务取自已进入日常工作流的任务，用于确认新模型不降低交付质量，未通过则暂缓切换；同一套回归任务也用来试更小、更便宜的模型，守得住就换下更贵的模型，即第 11 页所说的“同样结果、更低成本”；能力边界任务取自过去未通过验收、需要人接手的任务，新模型通过验收、经 DRI 批准后转入日常工作流，并补入回归任务集。图中的点仅为示意，不代表实际比例。两类任务集宜由评测负责人维护，与第 17 页的晋级闸门共用同一套评测与批准流程；任务边界外移之后，第 14 页的放权层级也应随之重审。第 10 页的模型评测给出了这两套任务集的构建方法。</aside>
+  <aside class="nt"><b>备注</b>　重测之所以可行，是因为第 8 页的第三项条件：交付结果能被有效验证，模型一升级就能把同一批任务重新跑一遍，用结果而不是印象判断边界是否外移。模型升级后的两类重测：回归任务取自已进入日常工作流的任务，用于确认新模型不降低交付质量，未通过则暂缓切换；同一套回归任务也用来试更小、更便宜的模型，守得住就换下更贵的模型，即第 11 页所说的“同样结果、更低成本”。公开案例：联合利华与微软构建的贸易理赔系统，先以前沿模型建立基准、收集理赔数据与轨迹，再优化开放权重模型，在同一基准上取得与前沿模型相当的结果，成本只占一小部分，并保留底层知识产权；这说明同一套基准既是换模型的依据，也是换模型的闸门；该案例为微软首席执行官自述，本稿未见独立核实，它佐证的是这一项，而非能力边界任务。能力边界任务取自过去未通过验收、需要人接手的任务，新模型通过验收、经 DRI 批准后转入日常工作流，并补入回归任务集。图中的点仅为示意，不代表实际比例。两类任务集宜由评测负责人维护，与第 17 页的晋级闸门共用同一套评测与批准流程；任务边界外移之后，第 14 页的放权层级也应随之重审。第 10 页的模型评测给出了这两套任务集的构建方法。</aside>
 </section>
 <section class="slide" data-sec="模型评测" data-ch="2" data-src="">
   <h2>模型评测（Eval）是 AI 时代的 <em>PRD</em>：<br>PRD 定义产品该做什么，Eval 定义 Agent <em>做到什么程度才算成功</em></h2>
