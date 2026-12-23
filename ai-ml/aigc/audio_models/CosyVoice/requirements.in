@@ -5,16 +5,16 @@ numpy==1.26.4
 # ONNX Runtime 1.27+ defaults to CUDA 13; this runtime uses CUDA 12.6.
 onnxruntime-gpu==1.26.0
 conformer==0.3.2
-diffusers==0.40.0
+diffusers==0.43.0
 HyperPyYAML>=1.2.3
 omegaconf>=2.3.0
 inflect>=7.3.1
 librosa>=0.11.0
 openai-whisper>=20250625
 soundfile>=0.13.1
-transformers==5.17.0
+transformers==5.25.0
 x-transformers==2.11.24
-huggingface-hub>=1.5,<2
+huggingface-hub>=2.4,<3
 fastapi==0.141.1
 uvicorn>=0.41,<1
 python-multipart==0.0.32
