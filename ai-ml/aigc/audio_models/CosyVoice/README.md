@@ -2,6 +2,10 @@
 
 ## Security Remediation Verified
 
+The Transformers 5.25.0 and Diffusers 0.43.0 dependency update for
+CVE-2026-145808 is not yet verified on EC2. The deployment and validation
+results below describe the earlier 2026-09-26 release, not this update.
+
 The verified security update replaces the legacy dependency set with a hashed,
 inference-only Python 3.12/CUDA runtime. Lightning, training callbacks, arbitrary
 remote model download helpers and unused ONNX conversion packages are removed.
@@ -24,7 +28,7 @@ historical baseline, not as evidence for the replacement runtime.
 
 GitHub's default-branch baseline on 2026-09-25 was 43 open Dependabot alerts:
 4 critical, 22 high, 12 medium and 5 low, all in this project's requirements.
-The candidate runtime uses the following remediations:
+The previously verified runtime used the following remediations:
 
 | Alerted dependency | Candidate remediation |
 | --- | --- |
